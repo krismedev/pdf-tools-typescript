@@ -5,6 +5,7 @@ const CORE_CACHE = "pdf-tools-core-v9";
 const FONT_CACHE = "pdf-tools-fonts-v1";
 
 const TOOL_PAGES = [
+  "/choose/Image-Color-Extractor.html",
   "/choose/auto-rename-pdf.html",
   "/choose/compare.html",
   "/choose/compress.html",
@@ -12,6 +13,7 @@ const TOOL_PAGES = [
   "/choose/convert-pictopdf.html",
   "/choose/crop.html",
   "/choose/delete-pages.html",
+  "/choose/diff-text.html",
   "/choose/edit.html",
   "/choose/merge.html",
   "/choose/ocr.html",

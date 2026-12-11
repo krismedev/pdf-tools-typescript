@@ -24,6 +24,8 @@ const TOOLS: readonly ToolMenuItem[] = [
   { file: "page-numbers.html", icon: "🔢", title: "Page Numbers", thai: "ใส่เลขหน้า PDF" },
   { file: "qrcode.html", icon: "▣", title: "QR Code Generator", thai: "สร้าง QR Code" },
   { file: "password-generator.html", icon: "🔑", title: "Password Generator", thai: "สร้างรหัสผ่าน" },
+  { file: "diff-text.html", icon: "📝", title: "DiffText", thai: "เปรียบเทียบข้อความ" },
+  { file: "Image-Color-Extractor.html", icon: "🎨", title: "Color Extractor", thai: "ดึงชุดสีจากรูปภาพ" },
   { file: "pdf-to-office.html", icon: "📄", title: "PDF to Word/Excel", thai: "แปลง PDF เป็น Word/Excel" },
   { file: "crop.html", icon: "✂️", title: "Crop PDF", thai: "ครอบตัด PDF" },
   { file: "rotate.html", icon: "🔄", title: "Rotate PDF", thai: "หมุนหน้า PDF" },

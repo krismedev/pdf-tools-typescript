@@ -101,6 +101,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://pdf-tools2.kitsana.link/choose/diff-text.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdf-tools2.kitsana.link/choose/Image-Color-Extractor.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://pdf-tools2.kitsana.link/choose/pdf-to-powerpoint.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

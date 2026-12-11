@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta name="google-adsense-account" content="ca-pub-6820575619799201">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6820575619799201" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F5F7">
+  <title data-title-th="เปรียบเทียบข้อความ ออนไลน์ ฟรี — DiffText" data-title-en="Online Text Compare — DiffText">เปรียบเทียบข้อความ ออนไลน์ ฟรี — DiffText</title>
+  <meta name="description" content="เปรียบเทียบความแตกต่างของข้อความ 2 ชุดแบบ Side-by-Side และ Unified รองรับภาษาไทย Unicode และ Emoji ประมวลผลในเบราว์เซอร์ 100%">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link rel="stylesheet" href="tool.css">
+  <script src="../i18n.js"></script>
+  <script src="tool-i18n.js"></script>
+  <script src="memory-guard.js"></script>
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    :root {
+      --surface-2: #F5F5F7;
+      --surface-hover: #EBEBF0;
+      --border: #D2D2D7;
+      --border-subtle: #E5E5EA;
+      --brand: #0071E3;
+      --brand-hover: #0076DF;
+      --brand-soft: rgba(0, 113, 227, 0.08);
+      --brand-ink: #ffffff;
+      --shadow-1: var(--shadow-card);
+
+      /* Diff palette - Light */
+      --add-bg: #e6f4ea;
+      --add-gutter: #ceead6;
+      --add-hl: #a8dab5;
+      --add-ink: #137333;
+      --rem-bg: #fce8e6;
+      --rem-gutter: #fad2cf;
+      --rem-hl: #f6aea9;
+      --rem-ink: #c5221f;
+      --mod-accent: #e37400;
+      --empty-cell: #f5f6f7;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Noto Sans Thai", system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans Thai', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .workspace {
+      width: min(100% - 32px, 1320px);
+    }
+
+    .dt-app {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    html[lang="en"] .dt-th-only { display: none; }
+    html:not([lang="en"]) .dt-en-only { display: none; }
+
+    /* Cards */
+    .dt-app .card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-1);
+    }
+
+    /* Buttons */
+    .dt-app .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 34px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .dt-app .btn:hover:not(:disabled) {
+      background: var(--surface-2);
+      box-shadow: none;
+    }
+
+    .dt-app .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .dt-app .btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .dt-app .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      background: var(--surface);
+      color: var(--ink-secondary);
+    }
+
+    .dt-app .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+      border-color: transparent;
+    }
+
+    .dt-app .btn-primary:hover:not(:disabled) {
+      background: var(--brand-hover);
+    }
+
+    .dt-app .btn-subtle {
+      background: transparent;
+      border-color: transparent;
+      color: var(--ink-secondary);
+      padding: 6px 10px;
+    }
+
+    .dt-app .btn-subtle:hover:not(:disabled) {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    .dt-app .btn-icon {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: var(--radius-pill);
+    }
+
+    .dt-app .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .group-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-right: 2px;
+    }
+
+    /* Segmented Control (Material 3 style) */
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      gap: 2px;
+    }
+
+    .segmented button {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .segmented button:hover {
+      color: var(--ink);
+    }
+
+    .segmented button[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--brand);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .segmented button:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: -2px;
+    }
+
+    /* Options Row */
+    .options-row {
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .option-chip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .option-chip:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    .option-chip input {
+      accent-color: var(--brand);
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .option-chip.active {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    /* Editors Grid */
+    .editors-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 820px) {
+      .editors-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .editor-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .editor-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--surface-2);
+      flex-wrap: wrap;
+    }
+
+    .editor-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .dot-original {
+      background: var(--rem-ink);
+    }
+
+    .dot-modified {
+      background: var(--add-ink);
+    }
+
+    .editor-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .editor-textarea {
+      width: 100%;
+      min-height: 220px;
+      max-height: 460px;
+      resize: vertical;
+      border: none;
+      outline: none;
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.6;
+      background: var(--surface);
+      color: var(--ink);
+      tab-size: 4;
+    }
+
+    .editor-textarea::placeholder {
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+    }
+
+    .editor-textarea:focus {
+      box-shadow: inset 0 0 0 2px var(--brand);
+    }
+
+    .inline-error {
+      padding: 8px 14px;
+      font-size: 12.5px;
+      color: var(--rem-ink);
+      background: var(--rem-bg);
+      border-top: 1px solid var(--border-subtle);
+      display: none;
+    }
+
+    .inline-error.visible {
+      display: block;
+    }
+
+    /* Result Section */
+    .result-card {
+      overflow: hidden;
+    }
+
+    .result-header {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+    }
+
+    .result-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .result-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    /* Stats Pills */
+    .stats-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-added {
+      background: var(--add-bg);
+      color: var(--add-ink);
+    }
+
+    .stat-removed {
+      background: var(--rem-bg);
+      color: var(--rem-ink);
+    }
+
+    .stat-chars {
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    /* Processing Indicator */
+    .processing-badge {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .processing-badge.visible {
+      display: inline-flex;
+    }
+
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--brand-soft);
+      border-top-color: var(--brand);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .export-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Empty & Identical States */
+    .state-box {
+      padding: 52px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-secondary);
+    }
+
+    .state-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .state-icon.success {
+      background: var(--add-bg);
+      color: var(--add-ink);
+    }
+
+    .state-box h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .state-box p {
+      margin: 0;
+      font-size: 13.5px;
+      max-width: 460px;
+    }
+
+    /* Diff Viewer */
+    .diff-viewport {
+      overflow-x: auto;
+      background: var(--surface);
+    }
+
+    .diff-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.6;
+      table-layout: fixed;
+    }
+
+    .diff-table.side-by-side {
+      min-width: 680px;
+    }
+
+    .diff-table.unified {
+      min-width: 480px;
+    }
+
+    .diff-table th {
+      text-align: left;
+      padding: 8px 12px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .diff-table td {
+      padding: 2px 10px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border-subtle);
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .diff-ln {
+      width: 50px;
+      min-width: 50px;
+      text-align: right;
+      color: var(--ink-secondary);
+      user-select: none;
+      padding: 2px 8px !important;
+      font-size: 12px;
+      border-right: 1px solid var(--border-subtle);
+      background: var(--surface-2);
+    }
+
+    .diff-sign {
+      width: 26px;
+      min-width: 26px;
+      text-align: center;
+      user-select: none;
+      padding: 2px 4px !important;
+      font-weight: 600;
+    }
+
+    .diff-split-divider {
+      border-left: 1px solid var(--border);
+    }
+
+    /* Diff Row States */
+    .cell-added {
+      background: var(--add-bg);
+    }
+    .ln-added {
+      background: var(--add-gutter);
+      color: var(--add-ink);
+    }
+    .sign-added {
+      background: var(--add-bg);
+      color: var(--add-ink);
+    }
+
+    .cell-removed {
+      background: var(--rem-bg);
+    }
+    .ln-removed {
+      background: var(--rem-gutter);
+      color: var(--rem-ink);
+    }
+    .sign-removed {
+      background: var(--rem-bg);
+      color: var(--rem-ink);
+    }
+
+    .cell-empty {
+      background: var(--empty-cell);
+    }
+
+    .ln-modified {
+      box-shadow: inset 3px 0 0 var(--mod-accent);
+    }
+
+    /* Inline Token Highlights */
+    .hl-add {
+      background: var(--add-hl);
+      border-radius: 3px;
+      padding: 0 1px;
+    }
+
+    .hl-rem {
+      background: var(--rem-hl);
+      border-radius: 3px;
+      padding: 0 1px;
+    }
+
+    /* Load more bar for huge diffs */
+    .load-more-bar {
+      padding: 14px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 640px) {
+      .toolbar {
+        padding: 12px 14px;
+      }
+      .result-header {
+        padding: 12px 14px;
+      }
+    }
+  </style>
+</head>
+<body data-tool="diff-text">
+  <header class="top"><a class="brand" href="../">PDF <i>Tools</i></a><nav class="nav" aria-label="เมนูหลัก"><a href="../">หน้าแรก</a><button class="menubtn" type="button" aria-label="เปิดเมนูเครื่องมือ">☰</button></nav></header>
+
+  <main class="workspace">
+    <section class="intro">
+      <span class="eyebrow">
+        <span class="dt-th-only">เครื่องมือเสริม</span>
+        <span class="dt-en-only">Utility Tool</span>
+      </span>
+      <h1>
+        <span id="toolIcon">📝</span>
+        <span id="pageTitle">
+          <span class="dt-th-only">เปรียบเทียบข้อความ (Diff Text)</span>
+          <span class="dt-en-only">Online Text Compare (DiffText)</span>
+        </span>
+      </h1>
+      <p id="pageDescription">
+        <span class="dt-th-only">เปรียบเทียบความแตกต่างของข้อความ 2 ชุดแบบ Side-by-Side และ Unified รองรับภาษาไทย Unicode และ Emoji ประมวลผลในเบราว์เซอร์ 100%</span>
+        <span class="dt-en-only">Compare two texts side-by-side or unified with line, word, and character diff — supports Thai, Unicode &amp; Emoji, 100% client-side.</span>
+      </p>
+    </section>
+
+    <div class="dt-app">
+      <!-- Toolbar -->
+      <section class="card toolbar" aria-label="ตั้งค่าการเปรียบเทียบ">
+        <div class="toolbar-row">
+          <div class="toolbar-group">
+          <span class="group-label">มุมมอง</span>
+          <div class="segmented" role="group" aria-label="รูปแบบการแสดงผล">
+            <button type="button" data-view="side-by-side" aria-pressed="true">Side-by-Side</button>
+            <button type="button" data-view="unified" aria-pressed="false">Unified</button>
+          </div>
+
+          <span class="group-label" style="margin-left: 4px;">ระดับการเปรียบเทียบ</span>
+          <div class="segmented" role="group" aria-label="ระดับการเปรียบเทียบ">
+            <button type="button" data-level="line" aria-pressed="false">Line</button>
+            <button type="button" data-level="word" aria-pressed="true">Word</button>
+            <button type="button" data-level="char" aria-pressed="false">Character</button>
+          </div>
+        </div>
+
+        <div class="toolbar-group">
+          <button type="button" id="swapBtn" class="btn" title="สลับข้อความ Original และ Modified">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3 4 7l4 4"/>
+              <path d="M4 7h16"/>
+              <path d="m16 21 4-4-4-4"/>
+              <path d="M20 17H4"/>
+            </svg>
+            Swap Text
+          </button>
+          <button type="button" id="clearAllBtn" class="btn" title="ล้างข้อความทั้งสองช่อง">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18"/>
+              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+            </svg>
+            Clear All
+          </button>
+        </div>
+      </div>
+
+      <div class="options-row" role="group" aria-label="ตัวเลือกการเปรียบเทียบ">
+        <span class="group-label">ตัวเลือก</span>
+        <label class="option-chip">
+          <input type="checkbox" id="optIgnoreWhitespace">
+          Ignore Whitespace
+        </label>
+        <label class="option-chip">
+          <input type="checkbox" id="optIgnoreCase">
+          Ignore Case
+        </label>
+        <label class="option-chip">
+          <input type="checkbox" id="optIgnoreEmptyLines">
+          Ignore Empty Lines
+        </label>
+        <label class="option-chip">
+          <input type="checkbox" id="optIgnoreLineBreaks">
+          Ignore Line Breaks
+        </label>
+        <label class="option-chip">
+          <input type="checkbox" id="optSortComparison">
+          Sort Comparison
+        </label>
+      </div>
+    </section>
+
+    <!-- Two-Column Text Inputs -->
+    <section class="editors-grid" aria-label="ช่องกรอกข้อความ">
+      <!-- Original -->
+      <div class="card editor-card">
+        <div class="editor-header">
+          <div class="editor-title">
+            <span class="dot dot-original" aria-hidden="true"></span>
+            <label for="originalInput">Original</label>
+          </div>
+          <div class="editor-actions">
+            <button type="button" class="btn btn-subtle" id="pasteOriginalBtn" title="วางข้อความจากคลิปบอร์ด">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="8" height="4" x="8" y="2" rx="1" ry="1"/>
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+              </svg>
+              Paste
+            </button>
+            <button type="button" class="btn btn-subtle" id="uploadOriginalBtn" title="อัปโหลดไฟล์ .txt">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" x2="12" y1="3" y2="15"/>
+              </svg>
+              Upload TXT
+            </button>
+            <input type="file" id="fileOriginal" accept=".txt,text/plain" class="sr-only" aria-label="อัปโหลดไฟล์ TXT สำหรับ Original">
+            <button type="button" class="btn btn-subtle" id="clearOriginalBtn" title="ล้างข้อความ Original">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+              </svg>
+              Clear
+            </button>
+          </div>
+        </div>
+        <textarea id="originalInput" class="editor-textarea" spellcheck="false" placeholder="วางหรือพิมพ์ข้อความต้นฉบับ (Original) ที่นี่..."></textarea>
+        <div id="originalError" class="inline-error" role="alert"></div>
+      </div>
+
+      <!-- Modified -->
+      <div class="card editor-card">
+        <div class="editor-header">
+          <div class="editor-title">
+            <span class="dot dot-modified" aria-hidden="true"></span>
+            <label for="modifiedInput">Modified</label>
+          </div>
+          <div class="editor-actions">
+            <button type="button" class="btn btn-subtle" id="pasteModifiedBtn" title="วางข้อความจากคลิปบอร์ด">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="8" height="4" x="8" y="2" rx="1" ry="1"/>
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+              </svg>
+              Paste
+            </button>
+            <button type="button" class="btn btn-subtle" id="uploadModifiedBtn" title="อัปโหลดไฟล์ .txt">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" x2="12" y1="3" y2="15"/>
+              </svg>
+              Upload TXT
+            </button>
+            <input type="file" id="fileModified" accept=".txt,text/plain" class="sr-only" aria-label="อัปโหลดไฟล์ TXT สำหรับ Modified">
+            <button type="button" class="btn btn-subtle" id="clearModifiedBtn" title="ล้างข้อความ Modified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+              </svg>
+              Clear
+            </button>
+          </div>
+        </div>
+        <textarea id="modifiedInput" class="editor-textarea" spellcheck="false" placeholder="วางหรือพิมพ์ข้อความที่แก้ไข (Modified) ที่นี่..."></textarea>
+        <div id="modifiedError" class="inline-error" role="alert"></div>
+      </div>
+    </section>
+
+    <!-- Comparison Result -->
+    <section class="card result-card" aria-label="ผลการเปรียบเทียบ">
+      <div class="result-header">
+        <div class="result-meta">
+          <h2 class="result-title">ผลการเปรียบเทียบ</h2>
+          <div id="processingBadge" class="processing-badge" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            กำลังประมวลผล...
+          </div>
+          <div id="statsBar" class="stats-bar" aria-live="polite">
+            <span class="stat-pill stat-added" id="statAdded">+0 บรรทัด</span>
+            <span class="stat-pill stat-removed" id="statRemoved">-0 บรรทัด</span>
+            <span class="stat-pill stat-chars" id="statChars">0 ตัวอักษรเปลี่ยนแปลง</span>
+          </div>
+        </div>
+
+        <div class="export-group">
+          <button type="button" id="copyResultBtn" class="btn" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+            </svg>
+            <span id="copyBtnLabel">Copy Result</span>
+          </button>
+          <button type="button" id="exportTxtBtn" class="btn" disabled>Export TXT</button>
+          <button type="button" id="exportHtmlBtn" class="btn" disabled>Export HTML</button>
+          <button type="button" id="exportJsonBtn" class="btn" disabled>Export JSON</button>
+        </div>
+      </div>
+
+      <div id="resultBody">
+        <div class="state-box">
+          <div class="state-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+          </div>
+          <h3>พร้อมเปรียบเทียบข้อความ</h3>
+          <p>พิมพ์ วางข้อความ หรืออัปโหลดไฟล์ .txt ในช่อง Original และ Modified เพื่อดูความแตกต่างแบบเรียลไทม์ รองรับภาษาไทย Unicode และ Emoji</p>
+        </div>
+      </div>
+    </section>
+
+      <div class="privacy">
+        <span class="dt-th-only"><strong>เป็นส่วนตัว 100%:</strong> ข้อความทั้งหมดถูกเปรียบเทียบภายในเบราว์เซอร์ของคุณเท่านั้น ไม่มีการส่งหรือบันทึกข้อมูลออกนอกเครื่อง</span>
+        <span class="dt-en-only"><strong>100% Private:</strong> All text comparison happens locally inside your browser. Nothing is ever uploaded or stored.</span>
+      </div>
+    </div>
+
+    <div class="tool-foot-nav">
+      <a class="backlink" href="../"><span class="dt-th-only">← กลับไปเลือกเครื่องมือ</span><span class="dt-en-only">← Back to all tools</span></a>
+    </div>
+  </main>
+
+  <script src="menu.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      // ============================================================
+      // Core Diff Engine (Myers Diff + Unicode/Thai Intl.Segmenter)
+      // Written as native JS (zero eval / new Function) so it works
+      // 100% reliably in strict CSP & sandboxed iframes, AND can also
+      // be cloned into an Inline Web Worker when supported.
+      // ============================================================
+      function createDiffEngine() {
+        let graphemeSegmenter = null;
+        let wordSegmenter = null;
+        try {
+          if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+            graphemeSegmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+            wordSegmenter = new Intl.Segmenter('th', { granularity: 'word' });
+          }
+        } catch (_e) {
+          graphemeSegmenter = null;
+          wordSegmenter = null;
+        }
+
+        function splitGraphemes(str) {
+          if (!str) return [];
+          if (graphemeSegmenter) {
+            const out = [];
+            for (const seg of graphemeSegmenter.segment(str)) {
+              out.push(seg.segment);
+            }
+            return out;
+          }
+          return Array.from(str);
+        }
+
+        function countGraphemes(str) {
+          if (!str) return 0;
+          if (graphemeSegmenter) {
+            let count = 0;
+            for (const _ of graphemeSegmenter.segment(str)) count++;
+            return count;
+          }
+          return Array.from(str).length;
+        }
+
+        function splitWords(str) {
+          if (!str) return [];
+          if (wordSegmenter) {
+            const out = [];
+            for (const seg of wordSegmenter.segment(str)) {
+              out.push(seg.segment);
+            }
+            return out;
+          }
+          return str.match(/\s+|\S+/g) || [];
+        }
+
+        function normalizeToken(str, opts) {
+          let s = str;
+          if (opts.ignoreWhitespace) {
+            s = s.replace(/[\t ]+/g, ' ').trim();
+          }
+          if (opts.ignoreCase) {
+            s = s.toLowerCase();
+          }
+          return s;
+        }
+
+        function myersDiff(aNorm, bNorm, maxD) {
+          const n = aNorm.length;
+          const m = bNorm.length;
+          if (n === 0 && m === 0) return [];
+          if (n === 0) {
+            const res = [];
+            for (let j = 0; j < m; j++) res.push({ type: 'add', bIndex: j });
+            return res;
+          }
+          if (m === 0) {
+            const res = [];
+            for (let i = 0; i < n; i++) res.push({ type: 'rem', aIndex: i });
+            return res;
+          }
+
+          let start = 0;
+          while (start < n && start < m && aNorm[start] === bNorm[start]) {
+            start++;
+          }
+          let endA = n;
+          let endB = m;
+          while (endA > start && endB > start && aNorm[endA - 1] === bNorm[endB - 1]) {
+            endA--;
+            endB--;
+          }
+
+          const prefix = [];
+          for (let i = 0; i < start; i++) {
+            prefix.push({ type: 'eq', aIndex: i, bIndex: i });
+          }
+          const suffix = [];
+          for (let i = 0; i < n - endA; i++) {
+            suffix.push({ type: 'eq', aIndex: endA + i, bIndex: endB + i });
+          }
+
+          const subN = endA - start;
+          const subM = endB - start;
+          if (subN === 0 && subM === 0) {
+            return prefix.concat(suffix);
+          }
+          if (subN === 0) {
+            const mid = [];
+            for (let j = 0; j < subM; j++) mid.push({ type: 'add', bIndex: start + j });
+            return prefix.concat(mid, suffix);
+          }
+          if (subM === 0) {
+            const mid = [];
+            for (let i = 0; i < subN; i++) mid.push({ type: 'rem', aIndex: start + i });
+            return prefix.concat(mid, suffix);
+          }
+
+          const limit = Math.min(subN + subM, maxD || 2500);
+          const offset = limit;
+          const v = new Int32Array(2 * limit + 1);
+          const trace = [];
+          let foundD = -1;
+
+          for (let d = 0; d <= limit; d++) {
+            const vCopy = new Int32Array(2 * d + 1);
+            for (let k = -d; k <= d; k += 2) {
+              let x;
+              if (k === -d || (k !== d && v[offset + k - 1] < v[offset + k + 1])) {
+                x = v[offset + k + 1];
+              } else {
+                x = v[offset + k - 1] + 1;
+              }
+              let y = x - k;
+              while (x < subN && y < subM && aNorm[start + x] === bNorm[start + y]) {
+                x++;
+                y++;
+              }
+              v[offset + k] = x;
+              vCopy[k + d] = x;
+              if (x === subN && y === subM) {
+                trace.push(vCopy);
+                foundD = d;
+                break;
+              }
+            }
+            if (foundD !== -1) break;
+            trace.push(vCopy);
+          }
+
+          if (foundD === -1) {
+            const mid = [];
+            for (let i = 0; i < subN; i++) mid.push({ type: 'rem', aIndex: start + i });
+            for (let j = 0; j < subM; j++) mid.push({ type: 'add', bIndex: start + j });
+            return prefix.concat(mid, suffix);
+          }
+
+          const midRev = [];
+          let x = subN;
+          let y = subM;
+          for (let d = foundD; d > 0; d--) {
+            const prevV = trace[d - 1];
+            const prevOffset = d - 1;
+            const k = x - y;
+            let prevK;
+            if (k === -d || (k !== d && prevV[prevOffset + k - 1] < prevV[prevOffset + k + 1])) {
+              prevK = k + 1;
+            } else {
+              prevK = k - 1;
+            }
+            const prevX = prevV[prevOffset + prevK];
+            const prevY = prevX - prevK;
+
+            while (x > prevX && y > prevY) {
+              x--;
+              y--;
+              midRev.push({ type: 'eq', aIndex: start + x, bIndex: start + y });
+            }
+            if (x === prevX) {
+              y--;
+              midRev.push({ type: 'add', bIndex: start + y });
+            } else {
+              x--;
+              midRev.push({ type: 'rem', aIndex: start + x });
+            }
+          }
+          while (x > 0 && y > 0) {
+            x--;
+            y--;
+            midRev.push({ type: 'eq', aIndex: start + x, bIndex: start + y });
+          }
+
+          midRev.reverse();
+          return prefix.concat(midRev, suffix);
+        }
+
+        function computeInlineTokens(oldStr, newStr, level, opts) {
+          if (level === 'line') {
+            const changed = countGraphemes(oldStr) + countGraphemes(newStr);
+            return {
+              leftSegs: [{ text: oldStr, changed: false }],
+              rightSegs: [{ text: newStr, changed: false }],
+              changedChars: changed
+            };
+          }
+
+          const aToks = level === 'char' ? splitGraphemes(oldStr) : splitWords(oldStr);
+          const bToks = level === 'char' ? splitGraphemes(newStr) : splitWords(newStr);
+
+          const aNorm = aToks.map(t => normalizeToken(t, opts));
+          const bNorm = bToks.map(t => normalizeToken(t, opts));
+
+          const ops = myersDiff(aNorm, bNorm, 1200);
+          const leftSegs = [];
+          const rightSegs = [];
+          let changedChars = 0;
+
+          function pushSeg(arr, text, changed) {
+            if (!text) return;
+            const last = arr[arr.length - 1];
+            if (last && last.changed === changed) {
+              last.text += text;
+            } else {
+              arr.push({ text, changed });
+            }
+          }
+
+          for (let i = 0; i < ops.length; i++) {
+            const op = ops[i];
+            if (op.type === 'eq') {
+              pushSeg(leftSegs, aToks[op.aIndex], false);
+              pushSeg(rightSegs, bToks[op.bIndex], false);
+            } else if (op.type === 'rem') {
+              const t = aToks[op.aIndex];
+              pushSeg(leftSegs, t, true);
+              changedChars += countGraphemes(t);
+            } else {
+              const t = bToks[op.bIndex];
+              pushSeg(rightSegs, t, true);
+              changedChars += countGraphemes(t);
+            }
+          }
+
+          return { leftSegs, rightSegs, changedChars };
+        }
+
+        function prepareLines(rawText, opts) {
+          if (!rawText) return [];
+          const text = rawText.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+
+          if (opts.ignoreLineBreaks) {
+            const collapsed = text.replace(/\n+/g, ' ');
+            if (opts.ignoreEmptyLines && collapsed.trim() === '') return [];
+            return [{ text: collapsed, lineNum: 1 }];
+          }
+
+          const split = text.split('\n');
+          const items = [];
+          for (let i = 0; i < split.length; i++) {
+            const line = split[i];
+            if (opts.ignoreEmptyLines) {
+              const check = opts.ignoreWhitespace ? line.trim() : line;
+              if (check === '') continue;
+            }
+            items.push({ text: line, lineNum: i + 1 });
+          }
+
+          if (opts.sortComparison) {
+            items.sort((a, b) => {
+              const na = normalizeToken(a.text, opts);
+              const nb = normalizeToken(b.text, opts);
+              return na.localeCompare(nb, 'th');
+            });
+          }
+
+          return items;
+        }
+
+        return function runDiff(payload) {
+          const { original, modified, level, options } = payload;
+
+          const aItems = prepareLines(original, options);
+          const bItems = prepareLines(modified, options);
+
+          const maxLen = Math.max(aItems.length, bItems.length);
+          const rows = [];
+          let addedLines = 0;
+          let removedLines = 0;
+          let changedChars = 0;
+
+          for (let i = 0; i < maxLen; i++) {
+            const hasA = i < aItems.length;
+            const hasB = i < bItems.length;
+
+            if (hasA && hasB) {
+              const aItem = aItems[i];
+              const bItem = bItems[i];
+              if (normalizeToken(aItem.text, options) === normalizeToken(bItem.text, options)) {
+                rows.push({
+                  type: 'equal',
+                  leftNum: aItem.lineNum,
+                  rightNum: bItem.lineNum,
+                  leftText: aItem.text,
+                  rightText: bItem.text
+                });
+              } else {
+                const inline = computeInlineTokens(aItem.text, bItem.text, level, options);
+                removedLines++;
+                addedLines++;
+                changedChars += inline.changedChars;
+                rows.push({
+                  type: 'modified',
+                  leftNum: aItem.lineNum,
+                  rightNum: bItem.lineNum,
+                  leftText: aItem.text,
+                  rightText: bItem.text,
+                  leftSegs: inline.leftSegs,
+                  rightSegs: inline.rightSegs
+                });
+              }
+            } else if (hasA) {
+              const aItem = aItems[i];
+              removedLines++;
+              changedChars += countGraphemes(aItem.text);
+              rows.push({
+                type: 'removed',
+                leftNum: aItem.lineNum,
+                rightNum: null,
+                leftText: aItem.text,
+                rightText: ''
+              });
+            } else {
+              const bItem = bItems[i];
+              addedLines++;
+              changedChars += countGraphemes(bItem.text);
+              rows.push({
+                type: 'added',
+                leftNum: null,
+                rightNum: bItem.lineNum,
+                leftText: '',
+                rightText: bItem.text
+              });
+            }
+          }
+
+          return {
+            rows,
+            stats: {
+              addedLines,
+              removedLines,
+              changedChars
+            },
+            hasChanges: addedLines > 0 || removedLines > 0
+          };
+        };
+      }
+
+      const runDiffMainThread = createDiffEngine();
+
+      // ============================================================
+      // Inline Web Worker with Handshake & Automatic Safe Fallback
+      // ============================================================
+      let diffWorker = null;
+      let workerReady = false;
+      let pendingJob = null;
+
+      function initWorker() {
+        if (typeof Worker !== 'function' || typeof Blob !== 'function' || typeof URL === 'undefined' || !URL.createObjectURL) {
+          return null;
+        }
+        try {
+          const workerScript = `
+            'use strict';
+            const runDiff = (${createDiffEngine.toString()})();
+            self.onmessage = function(e) {
+              const data = e.data || {};
+              if (data.type === 'ping') {
+                self.postMessage({ type: 'pong' });
+                return;
+              }
+              const { jobId, payload } = data;
+              try {
+                const result = runDiff(payload);
+                self.postMessage({ jobId, ok: true, result });
+              } catch (err) {
+                self.postMessage({ jobId, ok: false, error: err ? String(err.message || err) : 'Diff error' });
+              }
+            };
+          `;
+          const blob = new Blob([workerScript], { type: 'application/javascript' });
+          const workerUrl = URL.createObjectURL(blob);
+          const worker = new Worker(workerUrl);
+          worker.onmessage = (e) => {
+            const data = e.data || {};
+            if (data.type === 'pong') {
+              workerReady = true;
+              return;
+            }
+            handleDiffComplete(data.jobId, data.ok, data.result, data.error);
+          };
+          worker.onerror = (e) => {
+            if (e && typeof e.preventDefault === 'function') e.preventDefault();
+            workerReady = false;
+            try { worker.terminate(); } catch (_err) {}
+            diffWorker = null;
+            if (pendingJob && pendingJob.jobId === state.jobId) {
+              runOnMainThread(pendingJob.jobId, pendingJob.payload);
+            }
+          };
+          worker.postMessage({ type: 'ping' });
+          return worker;
+        } catch (_e) {
+          return null;
+        }
+      }
+
+      // ============================================================
+      // Application State
+      // ============================================================
+      const state = {
+        viewMode: 'side-by-side', // 'side-by-side' | 'unified'
+        diffLevel: 'word',        // 'line' | 'word' | 'char'
+        options: {
+          ignoreWhitespace: false,
+          ignoreCase: false,
+          ignoreEmptyLines: false,
+          ignoreLineBreaks: false,
+          sortComparison: false
+        },
+        lastResult: null,
+        renderedCount: 0,
+        renderChunkSize: 1200,
+        jobId: 0,
+        debounceTimer: null
+      };
+
+      // ============================================================
+      // DOM References
+      // ============================================================
+      const $ = (id) => document.getElementById(id);
+
+      const originalInput = $('originalInput');
+      const modifiedInput = $('modifiedInput');
+      const originalError = $('originalError');
+      const modifiedError = $('modifiedError');
+      const fileOriginal = $('fileOriginal');
+      const fileModified = $('fileModified');
+      const resultBody = $('resultBody');
+      const processingBadge = $('processingBadge');
+      const statAdded = $('statAdded');
+      const statRemoved = $('statRemoved');
+      const statChars = $('statChars');
+      const copyResultBtn = $('copyResultBtn');
+      const copyBtnLabel = $('copyBtnLabel');
+      const exportTxtBtn = $('exportTxtBtn');
+      const exportHtmlBtn = $('exportHtmlBtn');
+      const exportJsonBtn = $('exportJsonBtn');
+
+      // ============================================================
+      // Helpers
+      // ============================================================
+      function escapeHtml(str) {
+        if (!str) return '';
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showInlineError(el, msg) {
+        if (!msg) {
+          el.textContent = '';
+          el.classList.remove('visible');
+          return;
+        }
+        el.textContent = msg;
+        el.classList.add('visible');
+      }
+
+      function setExportEnabled(enabled) {
+        copyResultBtn.disabled = !enabled;
+        exportTxtBtn.disabled = !enabled;
+        exportHtmlBtn.disabled = !enabled;
+        exportJsonBtn.disabled = !enabled;
+      }
+
+      function setProcessing(isProcessing) {
+        processingBadge.classList.toggle('visible', isProcessing);
+      }
+
+      function updateStats(stats) {
+        const added = stats ? stats.addedLines : 0;
+        const removed = stats ? stats.removedLines : 0;
+        const chars = stats ? stats.changedChars : 0;
+        statAdded.textContent = `+${added.toLocaleString()} บรรทัด`;
+        statRemoved.textContent = `-${removed.toLocaleString()} บรรทัด`;
+        statChars.textContent = `${chars.toLocaleString()} ตัวอักษรเปลี่ยนแปลง`;
+      }
+
+      // ============================================================
+      // Worker Dispatch & Debounced Comparison (with Auto Fallback)
+      // ============================================================
+      function handleDiffComplete(jobId, ok, result, error) {
+        if (jobId !== state.jobId) return; // Ignore stale result
+        pendingJob = null;
+        setProcessing(false);
+        if (!ok) {
+          renderErrorState(error || 'เกิดข้อผิดพลาดในการประมวลผล');
+          return;
+        }
+        state.lastResult = result;
+        state.renderedCount = 0;
+        updateStats(result.stats);
+        setExportEnabled(true);
+        renderDiff();
+      }
+
+      function runOnMainThread(jobId, payload) {
+        setTimeout(() => {
+          if (jobId !== state.jobId) return;
+          try {
+            const result = runDiffMainThread(payload);
+            handleDiffComplete(jobId, true, result, null);
+          } catch (err) {
+            handleDiffComplete(jobId, false, null, err ? String(err.message || err) : 'เกิดข้อผิดพลาดในการประมวลผล');
+          }
+        }, 0);
+      }
+
+      diffWorker = initWorker();
+
+      function scheduleCompare(immediate = false) {
+        clearTimeout(state.debounceTimer);
+        const orig = originalInput.value;
+        const mod = modifiedInput.value;
+
+        if (!orig && !mod) {
+          state.jobId++;
+          pendingJob = null;
+          state.lastResult = null;
+          setProcessing(false);
+          updateStats(null);
+          setExportEnabled(false);
+          renderEmptyState();
+          return;
+        }
+
+        const run = () => {
+          const currentJob = ++state.jobId;
+          setProcessing(true);
+
+          const payload = {
+            original: orig,
+            modified: mod,
+            level: state.diffLevel,
+            options: { ...state.options }
+          };
+
+          pendingJob = { jobId: currentJob, payload };
+
+          if (diffWorker && workerReady) {
+            try {
+              diffWorker.postMessage({ jobId: currentJob, payload });
+            } catch (_err) {
+              workerReady = false;
+              try { diffWorker.terminate(); } catch (_e2) {}
+              diffWorker = null;
+              runOnMainThread(currentJob, payload);
+            }
+          } else {
+            runOnMainThread(currentJob, payload);
+          }
+        };
+
+        if (immediate) {
+          run();
+        } else {
+          state.debounceTimer = setTimeout(run, 250);
+        }
+      }
+
+      // ============================================================
+      // Rendering Diff Views
+      // ============================================================
+      function renderEmptyState() {
+        resultBody.innerHTML = `
+          <div class="state-box">
+            <div class="state-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </div>
+            <h3>พร้อมเปรียบเทียบข้อความ</h3>
+            <p>พิมพ์ วางข้อความ หรืออัปโหลดไฟล์ .txt ในช่อง Original และ Modified เพื่อดูความแตกต่างแบบเรียลไทม์ รองรับภาษาไทย Unicode และ Emoji</p>
+          </div>
+        `;
+      }
+
+      function renderErrorState(message) {
+        resultBody.innerHTML = `
+          <div class="state-box">
+            <h3>ไม่สามารถเปรียบเทียบได้</h3>
+            <p>${escapeHtml(message)}</p>
+          </div>
+        `;
+      }
+
+      function renderSegmentsHtml(segs, hlClass) {
+        if (!segs || segs.length === 0) return '';
+        let html = '';
+        for (let i = 0; i < segs.length; i++) {
+          const s = segs[i];
+          const escaped = escapeHtml(s.text);
+          if (s.changed) {
+            html += `<span class="${hlClass}">${escaped}</span>`;
+          } else {
+            html += escaped;
+          }
+        }
+        return html;
+      }
+
+      function buildRowsHtml(rows, startIdx, endIdx, viewMode) {
+        let html = '';
+        if (viewMode === 'side-by-side') {
+          for (let i = startIdx; i < endIdx; i++) {
+            const r = rows[i];
+            if (r.type === 'equal') {
+              html += `<tr>
+                <td class="diff-ln">${r.leftNum}</td>
+                <td>${escapeHtml(r.leftText)}</td>
+                <td class="diff-ln diff-split-divider">${r.rightNum}</td>
+                <td>${escapeHtml(r.rightText)}</td>
+              </tr>`;
+            } else if (r.type === 'removed') {
+              html += `<tr>
+                <td class="diff-ln ln-removed">${r.leftNum}</td>
+                <td class="cell-removed">${escapeHtml(r.leftText)}</td>
+                <td class="diff-ln diff-split-divider cell-empty"></td>
+                <td class="cell-empty"></td>
+              </tr>`;
+            } else if (r.type === 'added') {
+              html += `<tr>
+                <td class="diff-ln cell-empty"></td>
+                <td class="cell-empty"></td>
+                <td class="diff-ln diff-split-divider ln-added">${r.rightNum}</td>
+                <td class="cell-added">${escapeHtml(r.rightText)}</td>
+              </tr>`;
+            } else {
+              // modified
+              const leftContent = r.leftSegs ? renderSegmentsHtml(r.leftSegs, 'hl-rem') : escapeHtml(r.leftText);
+              const rightContent = r.rightSegs ? renderSegmentsHtml(r.rightSegs, 'hl-add') : escapeHtml(r.rightText);
+              html += `<tr>
+                <td class="diff-ln ln-removed ln-modified">${r.leftNum}</td>
+                <td class="cell-removed">${leftContent}</td>
+                <td class="diff-ln diff-split-divider ln-added ln-modified">${r.rightNum}</td>
+                <td class="cell-added">${rightContent}</td>
+              </tr>`;
+            }
+          }
+        } else {
+          // Unified View
+          for (let i = startIdx; i < endIdx; i++) {
+            const r = rows[i];
+            if (r.type === 'equal') {
+              html += `<tr>
+                <td class="diff-ln">${r.leftNum}</td>
+                <td class="diff-ln">${r.rightNum}</td>
+                <td class="diff-sign"></td>
+                <td>${escapeHtml(r.leftText)}</td>
+              </tr>`;
+            } else if (r.type === 'removed') {
+              html += `<tr>
+                <td class="diff-ln ln-removed">${r.leftNum}</td>
+                <td class="diff-ln ln-removed"></td>
+                <td class="diff-sign sign-removed">-</td>
+                <td class="cell-removed">${escapeHtml(r.leftText)}</td>
+              </tr>`;
+            } else if (r.type === 'added') {
+              html += `<tr>
+                <td class="diff-ln ln-added"></td>
+                <td class="diff-ln ln-added">${r.rightNum}</td>
+                <td class="diff-sign sign-added">+</td>
+                <td class="cell-added">${escapeHtml(r.rightText)}</td>
+              </tr>`;
+            } else {
+              // modified: show removed line then added line with inline highlights
+              const leftContent = r.leftSegs ? renderSegmentsHtml(r.leftSegs, 'hl-rem') : escapeHtml(r.leftText);
+              const rightContent = r.rightSegs ? renderSegmentsHtml(r.rightSegs, 'hl-add') : escapeHtml(r.rightText);
+              html += `<tr>
+                <td class="diff-ln ln-removed ln-modified">${r.leftNum}</td>
+                <td class="diff-ln ln-removed"></td>
+                <td class="diff-sign sign-removed">-</td>
+                <td class="cell-removed">${leftContent}</td>
+              </tr>
+              <tr>
+                <td class="diff-ln ln-added"></td>
+                <td class="diff-ln ln-added ln-modified">${r.rightNum}</td>
+                <td class="diff-sign sign-added">+</td>
+                <td class="cell-added">${rightContent}</td>
+              </tr>`;
+            }
+          }
+        }
+        return html;
+      }
+
+      function renderDiff() {
+        const res = state.lastResult;
+        if (!res) {
+          renderEmptyState();
+          return;
+        }
+
+        if (!res.hasChanges) {
+          resultBody.innerHTML = `
+            <div class="state-box">
+              <div class="state-icon success" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <h3>ข้อความทั้งสองชุดเหมือนกันทุกประการ</h3>
+              <p>ไม่พบความแตกต่างภายใต้ตัวเลือกการเปรียบเทียบที่เลือกไว้</p>
+            </div>
+          `;
+          return;
+        }
+
+        const total = res.rows.length;
+        const initialCount = Math.min(total, state.renderChunkSize);
+        state.renderedCount = initialCount;
+
+        const isSbs = state.viewMode === 'side-by-side';
+        const headerHtml = isSbs
+          ? `<thead><tr>
+              <th style="width:50px;">#</th>
+              <th>Original</th>
+              <th class="diff-split-divider" style="width:50px;">#</th>
+              <th>Modified</th>
+            </tr></thead>`
+          : `<thead><tr>
+              <th style="width:50px;">เดิม</th>
+              <th style="width:50px;">ใหม่</th>
+              <th style="width:26px;"></th>
+              <th>ข้อความ</th>
+            </tr></thead>`;
+
+        const rowsHtml = buildRowsHtml(res.rows, 0, initialCount, state.viewMode);
+        const remaining = total - initialCount;
+
+        resultBody.innerHTML = `
+          <div class="diff-viewport">
+            <table class="diff-table ${isSbs ? 'side-by-side' : 'unified'}">
+              ${headerHtml}
+              <tbody id="diffTbody">${rowsHtml}</tbody>
+            </table>
+          </div>
+          ${remaining > 0 ? `
+            <div class="load-more-bar" id="loadMoreBar">
+              <button type="button" class="btn btn-primary" id="loadMoreBtn">
+                แสดงเพิ่มอีก ${Math.min(remaining, state.renderChunkSize).toLocaleString()} รายการ (เหลือทั้งหมด ${remaining.toLocaleString()} รายการ)
+              </button>
+            </div>
+          ` : ''}
+        `;
+
+        if (remaining > 0) {
+          bindLoadMore();
+        }
+      }
+
+      function bindLoadMore() {
+        const btn = $('loadMoreBtn');
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+          const res = state.lastResult;
+          if (!res) return;
+          const total = res.rows.length;
+          const nextEnd = Math.min(total, state.renderedCount + state.renderChunkSize);
+          const chunkHtml = buildRowsHtml(res.rows, state.renderedCount, nextEnd, state.viewMode);
+          const tbody = $('diffTbody');
+          if (tbody) {
+            tbody.insertAdjacentHTML('beforeend', chunkHtml);
+          }
+          state.renderedCount = nextEnd;
+          const remaining = total - nextEnd;
+          if (remaining <= 0) {
+            const bar = $('loadMoreBar');
+            if (bar) bar.remove();
+          } else {
+            btn.textContent = `แสดงเพิ่มอีก ${Math.min(remaining, state.renderChunkSize).toLocaleString()} รายการ (เหลือทั้งหมด ${remaining.toLocaleString()} รายการ)`;
+          }
+        });
+      }
+
+      // ============================================================
+      // Export Builders (Copy, TXT, HTML, JSON)
+      // ============================================================
+      function buildUnifiedPlainText(res) {
+        const lines = [
+          'DiffText — Comparison Result',
+          `Added Lines: +${res.stats.addedLines} | Removed Lines: -${res.stats.removedLines} | Changed Characters: ${res.stats.changedChars}`,
+          '------------------------------------------------------------'
+        ];
+        for (let i = 0; i < res.rows.length; i++) {
+          const r = res.rows[i];
+          if (r.type === 'equal') {
+            lines.push(`  ${r.leftText}`);
+          } else if (r.type === 'removed') {
+            lines.push(`- ${r.leftText}`);
+          } else if (r.type === 'added') {
+            lines.push(`+ ${r.rightText}`);
+          } else {
+            lines.push(`- ${r.leftText}`);
+            lines.push(`+ ${r.rightText}`);
+          }
+        }
+        return lines.join('\n');
+      }
+
+      function buildExportHtml(res) {
+        const rowsHtml = buildRowsHtml(res.rows, 0, res.rows.length, state.viewMode);
+        const isSbs = state.viewMode === 'side-by-side';
+        const thead = isSbs
+          ? '<thead><tr><th style="width:50px">#</th><th>Original</th><th style="width:50px">#</th><th>Modified</th></tr></thead>'
+          : '<thead><tr><th style="width:50px">เดิม</th><th style="width:50px">ใหม่</th><th style="width:26px"></th><th>ข้อความ</th></tr></thead>';
+
+        const css = [
+          'body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 24px; color: #202124; background: #fff; }',
+          '.summary { margin-bottom: 16px; font-size: 14px; }',
+          '.add { color: #137333; font-weight: 600; margin-right: 12px; }',
+          '.rem { color: #c5221f; font-weight: 600; margin-right: 12px; }',
+          '.chr { color: #1a73e8; font-weight: 600; }',
+          'table { width: 100%; border-collapse: collapse; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; border: 1px solid #dadce0; }',
+          'th { text-align: left; padding: 8px 10px; background: #f1f3f4; border-bottom: 1px solid #dadce0; font-family: sans-serif; font-size: 12px; }',
+          'td { padding: 3px 10px; border-bottom: 1px solid #e8eaed; white-space: pre-wrap; word-break: break-word; vertical-align: top; }',
+          '.diff-ln { text-align: right; color: #5f6368; background: #f8f9fa; border-right: 1px solid #e8eaed; }',
+          '.diff-split-divider { border-left: 1px solid #dadce0; }',
+          '.cell-added { background: #e6f4ea; }',
+          '.ln-added { background: #ceead6; color: #137333; }',
+          '.sign-added { background: #e6f4ea; color: #137333; text-align: center; font-weight: 600; }',
+          '.cell-removed { background: #fce8e6; }',
+          '.ln-removed { background: #fad2cf; color: #c5221f; }',
+          '.sign-removed { background: #fce8e6; color: #c5221f; text-align: center; font-weight: 600; }',
+          '.cell-empty { background: #f5f6f7; }',
+          '.hl-add { background: #a8dab5; border-radius: 3px; }',
+          '.hl-rem { background: #f6aea9; border-radius: 3px; }'
+        ].join('\n  ');
+
+        return [
+          '<' + '!doctype html>',
+          '<' + 'html lang="th">',
+          '<' + 'head>',
+          '<meta charset="UTF-8">',
+          '<title>DiffText Export<' + '/title>',
+          '<' + 'style>',
+          '  ' + css,
+          '<' + '/style>',
+          '<' + '/head>',
+          '<' + 'body>',
+          '  <h2>DiffText — Comparison Report</h2>',
+          '  <div class="summary">',
+          `    <span class="add">+${res.stats.addedLines} บรรทัด</span>`,
+          `    <span class="rem">-${res.stats.removedLines} บรรทัด</span>`,
+          `    <span class="chr">${res.stats.changedChars} ตัวอักษรเปลี่ยนแปลง</span>`,
+          '  </div>',
+          `  <table>${thead}<tbody>${rowsHtml}</tbody></table>`,
+          '<' + '/body>',
+          '<' + '/html>'
+        ].join('\n');
+      }
+
+      function triggerDownload(content, filename, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      async function copyTextToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (_e) {}
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          ta.remove();
+          return ok;
+        } catch (_e) {
+          return false;
+        }
+      }
+
+      copyResultBtn.addEventListener('click', async () => {
+        if (!state.lastResult) return;
+        const ok = await copyTextToClipboard(buildUnifiedPlainText(state.lastResult));
+        copyBtnLabel.textContent = ok ? 'Copied!' : 'Copy Failed';
+        setTimeout(() => {
+          copyBtnLabel.textContent = 'Copy Result';
+        }, 1800);
+      });
+
+      exportTxtBtn.addEventListener('click', () => {
+        if (!state.lastResult) return;
+        triggerDownload(buildUnifiedPlainText(state.lastResult), 'difftext-result.txt', 'text/plain;charset=utf-8');
+      });
+
+      exportHtmlBtn.addEventListener('click', () => {
+        if (!state.lastResult) return;
+        triggerDownload(buildExportHtml(state.lastResult), 'difftext-result.html', 'text/html;charset=utf-8');
+      });
+
+      exportJsonBtn.addEventListener('click', () => {
+        if (!state.lastResult) return;
+        const payload = {
+          generatedAt: new Date().toISOString(),
+          viewMode: state.viewMode,
+          diffLevel: state.diffLevel,
+          options: { ...state.options },
+          stats: state.lastResult.stats,
+          rows: state.lastResult.rows.map(r => ({
+            type: r.type,
+            leftLine: r.leftNum,
+            rightLine: r.rightNum,
+            original: r.leftText,
+            modified: r.rightText
+          }))
+        };
+        triggerDownload(JSON.stringify(payload, null, 2), 'difftext-result.json', 'application/json;charset=utf-8');
+      });
+
+      // ============================================================
+      // Toolbar & Input Event Listeners
+      // ============================================================
+      document.querySelectorAll('[data-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.viewMode = btn.getAttribute('data-view');
+          document.querySelectorAll('[data-view]').forEach(b => {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          if (state.lastResult) {
+            renderDiff();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-level]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.diffLevel = btn.getAttribute('data-level');
+          document.querySelectorAll('[data-level]').forEach(b => {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          scheduleCompare(true);
+        });
+      });
+
+      const optionMap = [
+        ['optIgnoreWhitespace', 'ignoreWhitespace'],
+        ['optIgnoreCase', 'ignoreCase'],
+        ['optIgnoreEmptyLines', 'ignoreEmptyLines'],
+        ['optIgnoreLineBreaks', 'ignoreLineBreaks'],
+        ['optSortComparison', 'sortComparison']
+      ];
+
+      optionMap.forEach(([id, key]) => {
+        const cb = $(id);
+        cb.addEventListener('change', () => {
+          state.options[key] = cb.checked;
+          cb.closest('.option-chip').classList.toggle('active', cb.checked);
+          scheduleCompare(true);
+        });
+      });
+
+      // Input debounce
+      originalInput.addEventListener('input', () => {
+        showInlineError(originalError, '');
+        scheduleCompare(false);
+      });
+      modifiedInput.addEventListener('input', () => {
+        showInlineError(modifiedError, '');
+        scheduleCompare(false);
+      });
+
+      // Swap & Clear All
+      $('swapBtn').addEventListener('click', () => {
+        const tmp = originalInput.value;
+        originalInput.value = modifiedInput.value;
+        modifiedInput.value = tmp;
+        scheduleCompare(true);
+      });
+
+      $('clearAllBtn').addEventListener('click', () => {
+        originalInput.value = '';
+        modifiedInput.value = '';
+        showInlineError(originalError, '');
+        showInlineError(modifiedError, '');
+        scheduleCompare(true);
+      });
+
+      // Per-pane Clear
+      $('clearOriginalBtn').addEventListener('click', () => {
+        originalInput.value = '';
+        showInlineError(originalError, '');
+        scheduleCompare(true);
+      });
+
+      $('clearModifiedBtn').addEventListener('click', () => {
+        modifiedInput.value = '';
+        showInlineError(modifiedError, '');
+        scheduleCompare(true);
+      });
+
+      // Per-pane Paste
+      async function handlePaste(targetInput, errorEl) {
+        showInlineError(errorEl, '');
+        if (!navigator.clipboard || !navigator.clipboard.readText) {
+          targetInput.focus();
+          showInlineError(errorEl, 'เบราว์เซอร์ไม่อนุญาตให้อ่านคลิปบอร์ดอัตโนมัติ กรุณากด Ctrl+V (หรือ Cmd+V) ในช่องข้อความ');
+          return;
+        }
+        try {
+          const text = await navigator.clipboard.readText();
+          targetInput.value = text;
+          scheduleCompare(true);
+        } catch (_e) {
+          targetInput.focus();
+          showInlineError(errorEl, 'ไม่สามารถเข้าถึงคลิปบอร์ดได้ กรุณากด Ctrl+V (หรือ Cmd+V) เพื่อวางข้อความ');
+        }
+      }
+
+      $('pasteOriginalBtn').addEventListener('click', () => handlePaste(originalInput, originalError));
+      $('pasteModifiedBtn').addEventListener('click', () => handlePaste(modifiedInput, modifiedError));
+
+      // Per-pane Upload TXT
+      function handleFileUpload(fileInput, targetInput, errorEl) {
+        showInlineError(errorEl, '');
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          targetInput.value = typeof reader.result === 'string' ? reader.result : '';
+          fileInput.value = '';
+          scheduleCompare(true);
+        };
+        reader.onerror = () => {
+          showInlineError(errorEl, 'ไม่สามารถอ่านไฟล์ที่เลือกได้ กรุณาตรวจสอบว่าเป็นไฟล์ข้อความ (.txt)');
+          fileInput.value = '';
+        };
+        reader.readAsText(file, 'UTF-8');
+      }
+
+      $('uploadOriginalBtn').addEventListener('click', () => fileOriginal.click());
+      $('uploadModifiedBtn').addEventListener('click', () => fileModified.click());
+      fileOriginal.addEventListener('change', () => handleFileUpload(fileOriginal, originalInput, originalError));
+      fileModified.addEventListener('change', () => handleFileUpload(fileModified, modifiedInput, modifiedError));
+    })();
+  </script>
+</body>
+</html>

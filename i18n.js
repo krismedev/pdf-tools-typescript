@@ -404,6 +404,16 @@
       th: "สุ่มรหัสผ่านที่ปลอดภัยสูง ปรับความยาวและตัวอักษรได้ทันที",
       en: "Generate strong random passwords locally with custom length and characters.",
     },
+    "tool.difftext.name": { th: "เปรียบเทียบข้อความ (Diff Text)", en: "Text Diff Compare" },
+    "tool.difftext.desc": {
+      th: "เปรียบเทียบความต่างข้อความ 2 ชุดแบบ Side-by-Side และ Unified",
+      en: "Compare two texts side-by-side or unified by line, word, or character.",
+    },
+    "tool.colorextract.name": { th: "ดึงชุดสีจากรูปภาพ (Color Extractor)", en: "Image Color Extractor" },
+    "tool.colorextract.desc": {
+      th: "สกัดชุดสี HEX, RGB, HSL, OKLCH และชุดสีคู่ประสานจากรูปภาพ",
+      en: "Extract HEX, RGB, HSL, OKLCH palettes and color harmonies from images.",
+    },
 
     /* ===== Footer / modal ===== */
     "footer.privacy": {

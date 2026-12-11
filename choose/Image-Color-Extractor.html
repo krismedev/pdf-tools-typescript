@@ -1,0 +1,3028 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta name="google-adsense-account" content="ca-pub-6820575619799201">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6820575619799201" crossorigin="anonymous"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F5F7">
+  <title data-title-th="ดึงชุดสีจากรูปภาพ ออนไลน์ ฟรี — PaletteLab" data-title-en="Image Color Extractor — PaletteLab">ดึงชุดสีจากรูปภาพ ออนไลน์ ฟรี — PaletteLab</title>
+  <meta name="description" content="ดึงชุดสี (Color Palette) จากรูปภาพ PNG, JPG, WebP พร้อมค่า HEX, RGB, HSL, OKLCH และชุดสีคู่ประสาน ประมวลผลในเบราว์เซอร์ 100%">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link rel="stylesheet" href="tool.css">
+  <script src="../i18n.js"></script>
+  <script src="tool-i18n.js"></script>
+  <script src="memory-guard.js"></script>
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    :root {
+      --surface-variant: #F5F5F7;
+      --surface-elevated: #ffffff;
+      --border: #D2D2D7;
+      --border-subtle: #E5E5EA;
+      --ink-muted: #86868B;
+      --brand: #0071E3;
+      --brand-hover: #0076DF;
+      --brand-soft: rgba(0, 113, 227, 0.08);
+      --brand-ink: #ffffff;
+      --danger: #D70015;
+      --danger-soft: #FFEBEA;
+      --success: #288C3E;
+      --success-soft: #E8F8EE;
+      --radius-xl: 22px;
+      --shadow-sm: var(--shadow-xs);
+      --shadow-md: var(--shadow-card);
+      --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.14);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Noto Sans Thai", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --transition: 180ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .workspace {
+      width: min(100% - 32px, 1240px);
+    }
+
+    .ice-app {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .ice-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    html[lang="en"] .ice-th-only { display: none; }
+    html:not([lang="en"]) .ice-en-only { display: none; }
+
+    /* Buttons */
+    .ice-app .btn,
+    .history-drawer .btn,
+    .modal .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 36px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform 120ms ease, box-shadow var(--transition);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .ice-app .btn:active,
+    .history-drawer .btn:active,
+    .modal .btn:active {
+      transform: scale(0.98);
+    }
+
+    .ice-app .btn:focus-visible,
+    .history-drawer .btn:focus-visible,
+    .modal .btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .ice-app .btn:disabled,
+    .history-drawer .btn:disabled,
+    .modal .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .ice-app .btn-primary,
+    .history-drawer .btn-primary,
+    .modal .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+    }
+
+    .ice-app .btn-primary:hover:not(:disabled),
+    .history-drawer .btn-primary:hover:not(:disabled),
+    .modal .btn-primary:hover:not(:disabled) {
+      background: var(--brand-hover);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ice-app .btn-tonal,
+    .history-drawer .btn-tonal,
+    .modal .btn-tonal {
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .ice-app .btn-tonal:hover:not(:disabled),
+    .history-drawer .btn-tonal:hover:not(:disabled),
+    .modal .btn-tonal:hover:not(:disabled) {
+      filter: brightness(0.96);
+      box-shadow: none;
+    }
+
+    .ice-app .btn-outlined,
+    .history-drawer .btn-outlined,
+    .modal .btn-outlined {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .ice-app .btn-outlined:hover:not(:disabled),
+    .history-drawer .btn-outlined:hover:not(:disabled),
+    .modal .btn-outlined:hover:not(:disabled) {
+      background: var(--surface-variant);
+      box-shadow: none;
+    }
+
+    .ice-app .btn-ghost,
+    .history-drawer .btn-ghost,
+    .modal .btn-ghost {
+      background: transparent;
+      color: var(--ink-secondary);
+    }
+
+    .ice-app .btn-ghost:hover:not(:disabled),
+    .history-drawer .btn-ghost:hover:not(:disabled),
+    .modal .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-variant);
+      color: var(--ink);
+      box-shadow: none;
+    }
+
+    .ice-app .btn-danger-ghost,
+    .history-drawer .btn-danger-ghost,
+    .modal .btn-danger-ghost {
+      background: transparent;
+      color: var(--danger);
+    }
+
+    .ice-app .btn-danger-ghost:hover:not(:disabled),
+    .history-drawer .btn-danger-ghost:hover:not(:disabled),
+    .modal .btn-danger-ghost:hover:not(:disabled) {
+      background: var(--danger-soft);
+      box-shadow: none;
+    }
+
+    .ice-app .btn-icon,
+    .history-drawer .btn-icon,
+    .modal .btn-icon {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    .ice-app .btn-sm,
+    .history-drawer .btn-sm,
+    .modal .btn-sm {
+      min-height: 32px;
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    /* Surface Card */
+    .surface-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-subtitle {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    /* Large Upload Zone */
+    .upload-zone {
+      position: relative;
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      padding: 56px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      cursor: pointer;
+      transition: border-color var(--transition), background-color var(--transition), transform var(--transition);
+      min-height: 320px;
+    }
+
+    .upload-zone:hover {
+      border-color: var(--brand);
+      background: color-mix(in srgb, var(--brand-soft) 35%, var(--surface));
+    }
+
+    .upload-zone.drag-over {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      transform: scale(1.005);
+    }
+
+    .upload-icon-wrap {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .upload-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .upload-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      max-width: 480px;
+    }
+
+    .upload-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .upload-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 2px 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: var(--surface-variant);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--ink-secondary);
+    }
+
+    .error-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .error-banner.visible {
+      display: flex;
+    }
+
+    /* Workspace Grid (Original Image + Controls) */
+    .workspace-section {
+      display: none;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .workspace-section.active {
+      display: flex;
+      animation: fadeSlideUp 280ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .top-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: stretch;
+      }
+    }
+
+    /* Image Preview Card */
+    .preview-card {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .preview-stage {
+      position: relative;
+      flex: 1;
+      min-height: 240px;
+      max-height: 400px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-variant);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .preview-stage.drag-over {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .preview-img {
+      max-width: 100%;
+      max-height: 376px;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+      display: block;
+    }
+
+    .preview-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .file-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .file-name {
+      font-weight: 500;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 300px;
+    }
+
+    .preview-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Controls Card */
+    .controls-card {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .control-value {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    /* Segmented Pills */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      flex: 1;
+      min-width: 48px;
+      padding: 8px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .pill-btn:hover {
+      background: var(--surface-variant);
+      color: var(--ink);
+    }
+
+    .pill-btn.active {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand);
+      font-weight: 600;
+    }
+
+    .pill-btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    /* Select */
+    .select-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      cursor: pointer;
+      transition: border-color var(--transition);
+    }
+
+    .select-input:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+    }
+
+    /* Range Slider */
+    .range-input {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-variant);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .range-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--brand);
+      border: 2px solid var(--surface);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 120ms ease;
+    }
+
+    .range-input::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    .range-input::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--brand);
+      border: 2px solid var(--surface);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
+
+    /* Switch */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: var(--border);
+      transition: background-color var(--transition);
+      cursor: pointer;
+    }
+
+    .switch-track::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.25);
+      transition: transform var(--transition);
+    }
+
+    .switch input:checked + .switch-track {
+      background: var(--brand);
+    }
+
+    .switch input:checked + .switch-track::before {
+      transform: translateX(20px);
+    }
+
+    .switch input:focus-visible + .switch-track {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border-subtle);
+      margin: 2px 0;
+    }
+
+    /* Processing Bar */
+    .processing-bar {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .processing-bar.visible {
+      display: flex;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid color-mix(in srgb, var(--brand) 25%, transparent);
+      border-top-color: var(--brand);
+      border-radius: 50%;
+      animation: spin 750ms linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Export Buttons Row */
+    .export-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Palette Grid */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .color-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      animation: cardPop 260ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+
+    .color-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border);
+    }
+
+    @keyframes cardPop {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .color-swatch {
+      position: relative;
+      height: 128px;
+      width: 100%;
+      border: none;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      text-align: right;
+      transition: filter var(--transition);
+    }
+
+    .color-swatch:hover {
+      filter: brightness(1.03);
+    }
+
+    .color-swatch:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: -3px;
+    }
+
+    .swatch-pct {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .swatch-hint {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+
+    .color-swatch:hover .swatch-hint,
+    .color-swatch.copied .swatch-hint {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .color-card-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pct-bar-track {
+      height: 4px;
+      width: 100%;
+      background: var(--surface-variant);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+
+    .pct-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 320ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4px 6px;
+      border-radius: var(--radius-sm);
+      transition: background-color var(--transition);
+    }
+
+    .code-row:hover {
+      background: var(--surface-variant);
+    }
+
+    .code-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .code-tag {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      width: 26px;
+      flex-shrink: 0;
+      letter-spacing: 0.03em;
+    }
+
+    .code-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .copy-mini-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 4px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .copy-mini-btn:hover {
+      background: var(--surface);
+      color: var(--brand);
+    }
+
+    .copy-mini-btn.copied {
+      color: var(--success);
+      background: var(--success-soft);
+    }
+
+    /* Gradient Section */
+    .gradient-preview-box {
+      height: 140px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+      margin-bottom: 14px;
+      transition: background 240ms ease;
+    }
+
+    .gradient-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .angle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 220px;
+      max-width: 360px;
+    }
+
+    .css-preview-line {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-variant);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-secondary);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    /* Color Harmony Section */
+    .harmony-base-picker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .harmony-base-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 140ms ease, box-shadow 140ms ease;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12);
+    }
+
+    .harmony-base-dot:hover {
+      transform: scale(1.1);
+    }
+
+    .harmony-base-dot.active {
+      border-color: var(--surface);
+      box-shadow: 0 0 0 2.5px var(--brand);
+      transform: scale(1.1);
+    }
+
+    .harmony-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .harmony-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      background: var(--surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .harmony-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .harmony-swatches {
+      display: flex;
+      gap: 6px;
+    }
+
+    .harmony-chip {
+      flex: 1;
+      height: 54px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 5px 4px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      transition: transform 140ms ease;
+    }
+
+    .harmony-chip:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Drawer / Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease;
+    }
+
+    .backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .history-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      width: min(420px, 100vw);
+      background: var(--surface);
+      border-left: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 240ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .history-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .drawer-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .history-empty {
+      margin: auto 0;
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--ink-secondary);
+      font-size: 14px;
+    }
+
+    .history-item {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .history-item:hover {
+      border-color: var(--brand);
+      background: color-mix(in srgb, var(--brand-soft) 25%, var(--surface));
+    }
+
+    .history-item-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .history-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      background: var(--surface-variant);
+      flex-shrink: 0;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .history-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .history-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .history-date {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .history-strip {
+      display: flex;
+      height: 22px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .history-strip span {
+      flex: 1;
+    }
+
+    /* Export Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-card {
+      position: relative;
+      z-index: 2;
+      width: min(680px, 100%);
+      max-height: 86vh;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: fadeSlideUp 200ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .modal-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-code {
+      margin: 0;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-variant);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--ink);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .modal-png-preview {
+      max-width: 100%;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .modal-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .confirm-inline {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .confirm-inline.visible {
+      display: flex;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 600px) {
+      .surface-card {
+        padding: 18px;
+      }
+      .upload-zone {
+        padding: 36px 16px;
+        min-height: 260px;
+      }
+      .palette-grid {
+        grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body data-tool="image-color-extractor">
+  <header class="top"><a class="brand" href="../">PDF <i>Tools</i></a><nav class="nav" aria-label="เมนูหลัก"><a href="../">หน้าแรก</a><button class="menubtn" type="button" aria-label="เปิดเมนูเครื่องมือ">☰</button></nav></header>
+
+  <main class="workspace">
+    <section class="intro">
+      <span class="eyebrow">
+        <span class="ice-th-only">เครื่องมือเสริม</span>
+        <span class="ice-en-only">Utility Tool</span>
+      </span>
+      <h1>
+        <span id="toolIcon">🎨</span>
+        <span id="pageTitle">
+          <span class="ice-th-only">ดึงชุดสีจากรูปภาพ (Color Extractor)</span>
+          <span class="ice-en-only">Image Color Extractor (PaletteLab)</span>
+        </span>
+      </h1>
+      <p id="pageDescription">
+        <span class="ice-th-only">ดึงชุดสีจากรูปภาพพร้อมค่า HEX, RGB, HSL, OKLCH และชุดสีคู่ประสาน ประมวลผลในเบราว์เซอร์ 100%</span>
+        <span class="ice-en-only">Extract color palettes from images with HEX, RGB, HSL, OKLCH &amp; color harmonies — 100% client-side.</span>
+      </p>
+    </section>
+
+    <div class="ice-app">
+      <div class="ice-toolbar">
+        <button id="btn-history" class="btn btn-outlined btn-sm" type="button" aria-label="เปิดประวัติ Palette">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>ประวัติ</span>
+        </button>
+      </div>
+
+      <div id="error-banner" class="error-banner" role="alert">
+      <span id="error-text"></span>
+      <button id="btn-dismiss-error" class="btn btn-ghost btn-sm" type="button">ปิด</button>
+    </div>
+
+    <input id="file-input" class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp">
+
+    <!-- Large Upload Area -->
+    <section id="upload-section">
+      <div id="drop-zone" class="upload-zone" tabindex="0" role="button" aria-label="ลากและวางรูปภาพ หรือคลิกเพื่อเลือกไฟล์">
+        <div class="upload-icon-wrap" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3" ry="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <h1 class="upload-title">ลากและวางรูปภาพที่นี่ เพื่อดึงชุดสี</h1>
+        <p class="upload-desc">
+          ประมวลผลภาพทั้งหมดบนเบราว์เซอร์ของคุณด้วย Web Worker โดยไม่มีการอัปโหลดภาพไปยังเซิร์ฟเวอร์
+        </p>
+        <div class="upload-actions">
+          <button id="btn-select-file" class="btn btn-primary" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>เลือกไฟล์จากเครื่อง</span>
+          </button>
+          <button id="btn-paste-clipboard" class="btn btn-tonal" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+            <span>วางภาพจาก Clipboard</span>
+          </button>
+        </div>
+        <div class="upload-meta">
+          <span>รองรับ JPG, PNG, WebP</span>
+          <span>•</span>
+          <span>กด <span class="kbd">Ctrl</span> + <span class="kbd">V</span> เพื่อวางภาพได้ทันที</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Workspace -->
+    <section id="workspace-section" class="workspace-section" aria-live="polite">
+      <div class="top-grid">
+        <!-- Original Image Preview -->
+        <div class="surface-card preview-card">
+          <div class="section-header" style="margin-bottom:0">
+            <div>
+              <h2 class="section-title">ภาพต้นฉบับ</h2>
+              <p class="section-subtitle">ลากภาพใหม่มาวางทับ หรือกด Ctrl+V เพื่อเปลี่ยนภาพ</p>
+            </div>
+          </div>
+
+          <div id="preview-stage" class="preview-stage">
+            <img id="preview-img" class="preview-img" alt="ตัวอย่างรูปภาพที่อัปโหลด">
+          </div>
+
+          <div class="preview-footer">
+            <div class="file-info">
+              <span id="file-name" class="file-name">-</span>
+              <span id="file-dimensions">-</span>
+            </div>
+            <div class="preview-actions">
+              <button id="btn-change-image" class="btn btn-outlined btn-sm" type="button">เปลี่ยนรูปภาพ</button>
+              <button id="btn-paste-workspace" class="btn btn-tonal btn-sm" type="button">วางจาก Clipboard</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Extraction & Adjustment Controls -->
+        <div class="surface-card controls-card">
+          <div class="section-header" style="margin-bottom:0">
+            <div>
+              <h2 class="section-title">ตั้งค่าการสกัดสี</h2>
+              <p class="section-subtitle">ปรับจำนวนสี Algorithm และความเข้มของชุดสี</p>
+            </div>
+          </div>
+
+          <!-- Color Count -->
+          <div class="control-group">
+            <div class="control-label-row">
+              <span>จำนวนสีที่ต้องการ</span>
+              <span id="count-label" class="control-value">5 สี</span>
+            </div>
+            <div class="pill-group" id="count-pills" role="group" aria-label="เลือกจำนวนสี">
+              <button class="pill-btn" type="button" data-count="3">3</button>
+              <button class="pill-btn active" type="button" data-count="5">5</button>
+              <button class="pill-btn" type="button" data-count="8">8</button>
+              <button class="pill-btn" type="button" data-count="10">10</button>
+              <button class="pill-btn" type="button" data-count="12">12</button>
+            </div>
+          </div>
+
+          <!-- Algorithm -->
+          <div class="control-group">
+            <label class="control-label-row" for="algo-select">
+              <span>Algorithm การจัดกลุ่มสี</span>
+            </label>
+            <select id="algo-select" class="select-input">
+              <option value="kmeans">K-Means++ Clustering (แม่นยำ สมดุล)</option>
+              <option value="mediancut">Median Cut Quantization (แยกโทนสีเด่น)</option>
+              <option value="octree">Color Quantization / Histogram (รวดเร็ว)</option>
+            </select>
+          </div>
+
+          <!-- Separate Similar Colors -->
+          <div class="control-group">
+            <div class="switch-row">
+              <label for="dedupe-toggle" style="font-size:13px;font-weight:500;cursor:pointer">แยกสีที่ใกล้เคียงกัน (Merge Similar Colors)</label>
+              <label class="switch">
+                <input id="dedupe-toggle" type="checkbox" checked>
+                <span class="switch-track"></span>
+              </label>
+            </div>
+            <div id="dedupe-slider-wrap">
+              <div class="control-label-row" style="margin-top:4px">
+                <span style="font-size:12px;color:var(--ink-secondary)">ระยะห่างสีขั้นต่ำ (Delta-E)</span>
+                <span id="dedupe-val" class="control-value">18</span>
+              </div>
+              <input id="dedupe-range" class="range-input" type="range" min="6" max="42" step="2" value="18">
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Color Intensity Adjustments -->
+          <div class="control-group">
+            <div class="control-label-row">
+              <span>ปรับความเข้มของสี (Saturation &amp; Lightness)</span>
+              <button id="btn-reset-intensity" class="btn btn-ghost btn-sm" type="button" style="padding:2px 8px;font-size:12px">รีเซ็ต</button>
+            </div>
+
+            <div>
+              <div class="control-label-row" style="margin-bottom:4px">
+                <span style="font-size:12px;color:var(--ink-secondary)">ความอิ่มตัวของสี (Saturation)</span>
+                <span id="sat-val" class="control-value">0%</span>
+              </div>
+              <input id="sat-range" class="range-input" type="range" min="-50" max="50" step="1" value="0">
+            </div>
+
+            <div>
+              <div class="control-label-row" style="margin-bottom:4px">
+                <span style="font-size:12px;color:var(--ink-secondary)">ความสว่าง (Lightness)</span>
+                <span id="light-val" class="control-value">0%</span>
+              </div>
+              <input id="light-range" class="range-input" type="range" min="-30" max="30" step="1" value="0">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extracted Palette Grid Card -->
+      <div class="surface-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Color Palette</h2>
+            <p class="section-subtitle">คลิกที่สีเพื่อ Copy HEX หรือกดคัดลอกค่า HEX, RGB, HSL แยกตามต้องการ</p>
+          </div>
+          <div class="export-group">
+            <button id="btn-export-png" class="btn btn-outlined btn-sm" type="button">Export PNG</button>
+            <button id="btn-export-json" class="btn btn-outlined btn-sm" type="button">Export JSON</button>
+            <button id="btn-export-css" class="btn btn-primary btn-sm" type="button">Export CSS Variables</button>
+          </div>
+        </div>
+
+        <div id="processing-bar" class="processing-bar" role="status">
+          <div class="spinner" aria-hidden="true"></div>
+          <span id="processing-text">กำลังวิเคราะห์สีด้วย Web Worker...</span>
+        </div>
+
+        <div id="palette-grid" class="palette-grid"></div>
+      </div>
+
+      <!-- Gradient Preview Card -->
+      <div class="surface-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Gradient จากชุดสี</h2>
+            <p class="section-subtitle">สร้าง CSS Linear Gradient อัตโนมัติจากสีที่สกัดได้</p>
+          </div>
+          <button id="btn-copy-gradient" class="btn btn-tonal btn-sm" type="button">Copy CSS Gradient</button>
+        </div>
+
+        <div id="gradient-box" class="gradient-preview-box"></div>
+
+        <div class="gradient-controls">
+          <div class="angle-wrap">
+            <label for="gradient-angle" style="font-size:13px;font-weight:500;white-space:nowrap">มุม Gradient</label>
+            <input id="gradient-angle" class="range-input" type="range" min="0" max="360" step="5" value="135">
+            <span id="gradient-angle-val" class="control-value" style="min-width:36px">135°</span>
+          </div>
+        </div>
+        <div id="gradient-css-code" class="css-preview-line"></div>
+      </div>
+
+      <!-- Color Harmony Card -->
+      <div class="surface-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Color Harmony</h2>
+            <p class="section-subtitle">เลือกสีหลักจาก Palette ด้านล่างเพื่อสร้างชุดสีคู่ประสาน (คลิกสีเพื่อ Copy HEX)</p>
+          </div>
+        </div>
+
+        <div id="harmony-base-picker" class="harmony-base-picker" role="group" aria-label="เลือกสีหลักสำหรับ Color Harmony"></div>
+        <div id="harmony-grid" class="harmony-grid"></div>
+      </div>
+    </section>
+
+      <div class="privacy">
+        <span class="ice-th-only"><strong>เป็นส่วนตัว 100%:</strong> รูปภาพทั้งหมดถูกประมวลผลภายในเบราว์เซอร์ของคุณเท่านั้น ไม่มีการอัปโหลดหรือส่งออกนอกเครื่อง</span>
+        <span class="ice-en-only"><strong>100% Private:</strong> All images are processed locally inside your browser. Nothing is ever uploaded or transmitted.</span>
+      </div>
+    </div>
+
+    <div class="tool-foot-nav">
+      <a class="backlink" href="../"><span class="ice-th-only">← กลับไปเลือกเครื่องมือ</span><span class="ice-en-only">← Back to all tools</span></a>
+    </div>
+  </main>
+
+  <!-- History Drawer -->
+  <div id="drawer-backdrop" class="backdrop"></div>
+  <aside id="history-drawer" class="history-drawer" aria-label="ประวัติ Palette ในเครื่อง">
+    <div class="drawer-header">
+      <div>
+        <h2 class="section-title" style="font-size:17px">ประวัติ Palette</h2>
+        <p class="section-subtitle" id="history-storage-note">บันทึกไว้ใน IndexedDB บนเครื่องของคุณ</p>
+      </div>
+      <button id="btn-close-history" class="btn btn-ghost btn-icon" type="button" aria-label="ปิดประวัติ">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div id="history-list" class="drawer-body">
+      <div class="history-empty">ยังไม่มีประวัติ Palette ที่บันทึกไว้</div>
+    </div>
+
+    <div class="drawer-footer">
+      <button id="btn-clear-history" class="btn btn-danger-ghost btn-sm" type="button">ล้างประวัติทั้งหมด</button>
+      <div id="clear-confirm" class="confirm-inline">
+        <span>ยืนยันล้างทั้งหมด?</span>
+        <button id="btn-confirm-clear" class="btn btn-danger-ghost btn-sm" type="button" style="font-weight:600">ยืนยัน</button>
+        <button id="btn-cancel-clear" class="btn btn-ghost btn-sm" type="button">ยกเลิก</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Export Modal -->
+  <div id="export-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+    <div id="export-modal-backdrop" class="backdrop open" style="position:absolute"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="export-modal-title" class="modal-title">Export Palette</h3>
+        <button id="btn-close-modal" class="btn btn-ghost btn-icon" type="button" aria-label="ปิดหน้าต่าง">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="export-modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="btn-modal-copy" class="btn btn-tonal btn-sm" type="button" style="display:none">คัดลอกโค้ด</button>
+        <button id="btn-modal-download" class="btn btn-primary btn-sm" type="button">ดาวน์โหลดไฟล์</button>
+        <button id="btn-modal-done" class="btn btn-outlined btn-sm" type="button">ปิด</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="menu.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      /* =========================================================
+       * 1. COLOR MATH UTILITIES (RGB, HEX, HSL, Contrast, Harmony)
+       * ========================================================= */
+      function clamp(v, min, max) {
+        return Math.min(max, Math.max(min, v));
+      }
+
+      function rgbToHex(r, g, b) {
+        const toHex = (n) => clamp(Math.round(n), 0, 255).toString(16).padStart(2, '0');
+        return ('#' + toHex(r) + toHex(g) + toHex(b)).toUpperCase();
+      }
+
+      function rgbToHsl(r, g, b) {
+        const rn = r / 255;
+        const gn = g / 255;
+        const bn = b / 255;
+        const max = Math.max(rn, gn, bn);
+        const min = Math.min(rn, gn, bn);
+        let h = 0;
+        let s = 0;
+        const l = (max + min) / 2;
+        if (max !== min) {
+          const d = max - min;
+          s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+          switch (max) {
+            case rn: h = ((gn - bn) / d + (gn < bn ? 6 : 0)); break;
+            case gn: h = ((bn - rn) / d + 2); break;
+            case bn: h = ((rn - gn) / d + 4); break;
+          }
+          h /= 6;
+        }
+        return {
+          h: Math.round(h * 360),
+          s: Math.round(s * 100),
+          l: Math.round(l * 100)
+        };
+      }
+
+      function hslToRgb(h, s, l) {
+        const hn = (((h % 360) + 360) % 360) / 360;
+        const sn = clamp(s, 0, 100) / 100;
+        const ln = clamp(l, 0, 100) / 100;
+
+        if (sn === 0) {
+          const v = Math.round(ln * 255);
+          return { r: v, g: v, b: v };
+        }
+        const hue2rgb = (p, q, t) => {
+          if (t < 0) t += 1;
+          if (t > 1) t -= 1;
+          if (t < 1 / 6) return p + (q - p) * 6 * t;
+          if (t < 1 / 2) return q;
+          if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+          return p;
+        };
+        const q = ln < 0.5 ? ln * (1 + sn) : ln + sn - ln * sn;
+        const p = 2 * ln - q;
+        return {
+          r: Math.round(hue2rgb(p, q, hn + 1 / 3) * 255),
+          g: Math.round(hue2rgb(p, q, hn) * 255),
+          b: Math.round(hue2rgb(p, q, hn - 1 / 3) * 255)
+        };
+      }
+
+      function getContrastInk(r, g, b) {
+        const yiq = (r * 299 + g * 587 + b * 114) / 1000;
+        return yiq >= 148 ? '#1f1f1f' : '#ffffff';
+      }
+
+      function adjustColor(color, satDelta, lightDelta) {
+        const hsl = rgbToHsl(color.r, color.g, color.b);
+        const s = clamp(hsl.s + satDelta, 0, 100);
+        const l = clamp(hsl.l + lightDelta, 4, 96);
+        const rgb = hslToRgb(hsl.h, s, l);
+        const finalHsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+        return {
+          r: rgb.r,
+          g: rgb.g,
+          b: rgb.b,
+          hex: rgbToHex(rgb.r, rgb.g, rgb.b),
+          rgbStr: `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`,
+          hslStr: `hsl(${finalHsl.h}, ${finalHsl.s}%, ${finalHsl.l}%)`,
+          hsl: finalHsl,
+          percentage: color.percentage
+        };
+      }
+
+      function generateHarmonies(baseColor) {
+        const { h, s, l } = baseColor.hsl;
+        const mk = (hueShift, sShift = 0, lShift = 0) => {
+          const rgb = hslToRgb(h + hueShift, clamp(s + sShift, 10, 100), clamp(l + lShift, 12, 90));
+          return { ...rgb, hex: rgbToHex(rgb.r, rgb.g, rgb.b) };
+        };
+        return [
+          {
+            name: 'Complementary (สีคู่ตรงข้าม)',
+            colors: [mk(0), mk(180)]
+          },
+          {
+            name: 'Analogous (สีข้างเคียง)',
+            colors: [mk(-30), mk(0), mk(30)]
+          },
+          {
+            name: 'Triadic (สีสามเส้า)',
+            colors: [mk(0), mk(120), mk(240)]
+          },
+          {
+            name: 'Split-Complementary (สีตรงข้ามเยื้อง)',
+            colors: [mk(0), mk(150), mk(210)]
+          },
+          {
+            name: 'Tetradic (สีสี่เส้า)',
+            colors: [mk(0), mk(90), mk(180), mk(270)]
+          }
+        ];
+      }
+
+      /* =========================================================
+       * 2. WEB WORKER (K-Means++, Median Cut, Quantization + Lab Dedupe)
+       * ========================================================= */
+      function workerMainScript() {
+        function rgbToLab(r, g, b) {
+          let rn = r / 255, gn = g / 255, bn = b / 255;
+          rn = rn > 0.04045 ? Math.pow((rn + 0.055) / 1.055, 2.4) : rn / 12.92;
+          gn = gn > 0.04045 ? Math.pow((gn + 0.055) / 1.055, 2.4) : gn / 12.92;
+          bn = bn > 0.04045 ? Math.pow((bn + 0.055) / 1.055, 2.4) : bn / 12.92;
+
+          let x = (rn * 0.4124 + gn * 0.3576 + bn * 0.1805) / 0.95047;
+          let y = (rn * 0.2126 + gn * 0.7152 + bn * 0.0722) / 1.00000;
+          let z = (rn * 0.0193 + gn * 0.1192 + bn * 0.9505) / 1.08883;
+
+          const f = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+          x = f(x); y = f(y); z = f(z);
+          return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+        }
+
+        function labDist(a, b) {
+          const dl = a[0] - b[0];
+          const da = a[1] - b[1];
+          const db = a[2] - b[2];
+          return Math.sqrt(dl * dl + da * da + db * db);
+        }
+
+        function samplePixels(data) {
+          const pixels = [];
+          const totalPx = data.length / 4;
+          const step = Math.max(1, Math.floor(totalPx / 28000));
+          for (let i = 0; i < data.length; i += 4 * step) {
+            if (data[i + 3] < 128) continue;
+            pixels.push([data[i], data[i + 1], data[i + 2]]);
+          }
+          if (pixels.length === 0) {
+            for (let i = 0; i < data.length; i += 4 * step) {
+              pixels.push([data[i], data[i + 1], data[i + 2]]);
+            }
+          }
+          return pixels;
+        }
+
+        function runKMeans(pixels, k) {
+          const n = pixels.length;
+          if (n === 0) return [];
+          const targetK = Math.min(k, n);
+
+          // Deterministic-ish K-Means++ initialization
+          const centroids = [];
+          centroids.push(pixels[Math.floor(n / 2)].slice());
+
+          const minDistSq = new Float64Array(n).fill(Infinity);
+          for (let c = 1; c < targetK; c++) {
+            const last = centroids[c - 1];
+            let maxD = -1;
+            let bestIdx = 0;
+            for (let i = 0; i < n; i++) {
+              const p = pixels[i];
+              const dr = p[0] - last[0];
+              const dg = p[1] - last[1];
+              const db = p[2] - last[2];
+              const d = dr * dr + dg * dg + db * db;
+              if (d < minDistSq[i]) minDistSq[i] = d;
+              if (minDistSq[i] > maxD) {
+                maxD = minDistSq[i];
+                bestIdx = i;
+              }
+            }
+            centroids.push(pixels[bestIdx].slice());
+          }
+
+          const assignments = new Int32Array(n);
+          const sumsR = new Float64Array(targetK);
+          const sumsG = new Float64Array(targetK);
+          const sumsB = new Float64Array(targetK);
+          const counts = new Int32Array(targetK);
+
+          for (let iter = 0; iter < 22; iter++) {
+            sumsR.fill(0); sumsG.fill(0); sumsB.fill(0); counts.fill(0);
+            let changed = 0;
+
+            for (let i = 0; i < n; i++) {
+              const p = pixels[i];
+              let best = 0;
+              let bestDist = Infinity;
+              for (let c = 0; c < targetK; c++) {
+                const ctr = centroids[c];
+                const dr = p[0] - ctr[0];
+                const dg = p[1] - ctr[1];
+                const db = p[2] - ctr[2];
+                const d = dr * dr + dg * dg + db * db;
+                if (d < bestDist) {
+                  bestDist = d;
+                  best = c;
+                }
+              }
+              if (assignments[i] !== best) {
+                assignments[i] = best;
+                changed++;
+              }
+              sumsR[best] += p[0];
+              sumsG[best] += p[1];
+              sumsB[best] += p[2];
+              counts[best]++;
+            }
+
+            for (let c = 0; c < targetK; c++) {
+              if (counts[c] > 0) {
+                centroids[c][0] = sumsR[c] / counts[c];
+                centroids[c][1] = sumsG[c] / counts[c];
+                centroids[c][2] = sumsB[c] / counts[c];
+              }
+            }
+            if (changed === 0) break;
+          }
+
+          const results = [];
+          for (let c = 0; c < targetK; c++) {
+            if (counts[c] > 0) {
+              results.push({
+                r: Math.round(centroids[c][0]),
+                g: Math.round(centroids[c][1]),
+                b: Math.round(centroids[c][2]),
+                count: counts[c]
+              });
+            }
+          }
+          return results;
+        }
+
+        function runMedianCut(pixels, k) {
+          if (pixels.length === 0) return [];
+          const buckets = [pixels.slice()];
+
+          function rangeChannel(bucket) {
+            let minR = 255, maxR = 0, minG = 255, maxG = 0, minB = 255, maxB = 0;
+            for (let i = 0; i < bucket.length; i++) {
+              const p = bucket[i];
+              if (p[0] < minR) minR = p[0];
+              if (p[0] > maxR) maxR = p[0];
+              if (p[1] < minG) minG = p[1];
+              if (p[1] > maxG) maxG = p[1];
+              if (p[2] < minB) minB = p[2];
+              if (p[2] > maxB) maxB = p[2];
+            }
+            const rRange = maxR - minR;
+            const gRange = maxG - minG;
+            const bRange = maxB - minB;
+            const maxRange = Math.max(rRange, gRange, bRange);
+            const ch = maxRange === rRange ? 0 : (maxRange === gRange ? 1 : 2);
+            return { ch, score: maxRange * Math.sqrt(bucket.length) };
+          }
+
+          while (buckets.length < k) {
+            let splitIdx = -1;
+            let bestScore = -1;
+            let splitCh = 0;
+            for (let i = 0; i < buckets.length; i++) {
+              if (buckets[i].length < 2) continue;
+              const info = rangeChannel(buckets[i]);
+              if (info.score > bestScore) {
+                bestScore = info.score;
+                splitIdx = i;
+                splitCh = info.ch;
+              }
+            }
+            if (splitIdx === -1) break;
+            const target = buckets.splice(splitIdx, 1)[0];
+            target.sort((a, b) => a[splitCh] - b[splitCh]);
+            const mid = Math.floor(target.length / 2);
+            buckets.push(target.slice(0, mid));
+            buckets.push(target.slice(mid));
+          }
+
+          return buckets.map((b) => {
+            let sr = 0, sg = 0, sb = 0;
+            for (let i = 0; i < b.length; i++) {
+              sr += b[i][0];
+              sg += b[i][1];
+              sb += b[i][2];
+            }
+            return {
+              r: Math.round(sr / b.length),
+              g: Math.round(sg / b.length),
+              b: Math.round(sb / b.length),
+              count: b.length
+            };
+          });
+        }
+
+        function runQuantization(pixels, k) {
+          // 5-bit per channel spatial histogram quantization
+          const map = new Map();
+          for (let i = 0; i < pixels.length; i++) {
+            const p = pixels[i];
+            const key = ((p[0] >> 3) << 10) | ((p[1] >> 3) << 5) | (p[2] >> 3);
+            let entry = map.get(key);
+            if (!entry) {
+              entry = { sr: 0, sg: 0, sb: 0, count: 0 };
+              map.set(key, entry);
+            }
+            entry.sr += p[0];
+            entry.sg += p[1];
+            entry.sb += p[2];
+            entry.count++;
+          }
+          const arr = Array.from(map.values())
+            .sort((a, b) => b.count - a.count)
+            .slice(0, Math.max(k * 3, 28))
+            .map((e) => ({
+              r: Math.round(e.sr / e.count),
+              g: Math.round(e.sg / e.count),
+              b: Math.round(e.sb / e.count),
+              count: e.count
+            }));
+          return arr;
+        }
+
+        function mergeSimilarColors(clusters, targetCount, threshold) {
+          const sorted = clusters.slice().sort((a, b) => b.count - a.count);
+          const withLab = sorted.map((c) => ({ ...c, lab: rgbToLab(c.r, c.g, c.b) }));
+
+          if (threshold <= 0) {
+            const top = withLab.slice(0, targetCount);
+            const sum = top.reduce((acc, c) => acc + c.count, 0) || 1;
+            return top.map((c) => ({
+              r: c.r, g: c.g, b: c.b,
+              percentage: +(c.count / sum * 100).toFixed(1)
+            }));
+          }
+
+          const kept = [];
+          for (let i = 0; i < withLab.length; i++) {
+            const cand = withLab[i];
+            let merged = false;
+            for (let j = 0; j < kept.length; j++) {
+              if (labDist(cand.lab, kept[j].lab) < threshold) {
+                const total = kept[j].count + cand.count;
+                kept[j].r = Math.round((kept[j].r * kept[j].count + cand.r * cand.count) / total);
+                kept[j].g = Math.round((kept[j].g * kept[j].count + cand.g * cand.count) / total);
+                kept[j].b = Math.round((kept[j].b * kept[j].count + cand.b * cand.count) / total);
+                kept[j].count = total;
+                kept[j].lab = rgbToLab(kept[j].r, kept[j].g, kept[j].b);
+                merged = true;
+                break;
+              }
+            }
+            if (!merged) {
+              kept.push({ ...cand });
+            }
+          }
+
+          kept.sort((a, b) => b.count - a.count);
+          const finalColors = kept.slice(0, targetCount);
+          const sum = finalColors.reduce((acc, c) => acc + c.count, 0) || 1;
+          return finalColors.map((c) => ({
+            r: c.r,
+            g: c.g,
+            b: c.b,
+            percentage: +(c.count / sum * 100).toFixed(1)
+          }));
+        }
+
+        function extract(payload) {
+          const { pixelsBuffer, count, algorithm, dedupeEnabled, dedupeThreshold } = payload;
+          const data = new Uint8ClampedArray(pixelsBuffer);
+          const pixels = samplePixels(data);
+          const candidateK = dedupeEnabled ? Math.min(Math.max(count * 2 + 4, 14), 32) : count;
+
+          let clusters;
+          if (algorithm === 'mediancut') {
+            clusters = runMedianCut(pixels, candidateK);
+          } else if (algorithm === 'octree') {
+            clusters = runQuantization(pixels, candidateK);
+          } else {
+            clusters = runKMeans(pixels, candidateK);
+          }
+
+          const threshold = dedupeEnabled ? dedupeThreshold : 0;
+          return mergeSimilarColors(clusters, count, threshold);
+        }
+
+        self.onmessage = function(e) {
+          const { jobId } = e.data;
+          try {
+            const colors = extract(e.data);
+            self.postMessage({ jobId, colors });
+          } catch (err) {
+            self.postMessage({ jobId, error: err && err.message ? err.message : 'Extraction failed' });
+          }
+        };
+      }
+
+      let workerInstance = null;
+      let workerFailed = false;
+      function getWorker() {
+        if (workerFailed) return null;
+        if (workerInstance) return workerInstance;
+        try {
+          const src = `(${workerMainScript.toString()})();`;
+          const blob = new Blob([src], { type: 'application/javascript' });
+          const url = URL.createObjectURL(blob);
+          workerInstance = new Worker(url);
+          return workerInstance;
+        } catch (_) {
+          workerFailed = true;
+          return null;
+        }
+      }
+
+      function runExtractionJob(pixelData, options) {
+        return new Promise((resolve, reject) => {
+          const w = getWorker();
+          const copyBuf = pixelData.slice().buffer;
+          const jobId = Date.now() + Math.random();
+
+          if (w) {
+            const onMsg = (e) => {
+              if (e.data && e.data.jobId === jobId) {
+                w.removeEventListener('message', onMsg);
+                w.removeEventListener('error', onErr);
+                if (e.data.error) reject(new Error(e.data.error));
+                else resolve(e.data.colors);
+              }
+            };
+            const onErr = (err) => {
+              w.removeEventListener('message', onMsg);
+              w.removeEventListener('error', onErr);
+              reject(err);
+            };
+            w.addEventListener('message', onMsg);
+            w.addEventListener('error', onErr);
+            w.postMessage({
+              jobId,
+              pixelsBuffer: copyBuf,
+              count: options.count,
+              algorithm: options.algorithm,
+              dedupeEnabled: options.dedupeEnabled,
+              dedupeThreshold: options.dedupeThreshold
+            }, [copyBuf]);
+          } else {
+            // Safe async fallback if Worker is blocked by sandbox CSP
+            setTimeout(() => {
+              try {
+                const fakeSelf = { postMessage: (msg) => resolve(msg.colors) };
+                const fn = new Function('self', `(${workerMainScript.toString()})();`);
+                fn(fakeSelf);
+                fakeSelf.onmessage({
+                  data: {
+                    jobId,
+                    pixelsBuffer: copyBuf,
+                    count: options.count,
+                    algorithm: options.algorithm,
+                    dedupeEnabled: options.dedupeEnabled,
+                    dedupeThreshold: options.dedupeThreshold
+                  }
+                });
+              } catch (err) {
+                reject(err);
+              }
+            }, 16);
+          }
+        });
+      }
+
+      /* =========================================================
+       * 3. INDEXEDDB PALETTE HISTORY (with safe memory fallback)
+       * ========================================================= */
+      const DB_NAME = 'PaletteLabDB';
+      const STORE_NAME = 'palettes';
+      let dbPromise = null;
+      let memoryHistory = [];
+      let usingMemoryFallback = false;
+
+      function openHistoryDB() {
+        if (usingMemoryFallback) return Promise.resolve(null);
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise((resolve) => {
+          try {
+            if (!('indexedDB' in window)) {
+              usingMemoryFallback = true;
+              resolve(null);
+              return;
+            }
+            const req = indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(STORE_NAME)) {
+                const store = db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+                store.createIndex('createdAt', 'createdAt', { unique: false });
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => {
+              usingMemoryFallback = true;
+              resolve(null);
+            };
+          } catch (_) {
+            usingMemoryFallback = true;
+            resolve(null);
+          }
+        });
+        return dbPromise;
+      }
+
+      async function saveHistoryEntry(entry) {
+        const db = await openHistoryDB();
+        if (!db) {
+          memoryHistory = [entry, ...memoryHistory].slice(0, 30);
+          return;
+        }
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).put(entry);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (_) {
+            resolve();
+          }
+        });
+      }
+
+      async function getAllHistory() {
+        const db = await openHistoryDB();
+        if (!db) return memoryHistory.slice();
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(STORE_NAME, 'readonly');
+            const req = tx.objectStore(STORE_NAME).getAll();
+            req.onsuccess = () => {
+              const items = (req.result || []).sort((a, b) => b.createdAt - a.createdAt);
+              resolve(items);
+            };
+            req.onerror = () => resolve([]);
+          } catch (_) {
+            resolve([]);
+          }
+        });
+      }
+
+      async function deleteHistoryEntry(id) {
+        const db = await openHistoryDB();
+        if (!db) {
+          memoryHistory = memoryHistory.filter((item) => item.id !== id);
+          return;
+        }
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).delete(id);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (_) {
+            resolve();
+          }
+        });
+      }
+
+      async function clearAllHistory() {
+        const db = await openHistoryDB();
+        if (!db) {
+          memoryHistory = [];
+          return;
+        }
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).clear();
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (_) {
+            resolve();
+          }
+        });
+      }
+
+      /* =========================================================
+       * 4. APPLICATION STATE & DOM REFERENCES
+       * ========================================================= */
+      const state = {
+        fileName: '',
+        naturalWidth: 0,
+        naturalHeight: 0,
+        analyzedWidth: 0,
+        analyzedHeight: 0,
+        previewUrl: '',
+        thumbDataUrl: '',
+        pixelData: null,
+        count: 5,
+        algorithm: 'kmeans',
+        dedupeEnabled: true,
+        dedupeThreshold: 18,
+        satDelta: 0,
+        lightDelta: 0,
+        rawColors: [],
+        adjustedColors: [],
+        gradientAngle: 135,
+        harmonyBaseIndex: 0,
+        extractSeq: 0,
+        activeExport: null
+      };
+
+      const el = {
+        btnHistory: document.getElementById('btn-history'),
+        errorBanner: document.getElementById('error-banner'),
+        errorText: document.getElementById('error-text'),
+        btnDismissError: document.getElementById('btn-dismiss-error'),
+        fileInput: document.getElementById('file-input'),
+        uploadSection: document.getElementById('upload-section'),
+        dropZone: document.getElementById('drop-zone'),
+        btnSelectFile: document.getElementById('btn-select-file'),
+        btnPasteClipboard: document.getElementById('btn-paste-clipboard'),
+        workspaceSection: document.getElementById('workspace-section'),
+        previewStage: document.getElementById('preview-stage'),
+        previewImg: document.getElementById('preview-img'),
+        fileName: document.getElementById('file-name'),
+        fileDimensions: document.getElementById('file-dimensions'),
+        btnChangeImage: document.getElementById('btn-change-image'),
+        btnPasteWorkspace: document.getElementById('btn-paste-workspace'),
+        countPills: document.getElementById('count-pills'),
+        countLabel: document.getElementById('count-label'),
+        algoSelect: document.getElementById('algo-select'),
+        dedupeToggle: document.getElementById('dedupe-toggle'),
+        dedupeSliderWrap: document.getElementById('dedupe-slider-wrap'),
+        dedupeRange: document.getElementById('dedupe-range'),
+        dedupeVal: document.getElementById('dedupe-val'),
+        satRange: document.getElementById('sat-range'),
+        satVal: document.getElementById('sat-val'),
+        lightRange: document.getElementById('light-range'),
+        lightVal: document.getElementById('light-val'),
+        btnResetIntensity: document.getElementById('btn-reset-intensity'),
+        processingBar: document.getElementById('processing-bar'),
+        processingText: document.getElementById('processing-text'),
+        paletteGrid: document.getElementById('palette-grid'),
+        btnExportPng: document.getElementById('btn-export-png'),
+        btnExportJson: document.getElementById('btn-export-json'),
+        btnExportCss: document.getElementById('btn-export-css'),
+        gradientBox: document.getElementById('gradient-box'),
+        gradientAngle: document.getElementById('gradient-angle'),
+        gradientAngleVal: document.getElementById('gradient-angle-val'),
+        gradientCssCode: document.getElementById('gradient-css-code'),
+        btnCopyGradient: document.getElementById('btn-copy-gradient'),
+        harmonyBasePicker: document.getElementById('harmony-base-picker'),
+        harmonyGrid: document.getElementById('harmony-grid'),
+        drawerBackdrop: document.getElementById('drawer-backdrop'),
+        historyDrawer: document.getElementById('history-drawer'),
+        historyList: document.getElementById('history-list'),
+        historyStorageNote: document.getElementById('history-storage-note'),
+        btnCloseHistory: document.getElementById('btn-close-history'),
+        btnClearHistory: document.getElementById('btn-clear-history'),
+        clearConfirm: document.getElementById('clear-confirm'),
+        btnConfirmClear: document.getElementById('btn-confirm-clear'),
+        btnCancelClear: document.getElementById('btn-cancel-clear'),
+        exportModal: document.getElementById('export-modal'),
+        exportModalBackdrop: document.getElementById('export-modal-backdrop'),
+        exportModalTitle: document.getElementById('export-modal-title'),
+        exportModalBody: document.getElementById('export-modal-body'),
+        btnCloseModal: document.getElementById('btn-close-modal'),
+        btnModalCopy: document.getElementById('btn-modal-copy'),
+        btnModalDownload: document.getElementById('btn-modal-download'),
+        btnModalDone: document.getElementById('btn-modal-done')
+      };
+
+      /* =========================================================
+       * 5. CLIPBOARD HELPERS
+       * ========================================================= */
+      function showError(msg) {
+        el.errorText.textContent = msg;
+        el.errorBanner.classList.add('visible');
+      }
+
+      function hideError() {
+        el.errorBanner.classList.remove('visible');
+      }
+
+      el.btnDismissError.addEventListener('click', hideError);
+
+      async function copyText(text) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch (_) {}
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function flashButtonCopied(btn, copiedLabel = 'คัดลอกแล้ว') {
+        const originalHtml = btn.dataset.origHtml || btn.innerHTML;
+        btn.dataset.origHtml = originalHtml;
+        btn.classList.add('copied');
+        btn.textContent = copiedLabel;
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerHTML = originalHtml;
+        }, 1200);
+      }
+
+      /* =========================================================
+       * 6. IMAGE LOADING, RESIZING (CANVAS) & EXTRACTION
+       * ========================================================= */
+      const ALLOWED_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+
+      function loadImageFromFile(file) {
+        hideError();
+        if (!file) return;
+        const isAllowedType = ALLOWED_TYPES.has(file.type) || /\.(jpe?g|png|webp)$/i.test(file.name || '');
+        if (!isAllowedType) {
+          showError('รองรับเฉพาะไฟล์รูปภาพประเภท JPG, PNG และ WebP เท่านั้น');
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const dataUrl = e.target.result;
+          const img = new Image();
+          img.onload = () => {
+            processLoadedImage(img, dataUrl, file.name || 'clipboard-image.png');
+          };
+          img.onerror = () => {
+            showError('ไม่สามารถอ่านไฟล์รูปภาพนี้ได้ กรุณาลองไฟล์อื่น');
+          };
+          img.src = dataUrl;
+        };
+        reader.onerror = () => showError('เกิดข้อผิดพลาดในการอ่านไฟล์');
+        reader.readAsDataURL(file);
+      }
+
+      function processLoadedImage(img, dataUrl, name) {
+        state.fileName = name;
+        state.naturalWidth = img.naturalWidth;
+        state.naturalHeight = img.naturalHeight;
+        state.previewUrl = dataUrl;
+        state.satDelta = 0;
+        state.lightDelta = 0;
+        el.satRange.value = 0;
+        el.lightRange.value = 0;
+        el.satVal.textContent = '0%';
+        el.lightVal.textContent = '0%';
+
+        // Resize large images via Canvas before pixel analysis for fast, non-blocking performance
+        const MAX_ANALYSIS_DIM = 360;
+        let aw = img.naturalWidth;
+        let ah = img.naturalHeight;
+        if (Math.max(aw, ah) > MAX_ANALYSIS_DIM) {
+          const scale = MAX_ANALYSIS_DIM / Math.max(aw, ah);
+          aw = Math.max(1, Math.round(aw * scale));
+          ah = Math.max(1, Math.round(ah * scale));
+        }
+        state.analyzedWidth = aw;
+        state.analyzedHeight = ah;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = aw;
+        canvas.height = ah;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, aw, ah);
+        state.pixelData = ctx.getImageData(0, 0, aw, ah).data;
+
+        // Create compact thumbnail for IndexedDB History
+        const thumbCanvas = document.createElement('canvas');
+        const thumbMax = 120;
+        const tScale = Math.min(1, thumbMax / Math.max(img.naturalWidth, img.naturalHeight));
+        thumbCanvas.width = Math.max(1, Math.round(img.naturalWidth * tScale));
+        thumbCanvas.height = Math.max(1, Math.round(img.naturalHeight * tScale));
+        thumbCanvas.getContext('2d').drawImage(img, 0, 0, thumbCanvas.width, thumbCanvas.height);
+        state.thumbDataUrl = thumbCanvas.toDataURL('image/jpeg', 0.72);
+
+        // Update UI
+        el.previewImg.src = dataUrl;
+        el.fileName.textContent = name;
+        const resizedNote = (aw < img.naturalWidth)
+          ? ` (ย่อขนาดเป็น ${aw}×${ah}px เพื่อวิเคราะห์อย่างรวดเร็ว)`
+          : '';
+        el.fileDimensions.textContent = `${img.naturalWidth} × ${img.naturalHeight} px${resizedNote}`;
+
+        el.uploadSection.style.display = 'none';
+        el.workspaceSection.classList.add('active');
+
+        runExtraction(true);
+      }
+
+      async function runExtraction(shouldSaveHistory = false) {
+        if (!state.pixelData) return;
+        const seq = ++state.extractSeq;
+        el.processingBar.classList.add('visible');
+        el.processingText.textContent = `กำลังสกัด ${state.count} สีด้วย ${el.algoSelect.options[el.algoSelect.selectedIndex].text.split(' (')[0]}...`;
+
+        try {
+          const colors = await runExtractionJob(state.pixelData, {
+            count: state.count,
+            algorithm: state.algorithm,
+            dedupeEnabled: state.dedupeEnabled,
+            dedupeThreshold: state.dedupeThreshold
+          });
+          if (seq !== state.extractSeq) return;
+
+          state.rawColors = colors;
+          state.harmonyBaseIndex = 0;
+          applyAdjustmentsAndRender();
+
+          if (shouldSaveHistory && colors.length > 0) {
+            await saveHistoryEntry({
+              id: 'pal-' + Date.now(),
+              createdAt: Date.now(),
+              fileName: state.fileName,
+              dimensions: `${state.naturalWidth} × ${state.naturalHeight} px`,
+              algorithm: state.algorithm,
+              count: state.count,
+              thumbDataUrl: state.thumbDataUrl,
+              colors: state.adjustedColors.map((c) => ({
+                r: c.r, g: c.g, b: c.b, hex: c.hex, percentage: c.percentage
+              }))
+            });
+            refreshHistoryList();
+          }
+        } catch (err) {
+          if (seq !== state.extractSeq) return;
+          showError('เกิดข้อผิดพลาดระหว่างวิเคราะห์สี: ' + (err.message || err));
+        } finally {
+          if (seq === state.extractSeq) {
+            el.processingBar.classList.remove('visible');
+          }
+        }
+      }
+
+      /* =========================================================
+       * 7. RENDERING PALETTE, GRADIENT, AND HARMONIES
+       * ========================================================= */
+      function applyAdjustmentsAndRender() {
+        state.adjustedColors = state.rawColors.map((c) => adjustColor(c, state.satDelta, state.lightDelta));
+        if (state.harmonyBaseIndex >= state.adjustedColors.length) {
+          state.harmonyBaseIndex = 0;
+        }
+        renderPaletteGrid();
+        renderGradient();
+        renderHarmonies();
+      }
+
+      function renderPaletteGrid() {
+        el.paletteGrid.innerHTML = '';
+        state.adjustedColors.forEach((color, idx) => {
+          const ink = getContrastInk(color.r, color.g, color.b);
+          const chipBg = ink === '#ffffff' ? 'rgba(0,0,0,0.28)' : 'rgba(255,255,255,0.45)';
+
+          const card = document.createElement('article');
+          card.className = 'color-card';
+          card.style.animationDelay = `${idx * 35}ms`;
+
+          card.innerHTML = `
+            <button type="button" class="color-swatch" style="background:${color.hex};color:${ink}" aria-label="คัดลอกสี ${color.hex}">
+              <span class="swatch-pct" style="background:${chipBg};color:${ink}">${color.percentage}%</span>
+              <span class="swatch-hint" style="background:${chipBg};color:${ink}">คลิกเพื่อ Copy HEX</span>
+            </button>
+            <div class="color-card-body">
+              <div class="pct-bar-track" aria-hidden="true">
+                <div class="pct-bar-fill" style="width:${Math.min(100, color.percentage)}%;background:${color.hex}"></div>
+              </div>
+              <div class="code-row">
+                <div class="code-meta">
+                  <span class="code-tag">HEX</span>
+                  <span class="code-val">${color.hex}</span>
+                </div>
+                <button type="button" class="copy-mini-btn" data-copy="${color.hex}">Copy</button>
+              </div>
+              <div class="code-row">
+                <div class="code-meta">
+                  <span class="code-tag">RGB</span>
+                  <span class="code-val">${color.rgbStr}</span>
+                </div>
+                <button type="button" class="copy-mini-btn" data-copy="${color.rgbStr}">Copy</button>
+              </div>
+              <div class="code-row">
+                <div class="code-meta">
+                  <span class="code-tag">HSL</span>
+                  <span class="code-val">${color.hslStr}</span>
+                </div>
+                <button type="button" class="copy-mini-btn" data-copy="${color.hslStr}">Copy</button>
+              </div>
+            </div>
+          `;
+
+          const swatchBtn = card.querySelector('.color-swatch');
+          const hintEl = card.querySelector('.swatch-hint');
+          swatchBtn.addEventListener('click', async () => {
+            await copyText(color.hex);
+            swatchBtn.classList.add('copied');
+            hintEl.textContent = `คัดลอก ${color.hex} แล้ว`;
+            clearTimeout(swatchBtn._t);
+            swatchBtn._t = setTimeout(() => {
+              swatchBtn.classList.remove('copied');
+              hintEl.textContent = 'คลิกเพื่อ Copy HEX';
+            }, 1300);
+          });
+
+          card.querySelectorAll('.copy-mini-btn').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              await copyText(btn.dataset.copy);
+              flashButtonCopied(btn, 'คัดลอกแล้ว');
+            });
+          });
+
+          el.paletteGrid.appendChild(card);
+        });
+      }
+
+      function renderGradient() {
+        if (state.adjustedColors.length === 0) return;
+        const stops = state.adjustedColors.map((c) => c.hex).join(', ');
+        const cssValue = `linear-gradient(${state.gradientAngle}deg, ${stops})`;
+        el.gradientBox.style.background = cssValue;
+        el.gradientCssCode.textContent = `background: ${cssValue};`;
+      }
+
+      function renderHarmonies() {
+        el.harmonyBasePicker.innerHTML = '';
+        el.harmonyGrid.innerHTML = '';
+        if (state.adjustedColors.length === 0) return;
+
+        state.adjustedColors.forEach((c, idx) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'harmony-base-dot' + (idx === state.harmonyBaseIndex ? ' active' : '');
+          dot.style.background = c.hex;
+          dot.title = `ใช้สี ${c.hex} เป็นสีหลัก`;
+          dot.setAttribute('aria-label', `เลือกสี ${c.hex} เป็นสีหลัก`);
+          dot.addEventListener('click', () => {
+            state.harmonyBaseIndex = idx;
+            renderHarmonies();
+          });
+          el.harmonyBasePicker.appendChild(dot);
+        });
+
+        const base = state.adjustedColors[state.harmonyBaseIndex];
+        const harmonies = generateHarmonies(base);
+
+        harmonies.forEach((h) => {
+          const card = document.createElement('div');
+          card.className = 'harmony-card';
+
+          const title = document.createElement('div');
+          title.className = 'harmony-name';
+          title.textContent = h.name;
+
+          const row = document.createElement('div');
+          row.className = 'harmony-swatches';
+
+          h.colors.forEach((col) => {
+            const ink = getContrastInk(col.r, col.g, col.b);
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'harmony-chip';
+            chip.style.background = col.hex;
+            chip.style.color = ink;
+            chip.textContent = col.hex;
+            chip.title = `คลิกเพื่อ Copy ${col.hex}`;
+            chip.addEventListener('click', async () => {
+              await copyText(col.hex);
+              chip.textContent = 'Copied!';
+              clearTimeout(chip._t);
+              chip._t = setTimeout(() => { chip.textContent = col.hex; }, 1100);
+            });
+            row.appendChild(chip);
+          });
+
+          card.appendChild(title);
+          card.appendChild(row);
+          el.harmonyGrid.appendChild(card);
+        });
+      }
+
+      /* =========================================================
+       * 8. EXPORTS (PNG, JSON, CSS VARIABLES)
+       * ========================================================= */
+      function triggerDownload(blobOrDataUrl, filename) {
+        const a = document.createElement('a');
+        if (typeof blobOrDataUrl === 'string') {
+          a.href = blobOrDataUrl;
+        } else {
+          a.href = URL.createObjectURL(blobOrDataUrl);
+        }
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        if (typeof blobOrDataUrl !== 'string') {
+          setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        }
+      }
+
+      function buildJsonExport() {
+        return JSON.stringify({
+          source: state.fileName || 'PaletteLab',
+          algorithm: state.algorithm,
+          exportedAt: new Date().toISOString(),
+          colors: state.adjustedColors.map((c, i) => ({
+            name: `color-${i + 1}`,
+            hex: c.hex,
+            rgb: c.rgbStr,
+            hsl: c.hslStr,
+            percentage: c.percentage
+          }))
+        }, null, 2);
+      }
+
+      function buildCssExport() {
+        const lines = [':root {'];
+        state.adjustedColors.forEach((c, i) => {
+          lines.push(`  --palette-color-${i + 1}: ${c.hex}; /* ${c.rgbStr} | ${c.percentage}% */`);
+        });
+        const stops = state.adjustedColors.map((c) => c.hex).join(', ');
+        lines.push(`  --palette-gradient: linear-gradient(${state.gradientAngle}deg, ${stops});`);
+        lines.push('}');
+        return lines.join('\n');
+      }
+
+      function buildPngExportDataUrl() {
+        const colors = state.adjustedColors;
+        const pad = 40;
+        const cardW = 190;
+        const cardH = 210;
+        const gap = 18;
+        const cols = Math.min(colors.length, 6);
+        const rows = Math.ceil(colors.length / cols);
+        const width = pad * 2 + cols * cardW + (cols - 1) * gap;
+        const headerH = 74;
+        const footerH = 44;
+        const height = headerH + pad + rows * cardH + (rows - 1) * gap + footerH;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width * 2;
+        canvas.height = height * 2;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(2, 2);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, width, height);
+
+        // Header
+        ctx.fillStyle = '#1D1D1F';
+        ctx.font = '600 22px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Noto Sans Thai", sans-serif';
+        ctx.fillText('PaletteLab', pad, 44);
+        ctx.fillStyle = '#6E6E73';
+        ctx.font = '400 13px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans Thai", sans-serif';
+        ctx.fillText(state.fileName || 'Extracted Color Palette', pad, 65);
+
+        // Swatch Cards
+        colors.forEach((c, i) => {
+          const col = i % cols;
+          const row = Math.floor(i / cols);
+          const x = pad + col * (cardW + gap);
+          const y = headerH + 16 + row * (cardH + gap);
+
+          // Card background
+          ctx.fillStyle = isDark ? '#282a2c' : '#f8f9fa';
+          roundRect(ctx, x, y, cardW, cardH, 14);
+          ctx.fill();
+
+          // Swatch color block
+          ctx.fillStyle = c.hex;
+          roundRectTop(ctx, x, y, cardW, 118, 14);
+          ctx.fill();
+
+          // Percentage badge
+          const ink = getContrastInk(c.r, c.g, c.b);
+          ctx.fillStyle = ink === '#ffffff' ? 'rgba(0,0,0,0.32)' : 'rgba(255,255,255,0.55)';
+          roundRect(ctx, x + cardW - 60, y + 10, 50, 22, 11);
+          ctx.fill();
+          ctx.fillStyle = ink;
+          ctx.font = '600 11px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${c.percentage}%`, x + cardW - 35, y + 25);
+          ctx.textAlign = 'left';
+
+          // Labels
+          ctx.fillStyle = isDark ? '#e8eaed' : '#202124';
+          ctx.font = '600 15px monospace';
+          ctx.fillText(c.hex, x + 12, y + 144);
+
+          ctx.fillStyle = isDark ? '#9aa0a6' : '#5f6368';
+          ctx.font = '400 11px monospace';
+          ctx.fillText(c.rgbStr, x + 12, y + 166);
+          ctx.fillText(c.hslStr, x + 12, y + 185);
+        });
+
+        // Footer
+        ctx.fillStyle = isDark ? '#80868b' : '#80868b';
+        ctx.font = '400 11px sans-serif';
+        ctx.fillText('Generated locally in browser with PaletteLab', pad, height - 16);
+
+        return canvas.toDataURL('image/png');
+      }
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function roundRectTop(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.lineTo(x + w, y + h);
+        ctx.lineTo(x, y + h);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function openExportModal(type) {
+        if (state.adjustedColors.length === 0) return;
+        el.exportModalBody.innerHTML = '';
+
+        if (type === 'png') {
+          const dataUrl = buildPngExportDataUrl();
+          state.activeExport = { type: 'png', dataUrl, filename: 'palettelab-palette.png' };
+          el.exportModalTitle.textContent = 'Export Palette เป็น PNG';
+          const img = document.createElement('img');
+          img.src = dataUrl;
+          img.alt = 'ตัวอย่างไฟล์ PNG ของชุดสี';
+          img.className = 'modal-png-preview';
+          el.exportModalBody.appendChild(img);
+          el.btnModalCopy.style.display = 'none';
+          triggerDownload(dataUrl, state.activeExport.filename);
+        } else if (type === 'json') {
+          const code = buildJsonExport();
+          const blob = new Blob([code], { type: 'application/json' });
+          state.activeExport = { type: 'json', code, blob, filename: 'palettelab-palette.json' };
+          el.exportModalTitle.textContent = 'Export Palette เป็น JSON';
+          const pre = document.createElement('pre');
+          pre.className = 'modal-code';
+          pre.textContent = code;
+          el.exportModalBody.appendChild(pre);
+          el.btnModalCopy.style.display = 'inline-flex';
+          triggerDownload(blob, state.activeExport.filename);
+        } else if (type === 'css') {
+          const code = buildCssExport();
+          const blob = new Blob([code], { type: 'text/css' });
+          state.activeExport = { type: 'css', code, blob, filename: 'palettelab-palette.css' };
+          el.exportModalTitle.textContent = 'Export Palette เป็น CSS Variables';
+          const pre = document.createElement('pre');
+          pre.className = 'modal-code';
+          pre.textContent = code;
+          el.exportModalBody.appendChild(pre);
+          el.btnModalCopy.style.display = 'inline-flex';
+          triggerDownload(blob, state.activeExport.filename);
+        }
+
+        el.exportModal.classList.add('open');
+      }
+
+      function closeExportModal() {
+        el.exportModal.classList.remove('open');
+      }
+
+      el.btnExportPng.addEventListener('click', () => openExportModal('png'));
+      el.btnExportJson.addEventListener('click', () => openExportModal('json'));
+      el.btnExportCss.addEventListener('click', () => openExportModal('css'));
+      el.btnCloseModal.addEventListener('click', closeExportModal);
+      el.btnModalDone.addEventListener('click', closeExportModal);
+      el.exportModalBackdrop.addEventListener('click', closeExportModal);
+
+      el.btnModalCopy.addEventListener('click', async () => {
+        if (!state.activeExport || !state.activeExport.code) return;
+        await copyText(state.activeExport.code);
+        flashButtonCopied(el.btnModalCopy, 'คัดลอกโค้ดแล้ว');
+      });
+
+      el.btnModalDownload.addEventListener('click', () => {
+        if (!state.activeExport) return;
+        if (state.activeExport.type === 'png') {
+          triggerDownload(state.activeExport.dataUrl, state.activeExport.filename);
+        } else {
+          triggerDownload(state.activeExport.blob, state.activeExport.filename);
+        }
+      });
+
+      /* =========================================================
+       * 9. HISTORY DRAWER UI
+       * ========================================================= */
+      function openHistoryDrawer() {
+        el.drawerBackdrop.classList.add('open');
+        el.historyDrawer.classList.add('open');
+        refreshHistoryList();
+      }
+
+      function closeHistoryDrawer() {
+        el.drawerBackdrop.classList.remove('open');
+        el.historyDrawer.classList.remove('open');
+        el.clearConfirm.classList.remove('visible');
+        el.btnClearHistory.style.display = 'inline-flex';
+      }
+
+      async function refreshHistoryList() {
+        const items = await getAllHistory();
+        if (usingMemoryFallback) {
+          el.historyStorageNote.textContent = 'บันทึกชั่วคราวในหน่วยความจำของเซสชันนี้';
+        }
+        el.historyList.innerHTML = '';
+
+        if (items.length === 0) {
+          el.historyList.innerHTML = '<div class="history-empty">ยังไม่มีประวัติ Palette ที่บันทึกไว้<br><span style="font-size:12px;color:var(--ink-muted)">เมื่อคุณสกัดสีจากรูปภาพ ระบบจะบันทึกประวัติไว้ที่นี่อัตโนมัติ</span></div>';
+          el.btnClearHistory.disabled = true;
+          return;
+        }
+        el.btnClearHistory.disabled = false;
+
+        items.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'history-item';
+
+          const dateStr = new Date(item.createdAt).toLocaleString('th-TH', {
+            dateStyle: 'medium',
+            timeStyle: 'short'
+          });
+
+          const stripHtml = item.colors.map((c) => `<span style="background:${c.hex}" title="${c.hex}"></span>`).join('');
+
+          card.innerHTML = `
+            <div class="history-item-top">
+              <img class="history-thumb" src="${item.thumbDataUrl}" alt="">
+              <div class="history-meta">
+                <div class="history-name">${escapeHtml(item.fileName)}</div>
+                <div class="history-date">${dateStr} • ${item.colors.length} สี</div>
+              </div>
+              <button type="button" class="btn btn-ghost btn-icon btn-del-item" aria-label="ลบรายการนี้" style="width:32px;height:32px">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+              </button>
+            </div>
+            <div class="history-strip">${stripHtml}</div>
+          `;
+
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('.btn-del-item')) return;
+            restoreHistoryItem(item);
+            closeHistoryDrawer();
+          });
+
+          card.querySelector('.btn-del-item').addEventListener('click', async (e) => {
+            e.stopPropagation();
+            await deleteHistoryEntry(item.id);
+            refreshHistoryList();
+          });
+
+          el.historyList.appendChild(card);
+        });
+      }
+
+      function restoreHistoryItem(item) {
+        hideError();
+        state.fileName = item.fileName;
+        state.previewUrl = item.thumbDataUrl;
+        state.thumbDataUrl = item.thumbDataUrl;
+        state.rawColors = item.colors.map((c) => ({
+          r: c.r, g: c.g, b: c.b, percentage: c.percentage
+        }));
+        state.satDelta = 0;
+        state.lightDelta = 0;
+        el.satRange.value = 0;
+        el.lightRange.value = 0;
+        el.satVal.textContent = '0%';
+        el.lightVal.textContent = '0%';
+
+        // Also rebuild pixelData from thumbnail so user can re-extract if desired
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          c.width = img.naturalWidth;
+          c.height = img.naturalHeight;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          state.pixelData = ctx.getImageData(0, 0, c.width, c.height).data;
+        };
+        img.src = item.thumbDataUrl;
+
+        el.previewImg.src = item.thumbDataUrl;
+        el.fileName.textContent = item.fileName;
+        el.fileDimensions.textContent = `${item.dimensions || ''} (เรียกคืนจากประวัติ)`;
+        el.uploadSection.style.display = 'none';
+        el.workspaceSection.classList.add('active');
+        applyAdjustmentsAndRender();
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, (m) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      el.btnHistory.addEventListener('click', openHistoryDrawer);
+      el.btnCloseHistory.addEventListener('click', closeHistoryDrawer);
+      el.drawerBackdrop.addEventListener('click', closeHistoryDrawer);
+
+      el.btnClearHistory.addEventListener('click', () => {
+        el.btnClearHistory.style.display = 'none';
+        el.clearConfirm.classList.add('visible');
+      });
+
+      el.btnCancelClear.addEventListener('click', () => {
+        el.clearConfirm.classList.remove('visible');
+        el.btnClearHistory.style.display = 'inline-flex';
+      });
+
+      el.btnConfirmClear.addEventListener('click', async () => {
+        await clearAllHistory();
+        el.clearConfirm.classList.remove('visible');
+        el.btnClearHistory.style.display = 'inline-flex';
+        refreshHistoryList();
+      });
+
+      /* =========================================================
+       * 10. EVENT BINDINGS (UPLOAD, DRAG-DROP, CLIPBOARD, CONTROLS)
+       * ========================================================= */
+      function openFileDialog() {
+        el.fileInput.value = '';
+        el.fileInput.click();
+      }
+
+      el.btnSelectFile.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openFileDialog();
+      });
+
+      el.dropZone.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        openFileDialog();
+      });
+
+      el.dropZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openFileDialog();
+        }
+      });
+
+      el.btnChangeImage.addEventListener('click', openFileDialog);
+
+      el.fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          loadImageFromFile(e.target.files[0]);
+        }
+      });
+
+      // Drag & Drop on both DropZone and Preview Stage
+      [el.dropZone, el.previewStage].forEach((zone) => {
+        ['dragenter', 'dragover'].forEach((evt) => {
+          zone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            zone.classList.add('drag-over');
+          });
+        });
+        ['dragleave', 'drop'].forEach((evt) => {
+          zone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            zone.classList.remove('drag-over');
+          });
+        });
+        zone.addEventListener('drop', (e) => {
+          const files = e.dataTransfer && e.dataTransfer.files;
+          if (files && files[0]) {
+            loadImageFromFile(files[0]);
+          }
+        });
+      });
+
+      // Clipboard Paste (Global Ctrl+V / Cmd+V)
+      window.addEventListener('paste', (e) => {
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (let i = 0; i < items.length; i++) {
+          if (items[i].type && items[i].type.startsWith('image/')) {
+            const file = items[i].getAsFile();
+            if (file) {
+              e.preventDefault();
+              loadImageFromFile(file);
+              return;
+            }
+          }
+        }
+      });
+
+      // Clipboard Paste Button (Clipboard API with helpful fallback message)
+      async function pasteFromClipboardButton() {
+        hideError();
+        try {
+          if (navigator.clipboard && navigator.clipboard.read) {
+            const items = await navigator.clipboard.read();
+            for (const item of items) {
+              const imgType = item.types.find((t) => t.startsWith('image/'));
+              if (imgType) {
+                const blob = await item.getType(imgType);
+                const ext = imgType.split('/')[1] || 'png';
+                const file = new File([blob], `clipboard-image.${ext}`, { type: imgType });
+                loadImageFromFile(file);
+                return;
+              }
+            }
+            showError('ไม่พบรูปภาพใน Clipboard กรุณาคัดลอกรูปภาพก่อนแล้วลองอีกครั้ง');
+            return;
+          }
+          showError('เบราว์เซอร์ไม่รองรับการอ่าน Clipboard ผ่านปุ่มนี้ กรุณากด Ctrl+V (หรือ Cmd+V) เพื่อวางภาพ');
+        } catch (_) {
+          showError('กรุณากด Ctrl+V (หรือ Cmd+V) บนคีย์บอร์ดเพื่อวางภาพจาก Clipboard โดยตรง');
+        }
+      }
+
+      el.btnPasteClipboard.addEventListener('click', (e) => {
+        e.stopPropagation();
+        pasteFromClipboardButton();
+      });
+      el.btnPasteWorkspace.addEventListener('click', pasteFromClipboardButton);
+
+      // Extraction Controls
+      el.countPills.addEventListener('click', (e) => {
+        const btn = e.target.closest('.pill-btn');
+        if (!btn) return;
+        const count = Number(btn.dataset.count);
+        if (count === state.count) return;
+        state.count = count;
+        el.countLabel.textContent = `${count} สี`;
+        el.countPills.querySelectorAll('.pill-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        runExtraction(false);
+      });
+
+      el.algoSelect.addEventListener('change', () => {
+        state.algorithm = el.algoSelect.value;
+        runExtraction(false);
+      });
+
+      el.dedupeToggle.addEventListener('change', () => {
+        state.dedupeEnabled = el.dedupeToggle.checked;
+        el.dedupeSliderWrap.style.opacity = state.dedupeEnabled ? '1' : '0.45';
+        el.dedupeRange.disabled = !state.dedupeEnabled;
+        runExtraction(false);
+      });
+
+      let dedupeDebounce = null;
+      el.dedupeRange.addEventListener('input', () => {
+        state.dedupeThreshold = Number(el.dedupeRange.value);
+        el.dedupeVal.textContent = String(state.dedupeThreshold);
+        clearTimeout(dedupeDebounce);
+        dedupeDebounce = setTimeout(() => runExtraction(false), 120);
+      });
+
+      // Intensity Adjustments (Live, instant)
+      el.satRange.addEventListener('input', () => {
+        state.satDelta = Number(el.satRange.value);
+        el.satVal.textContent = (state.satDelta > 0 ? '+' : '') + state.satDelta + '%';
+        applyAdjustmentsAndRender();
+      });
+
+      el.lightRange.addEventListener('input', () => {
+        state.lightDelta = Number(el.lightRange.value);
+        el.lightVal.textContent = (state.lightDelta > 0 ? '+' : '') + state.lightDelta + '%';
+        applyAdjustmentsAndRender();
+      });
+
+      el.btnResetIntensity.addEventListener('click', () => {
+        state.satDelta = 0;
+        state.lightDelta = 0;
+        el.satRange.value = 0;
+        el.lightRange.value = 0;
+        el.satVal.textContent = '0%';
+        el.lightVal.textContent = '0%';
+        applyAdjustmentsAndRender();
+      });
+
+      // Gradient Controls
+      el.gradientAngle.addEventListener('input', () => {
+        state.gradientAngle = Number(el.gradientAngle.value);
+        el.gradientAngleVal.textContent = `${state.gradientAngle}°`;
+        renderGradient();
+      });
+
+      el.btnCopyGradient.addEventListener('click', async () => {
+        await copyText(el.gradientCssCode.textContent);
+        flashButtonCopied(el.btnCopyGradient, 'คัดลอก CSS แล้ว');
+      });
+
+      // Escape key closes drawer/modal
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeExportModal();
+          closeHistoryDrawer();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
