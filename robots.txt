@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pdf-tools.kitsana.link/sitemap.xml
+Sitemap: https://pdf-tools2.kitsana.link/sitemap.xml
