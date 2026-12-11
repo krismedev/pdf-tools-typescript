@@ -9,8 +9,8 @@
     "build": "node scripts/build.mjs",
     "test": "node scripts/test.mjs",
     "check": "npm run typecheck && npm test && npm run build",
-    "preview": "npx wrangler pages dev dist",
-    "deploy:cf": "npm run check && npx wrangler pages deploy dist --project-name=pdf-tools"
+    "preview": "npx wrangler dev",
+    "deploy:cf": "npm run check && npx wrangler deploy"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

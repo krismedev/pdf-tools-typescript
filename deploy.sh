@@ -7,8 +7,8 @@ npm run typecheck
 echo "2/3 Running unit tests..."
 npm test
 
-echo "3/3 Building dist/ for Cloudflare Pages..."
+echo "3/3 Building dist/ for Cloudflare..."
 npm run build
 
-echo "Deploying dist/ to Cloudflare Pages..."
-npx wrangler pages deploy dist --project-name=pdf-tools
+echo "Deploying dist/ to Cloudflare..."
+npx wrangler deploy
