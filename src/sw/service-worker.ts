@@ -1,7 +1,7 @@
 /// <reference lib="webworker" />
 
 const CACHE_NAME = "pdf-tools-runtime-v4";
-const CORE_CACHE = "pdf-tools-core-v9";
+const CORE_CACHE = "pdf-tools-core-v10";
 const FONT_CACHE = "pdf-tools-fonts-v1";
 
 const TOOL_PAGES = [

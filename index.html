@@ -914,6 +914,174 @@ h1, h2, h3, h4 {
 .edit-category .category-icon     { background: var(--c-purple-bg); color: var(--c-purple-ink); border: 1px solid var(--c-purple-border); }
 .security-category .category-icon { background: var(--c-indigo-bg); color: var(--c-indigo-ink); border: 1px solid var(--c-indigo-border); }
 .extra-category .category-icon    { background: var(--c-slate-bg);  color: var(--c-slate-ink);  border: 1px solid var(--c-slate-border); }
+.recommended-section .category-icon { background: #EEF2FF; color: #4338CA; border: 1px solid #C7D2FE; }
+
+/* Recommended Services Section */
+.recommended-section {
+  padding: 26px 0 32px;
+}
+.recommended-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.rec-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.03);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.rec-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+.rec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.rec-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.rec-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.18);
+}
+.rec-icon--blue { background: linear-gradient(135deg, #0066FF, #0047B3); }
+.rec-icon--purple { background: linear-gradient(135deg, #7C3AED, #5B21B6); }
+.rec-icon .ms-icon { font-size: 22px; }
+.rec-name {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.rec-domain {
+  font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  color: #2563EB;
+}
+.rec-domain--purple { color: #7C3AED; }
+.rec-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.rec-pill--blue { background: #EBF3FF; color: #1D4ED8; }
+.rec-pill--purple { background: #F3E8FF; color: #6D28D9; }
+.rec-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.rec-desc {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-3);
+  line-height: 1.55;
+}
+.rec-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rec-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 11px;
+}
+.rec-focus-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.rec-timer-badge {
+  font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: #5B21B6;
+  background: #F3E8FF;
+  border-radius: 12px;
+  padding: 10px 16px;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(109, 40, 217, 0.12);
+}
+.rec-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.rec-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.rec-meta--green { color: #15803D; }
+.rec-meta--purple { color: #6D28D9; }
+.rec-meta .ms-icon { font-size: 16px; }
+.rec-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter 0.15s ease, transform 0.12s ease;
+}
+.rec-cta:hover { filter: brightness(1.08); }
+.rec-cta:active { transform: scale(0.98); }
+.rec-cta--blue { background: #005CE6; box-shadow: 0 4px 12px rgba(0, 92, 230, 0.25); }
+.rec-cta--purple { background: #6D28D9; box-shadow: 0 4px 12px rgba(109, 40, 217, 0.25); }
+.rec-cta .ms-icon { font-size: 16px; }
+@media (max-width: 860px) {
+  .recommended-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .rec-card { padding: 18px; }
+  .rec-focus-box { flex-direction: column; align-items: flex-start; }
+  .rec-foot { flex-direction: column; align-items: stretch; }
+  .rec-cta { justify-content: center; }
+}
 
 .category-title {
   font-size: 19.5px;
@@ -2372,7 +2540,7 @@ html:not([lang="en"]) .guide-en { display: none; }
           <p class="category-desc" data-i18n="cat.extra.desc">เครื่องมือเสริมที่นอกเหนือจาก PDF เช่น การสร้าง QR Code และสุ่มรหัสผ่าน</p>
         </div>
       </div>
-      <span class="category-badge">2 <span data-i18n="badge.tools.unit">เครื่องมือ</span></span>
+      <span class="category-badge">4 <span data-i18n="badge.tools.unit">เครื่องมือ</span></span>
     </div>
 
     <div class="tools-grid">
@@ -2422,6 +2590,86 @@ html:not([lang="en"]) .guide-en { display: none; }
         </span>
         <span class="card-arrow" aria-hidden="true"><span class="ms-icon">arrow_forward</span></span>
       </a>
+    </div>
+  </section>
+
+  <!-- Recommended Services -->
+  <section class="recommended-section" aria-labelledby="heading-recommended">
+    <div class="category-header">
+      <div class="category-title-wrap">
+        <span class="category-icon" aria-hidden="true">
+          <span class="ms-icon filled">auto_awesome</span>
+        </span>
+        <div>
+          <h2 class="category-title" id="heading-recommended" data-i18n="cat.recommended.title">บริการแนะนำ</h2>
+          <p class="category-desc" data-i18n="cat.recommended.desc">เครื่องมือและเว็บแอปคุณภาพจากเครือข่ายเดียวกัน ใช้งานฟรี 100% ในเบราว์เซอร์</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="recommended-grid">
+      <article class="rec-card">
+        <div>
+          <div class="rec-head">
+            <div class="rec-brand">
+              <span class="rec-icon rec-icon--blue" aria-hidden="true"><span class="ms-icon">widgets</span></span>
+              <div>
+                <div class="rec-name">LocalKit</div>
+                <div class="rec-domain">localkit.kitsana.link</div>
+              </div>
+            </div>
+            <span class="rec-pill rec-pill--blue" data-i18n="rec.localkit.badge">571+ เครื่องมือ</span>
+          </div>
+          <div style="margin-top: 14px;">
+            <h3 class="rec-title" data-i18n="rec.localkit.title">นอกจาก PDF ยังมีเครื่องมือสารพัดประโยชน์อีกเพียบ</h3>
+            <p class="rec-desc" data-i18n="rec.localkit.desc">จัดการรูปภาพ, แปลงไฟล์, โค้ด, ข้อมูล CSV/JSON และสร้าง QR Code ทั้งหมดทำงานในเบราว์เซอร์ 0 Uploads</p>
+          </div>
+        </div>
+
+        <div class="rec-tags">
+          <span class="rec-tag">Image Compressor</span>
+          <span class="rec-tag">JSON Formatter</span>
+          <span class="rec-tag">ZIP Creator</span>
+          <span class="rec-tag">QR Generator</span>
+        </div>
+
+        <div class="rec-foot">
+          <span class="rec-meta rec-meta--green"><span class="ms-icon" aria-hidden="true">lock</span> <span data-i18n="rec.localkit.meta">ประมวลผลในเครื่อง 100%</span></span>
+          <a class="rec-cta rec-cta--blue" href="https://localkit.kitsana.link/" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="rec.localkit.cta">เปิดใช้งาน LocalKit</span>
+            <span class="ms-icon" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="rec-card">
+        <div class="rec-head">
+          <div class="rec-brand">
+            <span class="rec-icon rec-icon--purple" aria-hidden="true"><span class="ms-icon">timer</span></span>
+            <div>
+              <div class="rec-name">FocusFlow</div>
+              <div class="rec-domain rec-domain--purple">flow.kitsana.link</div>
+            </div>
+          </div>
+          <span class="rec-pill rec-pill--purple">Pomodoro Timer</span>
+        </div>
+
+        <div class="rec-focus-box">
+          <div>
+            <h3 class="rec-title" data-i18n="rec.focusflow.title">ทำงานเอกสารต่อเนื่องแบบมีสมาธิ</h3>
+            <p class="rec-desc" data-i18n="rec.focusflow.desc">เลือกโหมด 15m / 25m / 50m พร้อมสถิติและเสียง Ambient</p>
+          </div>
+          <span class="rec-timer-badge" aria-hidden="true">25:00</span>
+        </div>
+
+        <div class="rec-foot">
+          <span class="rec-meta rec-meta--purple"><span class="ms-icon" aria-hidden="true">headphones</span> <span data-i18n="rec.focusflow.meta">ฟรี ไม่มีโฆษณาคั่น</span></span>
+          <a class="rec-cta rec-cta--purple" href="https://flow.kitsana.link/" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="rec.focusflow.cta">เริ่มจับเวลา FocusFlow</span>
+            <span class="ms-icon" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+      </article>
     </div>
   </section>
 

@@ -414,6 +414,32 @@
       th: "สกัดชุดสี HEX, RGB, HSL, OKLCH และชุดสีคู่ประสานจากรูปภาพ",
       en: "Extract HEX, RGB, HSL, OKLCH palettes and color harmonies from images.",
     },
+    "cat.recommended.title": { th: "บริการแนะนำ", en: "Recommended Services" },
+    "cat.recommended.desc": {
+      th: "เครื่องมือและเว็บแอปคุณภาพจากเครือข่ายเดียวกัน ใช้งานฟรี 100% ในเบราว์เซอร์",
+      en: "Free, 100% client-side web apps and tools from the same ecosystem.",
+    },
+    "rec.localkit.badge": { th: "571+ เครื่องมือ", en: "571+ Tools" },
+    "rec.localkit.title": {
+      th: "นอกจาก PDF ยังมีเครื่องมือสารพัดประโยชน์อีกเพียบ",
+      en: "Beyond PDFs — hundreds of everyday utility tools",
+    },
+    "rec.localkit.desc": {
+      th: "จัดการรูปภาพ, แปลงไฟล์, โค้ด, ข้อมูล CSV/JSON และสร้าง QR Code ทั้งหมดทำงานในเบราว์เซอร์ 0 Uploads",
+      en: "Image tools, file converters, code formatters, CSV/JSON & QR tools — all in-browser with 0 uploads.",
+    },
+    "rec.localkit.meta": { th: "ประมวลผลในเครื่อง 100%", en: "100% On-Device Processing" },
+    "rec.localkit.cta": { th: "เปิดใช้งาน LocalKit", en: "Open LocalKit" },
+    "rec.focusflow.title": {
+      th: "ทำงานเอกสารต่อเนื่องแบบมีสมาธิ",
+      en: "Stay focused while working on documents",
+    },
+    "rec.focusflow.desc": {
+      th: "เลือกโหมด 15m / 25m / 50m พร้อมสถิติและเสียง Ambient",
+      en: "Choose 15m / 25m / 50m focus modes with stats and ambient sounds.",
+    },
+    "rec.focusflow.meta": { th: "ฟรี ไม่มีโฆษณาคั่น", en: "Free, No Ad Interruptions" },
+    "rec.focusflow.cta": { th: "เริ่มจับเวลา FocusFlow", en: "Start FocusFlow" },
 
     /* ===== Footer / modal ===== */
     "footer.privacy": {
