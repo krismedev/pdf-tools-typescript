@@ -1,0 +1,20 @@
+{
+  "name": "pdf-tools",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "100% Client-Side PDF Tools (TypeScript + Cloudflare Pages)",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs",
+    "check": "npm run typecheck && npm test && npm run build",
+    "preview": "npx wrangler pages dev dist",
+    "deploy:cf": "npm run check && npx wrangler pages deploy dist --project-name=pdf-tools"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="google-adsense-account" content="ca-pub-6820575619799201">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6820575619799201" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5F5F7">
+<title data-title-th="ซ่อมไฟล์ PDF ออนไลน์ ฟรี" data-title-en="Repair Corrupted PDF Files Online — Free Tool">ซ่อมไฟล์ PDF ออนไลน์ ฟรี</title>
+<meta name="description" content="ลองสร้างไฟล์ PDF ใหม่จากเอกสารที่ยังอ่านได้ เพื่อแก้ปัญหาโครงสร้างไฟล์บางส่วน ประมวลผลในเบราว์เซอร์">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link rel="stylesheet" href="tool.css">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer onerror="this.onerror=null;this.src='/vendor/pdf-lib.min.js'"></script>
+<script src="../i18n.js"></script>
+<script src="tool-i18n.js"></script>
+<script src="memory-guard.js"></script>
+<script src="tool-page.js" defer></script>
+  <link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body data-tool="repair">
+<header class="top"><a class="brand" href="../">PDF <i>Tools</i></a><nav class="nav" aria-label="เมนูหลัก"><a href="../">หน้าแรก</a><button class="menubtn" type="button" aria-label="เปิดเมนูเครื่องมือ">☰</button></nav></header>
+<main class="workspace">
+  <section class="intro"><span class="eyebrow">เครื่องมือ PDF</span><h1><span id="toolIcon"></span> <span id="pageTitle"></span></h1><p id="pageDescription"></p></section>
+  <section class="panel" aria-label="ซ่อมไฟล์ PDF">
+    <div class="dropzone" id="dropZone"><input id="fileInput" type="file" accept="application/pdf,.pdf" hidden><div><div class="dropicon" aria-hidden="true">📄</div><h2>วางไฟล์ PDF ที่นี่</h2><p>รองรับไฟล์ PDF ประมวลผลในเครื่องของคุณ</p><button class="btn" id="pickFile" type="button">เลือกไฟล์ PDF</button></div></div>
+    <div class="fileinfo" id="fileInfo" hidden><div><strong id="fileName"></strong><span id="fileSize"></span></div><button class="text-btn" id="removeFile" type="button">เอาไฟล์ออก</button></div>
+    <div class="options" id="options"></div>
+    <div class="actions"><button class="btn run" id="runButton" type="button" disabled>ซ่อมและบันทึก PDF</button><a class="download" id="downloadLink" hidden>ดาวน์โหลดผลลัพธ์</a></div>
+    <p class="status" id="status" role="status" aria-live="polite">เลือกไฟล์ PDF เพื่อเริ่มต้น</p>
+    <div class="privacy"><strong>เป็นส่วนตัว:</strong> ไฟล์ประมวลผลในเบราว์เซอร์ ไม่มีการอัปโหลด</div>
+  </section>
+
+  <!-- Tool Info & FAQ Section (High-Value Content for Users, SEO & AdSense) -->
+  <section class="tool-info-section" aria-label="ข้อมูลและคู่มือการใช้งาน">
+    <div class="tool-info-grid">
+      <div class="tool-info-card">
+        <h3>📖 วิธีใช้งาน ซ่อมแซมไฟล์ PDF ที่ชำรุด</h3>
+        <ol>
+        <li>เลือกไฟล์ PDF ที่เปิดไม่ได้ ไฟล์เสียหาย หรือเกิดข้อผิดพลาดในการโหลด</li>
+        <li>ระบบจะทำการวิเคราะห์โครงสร้างข้อมูลและสร้างดัชนีเอกสารขึ้นมาใหม่</li>
+        <li>ตรวจสอบผลการกู้คืนหน้าเอกสารและองค์ประกอบที่ซ่อมแซมได้</li>
+        <li>ดาวน์โหลดไฟล์ PDF ที่ได้รับการกู้คืนโครงสร้างเรียบร้อย</li>
+        </ol>
+      </div>
+      <div class="tool-info-card">
+        <h3>🛡️ ความเป็นส่วนตัว 100% ประมวลผลในเครื่อง</h3>
+        <p>กู้คืนและซ่อมแซมไฟล์ PDF ที่เกิดความเสียหายจากการดาวน์โหลดไม่สมบูรณ์ หรือโครงสร้างไฟล์ขัดข้อง เพื่อให้สามารถเปิดอ่านและใช้งานได้ใหม่อีกครั้ง</p>
+        <p>เอกสารทั้งหมดของคุณจะถูกประมวลผลผ่าน WebAssembly ภายในหน่วยความจำของเว็บเบราว์เซอร์เท่านั้น ปราศจากการส่งข้อมูลขึ้นสู่เซิร์ฟเวอร์ภายนอก มั่นใจได้ในความปลอดภัยของข้อมูลความลับสูงสุด</p>
+      </div>
+    </div>
+
+    <div class="tool-faq-wrap">
+      <h2>❓ คำถามที่พบบ่อย (FAQ)</h2>
+    <div class="faq-item">
+      <h4>สามารถซ่อมแซมไฟล์ PDF ได้ทุกกรณีหรือไม่?</h4>
+      <p>ขึ้นอยู่กับระดับความเสียหายของไฟล์ หากข้อมูลเนื้อหายังคงอยู่ ระบบจะสามารถสร้างโครงสร้างเอกสารใหม่เพื่อเปิดอ่านได้</p>
+    </div>
+    <div class="faq-item">
+      <h4>มีโอกาสกู้คืนข้อความและรูปภาพได้มากน้อยเพียงใด?</h4>
+      <p>ระบบจะพยายามกู้คืนทุกหน้าและทุกองค์ประกอบที่สามารถอ่านได้จากไบนารีของไฟล์ต้นฉบับ</p>
+    </div>
+    <div class="faq-item">
+      <h4>ข้อมูลในไฟล์ที่ซ่อมจะปลอดภัยหรือไม่?</h4>
+      <p>การซ่อมแซมทำงานในเครื่องของคุณทั้งหมด ปลอดภัยและไม่มีการส่งไฟล์ออกไปภายนอก</p>
+    </div>
+    </div>
+  </section>
+
+  <div class="tool-foot-nav">
+    <a class="backlink" href="../">← กลับไปเลือกเครื่องมือ</a>
+  </div>
+</main>
+<script src="menu.js"></script>
+</body>
+</html>

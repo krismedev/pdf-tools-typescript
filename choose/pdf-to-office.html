@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="google-adsense-account" content="ca-pub-6820575619799201">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6820575619799201" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5F5F7">
+<title data-title-th="แปลง PDF เป็น Word หรือ Excel ออนไลน์ ฟรี" data-title-en="PDF to Word / Excel — Free Online Converter">แปลง PDF เป็น Word หรือ Excel ออนไลน์ ฟรี</title>
+<meta name="description" content="ดึงข้อความจาก PDF แล้วแปลงเป็นไฟล์ Word DOCX หรือ Excel XLSX ในเบราว์เซอร์">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link rel="stylesheet" href="tool.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+<script src="../i18n.js"></script>
+<script src="tool-i18n.js"></script>
+<script src="memory-guard.js"></script>
+<script src="tool-page.js" defer></script>
+  <link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body data-tool="pdf-to-office">
+<header class="top"><a class="brand" href="../">PDF <i>Tools</i></a><nav class="nav" aria-label="เมนูหลัก"><a href="../">หน้าแรก</a><button class="menubtn" type="button" aria-label="เปิดเมนูเครื่องมือ">☰</button></nav></header>
+<main class="workspace">
+  <section class="intro"><span class="eyebrow">เครื่องมือ PDF</span><h1><span id="toolIcon"></span> <span id="pageTitle"></span></h1><p id="pageDescription"></p></section>
+  <section class="panel" aria-label="แปลง PDF เป็น Word หรือ Excel">
+    <div class="dropzone" id="dropZone"><input id="fileInput" type="file" accept="application/pdf,.pdf" hidden><div><div class="dropicon" aria-hidden="true">📄</div><h2>วางไฟล์ PDF ที่นี่</h2><p>รองรับไฟล์ PDF ประมวลผลในเครื่องของคุณ</p><button class="btn" id="pickFile" type="button">เลือกไฟล์ PDF</button></div></div>
+    <div class="fileinfo" id="fileInfo" hidden><div><strong id="fileName"></strong><span id="fileSize"></span></div><button class="text-btn" id="removeFile" type="button">เอาไฟล์ออก</button></div>
+    <div class="options" id="options"></div>
+    <div class="actions"><button class="btn run" id="runButton" type="button" disabled>แปลงเอกสาร</button><a class="download" id="downloadLink" hidden>ดาวน์โหลดผลลัพธ์</a></div>
+    <p class="status" id="status" role="status" aria-live="polite">เลือกไฟล์ PDF เพื่อเริ่มต้น</p>
+    <div class="privacy"><strong>หมายเหตุ:</strong> ส่งออกข้อความที่เลือกได้เท่านั้น ไม่คงเลย์เอาต์เดิม ไฟล์สแกนภาพต้อง OCR ก่อน</div>
+  </section>
+
+  <!-- Tool Info & FAQ Section (High-Value Content for Users, SEO & AdSense) -->
+  <section class="tool-info-section" aria-label="ข้อมูลและคู่มือการใช้งาน">
+    <div class="tool-info-grid">
+      <div class="tool-info-card">
+        <h3>📖 วิธีใช้งาน แปลง PDF เป็น Word และ Excel</h3>
+        <ol>
+        <li>เลือกไฟล์ PDF ที่ต้องการแปลงเป็นเอกสาร Microsoft Office</li>
+        <li>เลือกประเภทผลลัพธ์ที่ต้องการ เช่น Word (.docx) หรือ Excel (.xlsx)</li>
+        <li>ระบบจะทำการวิเคราะห์โครงสร้างตารางและข้อความในเอกสาร</li>
+        <li>ดาวน์โหลดไฟล์เอกสารที่สามารถแก้ไขได้ใน Word หรือ Excel ทันที</li>
+        </ol>
+      </div>
+      <div class="tool-info-card">
+        <h3>🛡️ ความเป็นส่วนตัว 100% ประมวลผลในเครื่อง</h3>
+        <p>แปลงเนื้อหาจากไฟล์ PDF กลับมาเป็นไฟล์เอกสารที่แก้ไขได้ เช่น Word หรือสเปรดชีต Excel โดยคงโครงสร้างข้อความและตารางไว้อย่างเหมาะสม</p>
+        <p>เอกสารทั้งหมดของคุณจะถูกประมวลผลผ่าน WebAssembly ภายในหน่วยความจำของเว็บเบราว์เซอร์เท่านั้น ปราศจากการส่งข้อมูลขึ้นสู่เซิร์ฟเวอร์ภายนอก มั่นใจได้ในความปลอดภัยของข้อมูลความลับสูงสุด</p>
+      </div>
+    </div>
+
+    <div class="tool-faq-wrap">
+      <h2>❓ คำถามที่พบบ่อย (FAQ)</h2>
+    <div class="faq-item">
+      <h4>ไฟล์ Word ที่แปลงแล้วสามารถแก้ไขข้อความได้หรือไม่?</h4>
+      <p>สามารถเปิดแก้ไขข้อความ จัดย่อหน้า และปรับรูปแบบใน Microsoft Word หรือ Google Docs ได้ทันที</p>
+    </div>
+    <div class="faq-item">
+      <h4>ตารางข้อมูลใน PDF จะแปลงเป็นตารางใน Excel ได้หรือไม่?</h4>
+      <p>ระบบจะพยายามแยกโครงสร้างเซลล์และแถวให้ออกมาเป็นตารางสเปรดชีตที่สะดวกต่อการคำนวณ</p>
+    </div>
+    <div class="faq-item">
+      <h4>ปลอดภัยต่อข้อมูลธุรกิจและงบการเงินหรือไม่?</h4>
+      <p>ปลอดภัยสูงสุดเพราะไม่มีการส่งไฟล์เอกสารออกไปยังระบบภายนอก</p>
+    </div>
+    </div>
+  </section>
+
+  <div class="tool-foot-nav">
+    <a class="backlink" href="../">← กลับไปเลือกเครื่องมือ</a>
+  </div>
+</main>
+<script src="menu.js"></script>
+</body>
+</html>

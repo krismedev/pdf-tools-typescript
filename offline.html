@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ออฟไลน์ — krismekriss PDF Tools</title>
+  <meta name="theme-color" content="#167d78">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Anuphan", "Noto Sans Thai", sans-serif;
+      background: #e9e6f2;
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px -12px rgba(15, 23, 42, 0.24), 0 4px 12px rgba(15, 23, 42, 0.08);
+      padding: 48px 32px;
+      max-width: 420px;
+      width: 90%;
+    }
+    .icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ff584d 0%, #e52521 100%);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 20px;
+      font-size: 32px;
+      color: #fff;
+      box-shadow: 0 8px 16px -4px rgba(239, 55, 51, 0.32);
+    }
+    h1 { font-size: 22px; font-weight: 700; margin: 0 0 10px; letter-spacing: -0.02em; }
+    p { font-size: 15px; color: #64748b; margin: 0 0 26px; line-height: 1.6; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      height: 48px;
+      border-radius: 14px;
+      border: none;
+      background: #167d78;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px -3px rgba(22, 125, 120, 0.34);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+    .btn:hover { filter: brightness(1.05); transform: translateY(-1.5px); box-shadow: 0 10px 20px -4px rgba(22, 125, 120, 0.44); }
+    .btn:active { transform: translateY(0); }
+    .hint { margin-top: 18px; font-size: 13px; color: #94a3b8; }
+    .hint b { color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">☁️</div>
+    <h1>กำลังใช้ออฟไลน์อยู่</h1>
+    <p>ไม่มีการเชื่อมต่ออินเทอร์เน็ต และหน้านี้ยังไม่ถูกเก็บแคชไว้ในเครื่อง กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่อีกครั้ง</p>
+    <button class="btn" onclick="location.reload()">ลองใหม่</button>
+    <div class="hint">เคล็ดลับ: เปิดแอปนี้ครั้งแรกขณะออนไลน์ ระบบจะเก็บไว้ในเครื่องเพื่อใช้งานออฟไลน์ได้ทันที</div>
+  </div>
+</body>
+</html>

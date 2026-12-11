@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="google-adsense-account" content="ca-pub-6820575619799201">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6820575619799201" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5F5F7">
+<title data-title-th="สร้าง QR Code ออนไลน์ ฟรี — QR Code Generator" data-title-en="QR Code Generator Online — Free Tool">สร้าง QR Code ออนไลน์ ฟรี — QR Code Generator</title>
+<meta name="description" content="สร้าง QR Code จากข้อความหรือลิงก์ URL ได้ทันที เลือกขนาดและระดับ Error Correction ดาวน์โหลดเป็น PNG ประมวลผลในเบราว์เซอร์">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link rel="stylesheet" href="tool.css">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer onerror="this.onerror=null;this.src='/vendor/qrcode.min.js'"></script>
+<script src="../i18n.js"></script>
+<script src="tool-i18n.js"></script>
+<script src="memory-guard.js"></script>
+<script src="tool-page.js" defer></script>
+<style>
+.qr-output { text-align: center; margin-top: 18px; }
+.qr-canvas-wrap {
+  display: inline-grid; place-items: center;
+  padding: 14px; background: #fff;
+  border: 1px solid var(--line); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+}
+#qrCanvas { display: block; max-width: 100%; height: auto; border-radius: 6px; }
+.qr-hint { font-size: 13px; color: var(--sub); margin-top: 10px; }
+#qrDownloadLink {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 14px; min-height: 44px; padding: 0 22px;
+  border-radius: var(--radius-pill); background: var(--primary);
+  color: #fff; font-weight: 600; text-decoration: none;
+}
+#qrDownloadLink:hover { background: var(--primary-hover); }
+.is-en .qr-th-only { display: none; }
+main:not(.is-en) .qr-en-only { display: none; }
+/* ---------- Google Material Symbols Icons ---------- */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: 400;
+  font-style: normal;
+  font-size: 24px;
+  display: inline-block;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  vertical-align: middle;
+}
+.material-icon { font-size: 20px; vertical-align: middle; }
+.material-icon.md  { font-size: 24px; }
+.material-icon.lg  { font-size: 32px; }
+.material-icon.xl  { font-size: 48px; }
+.material-icon.bold { font-weight: 700; }
+.material-icon.filled { font-variation-settings: 'FILL' 1; }
+</style>
+  <link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body data-tool="qrcode">
+<header class="top"><a class="brand" href="../">PDF <i>Tools</i></a><nav class="nav" aria-label="เมนูหลัก"><a href="../">หน้าแรก</a><button class="menubtn" type="button" aria-label="เปิดเมนูเครื่องมือ">☰</button></nav></header>
+<main class="workspace">
+  <section class="intro"><span class="eyebrow">เครื่องมือ PDF</span><h1><span id="toolIcon"></span> <span id="pageTitle"></span></h1><p id="pageDescription"></p></section>
+  <section class="panel" aria-label="สร้าง QR Code">
+    <div class="options" id="options"></div>
+    <div class="actions"><button class="btn run" id="runButton" type="button">สร้าง QR Code</button><a class="download" id="qrDownloadLink" hidden>ดาวน์โหลด QR Code</a></div>
+    <div class="qr-output" id="qrOutput" hidden>
+      <div class="qr-canvas-wrap"><canvas id="qrCanvas" aria-label="ภาพ QR Code ที่สร้าง"></canvas></div>
+      <p class="qr-hint qr-th-only">สแกน QR Code ด้วยกล้องมือถือเพื่อทดสอบก่อนดาวน์โหลด</p>
+      <p class="qr-hint qr-en-only">Scan the QR code with your phone camera to test before downloading.</p>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite">พิมพ์ข้อความหรือลิงก์เพื่อสร้าง QR Code</p>
+    <div class="privacy"><strong>เป็นส่วนตัว:</strong> สร้าง QR Code ในเบราว์เซอร์ ไม่มีการอัปโหลด</div>
+  </section>
+
+  <section class="tool-info-section" aria-label="ข้อมูลและคู่มือการใช้งาน">
+    <div class="tool-info-grid">
+      <div class="tool-info-card">
+        <h3>📖 วิธีใช้งาน สร้าง QR Code</h3>
+        <ol class="qr-th-only">
+          <li>พิมพ์ข้อความ ลิงก์เว็บไซต์ เบอร์โทร หรือข้อมูลที่ต้องการ</li>
+          <li>เลือกขนาดและระดับการแก้ไขข้อผิดพลาด (Error Correction)</li>
+          <li>กดปุ่มสร้าง QR Code แล้วตรวจสอบด้วยการสแกน</li>
+          <li>กดดาวน์โหลดเพื่อบันทึกเป็นไฟล์ภาพ PNG</li>
+        </ol>
+        <ol class="qr-en-only">
+          <li>Type text, a URL, a phone number, or any data.</li>
+          <li>Choose the size and error correction level.</li>
+          <li>Press Generate and test by scanning it.</li>
+          <li>Download the result as a PNG image.</li>
+        </ol>
+      </div>
+      <div class="tool-info-card">
+        <h3>🛡️ ความเป็นส่วนตัว 100% ประมวลผลในเครื่อง</h3>
+        <p class="qr-th-only">สร้าง QR Code จากข้อมูลของคุณทันทีในเบราว์เซอร์ เหมาะกับลิงก์เอกสาร PDF, ข้อมูลติดต่อ, บัญชีพร้อมเพย์ หรือข้อความใด ๆ ที่ต้องการแชร์อย่างรวดเร็ว</p>
+        <p class="qr-th-only">ข้อมูลทั้งหมดถูกประมวลผลภายในเบราว์เซอร์เท่านั้น ไม่มีการส่งขึ้นสู่เซิร์ฟเวอร์ภายนอก</p>
+        <p class="qr-en-only">Generate QR codes instantly in your browser — perfect for document links, contact details, payment info, or any text you want to share fast.</p>
+        <p class="qr-en-only">All data is processed locally in your browser. Nothing is sent to any server.</p>
+      </div>
+    </div>
+
+    <div class="tool-faq-wrap">
+      <h2 class="qr-th-only">❓ คำถามที่พบบ่อย (FAQ)</h2>
+      <h2 class="qr-en-only">❓ Frequently Asked Questions (FAQ)</h2>
+      <div class="faq-item">
+        <h4 class="qr-th-only">QR Code ที่สร้างมีวันหมดอายุหรือไม่?</h4>
+        <p class="qr-th-only">ไม่มีวันหมดอายุ เพราะข้อมูลถูกฝังลงในภาพ QR Code โดยตรง ไม่ได้ผ่านลิงก์ย่อหรือตัวกลางใดๆ</p>
+        <h4 class="qr-en-only">Do generated QR codes expire?</h4>
+        <p class="qr-en-only">No. Your text or URL is encoded directly into the QR matrix without any redirect service, so it never expires.</p>
+      </div>
+      <div class="faq-item">
+        <h4 class="qr-th-only">ควรเลือกระดับ Error Correction แบบใด?</h4>
+        <p class="qr-th-only">ระดับ M (ปานกลาง) เหมาะกับการใช้งานทั่วไป ส่วนระดับ Q หรือ H เหมาะสำหรับงานพิมพ์หรือติดสติกเกอร์ที่อาจมีรอยขีดข่วน</p>
+        <h4 class="qr-en-only">Which error correction level should I choose?</h4>
+        <p class="qr-en-only">Medium (M) works well for screens and general sharing. Use Q or H for printed flyers or labels that may get scratched.</p>
+      </div>
+      <div class="faq-item">
+        <h4 class="qr-th-only">รองรับภาษาไทยใน QR Code หรือไม่?</h4>
+        <p class="qr-th-only">รองรับข้อความภาษาไทย ตัวเลข URL เบอร์โทรศัพท์ และอักขระ UTF-8 อย่างครบถ้วน</p>
+        <h4 class="qr-en-only">Are UTF-8 and Thai characters supported?</h4>
+        <p class="qr-en-only">Yes, Thai text, URLs, phone numbers, and standard UTF-8 strings are supported cleanly.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="tool-foot-nav">
+    <a class="backlink" href="../">← กลับไปเลือกเครื่องมือ</a>
+  </div>
+</main>
+<script src="menu.js"></script>
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const i18n = window.PDFi18n;
+  const isEn = () => (i18n ? i18n.lang : "th") === "en";
+
+  const STATUS_EN = {
+    "พิมพ์ข้อความหรือลิงก์เพื่อสร้าง QR Code": "Type text or a link to generate a QR code",
+    "กรุณาใส่ข้อความหรือลิงก์ก่อน": "Please enter text or a link first",
+    "กำลังสร้าง QR Code…": "Generating QR code…",
+    "✓ สร้าง QR Code เสร็จแล้ว ไฟล์ยังอยู่ในเครื่องของคุณ": "✓ Done — the file never left your device",
+    "ทำรายการไม่สำเร็จ: ": "Something went wrong: ",
+    "โหลดไลบรารีไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่อแล้วลองใหม่": "Could not load the QR library — check your connection and retry"
+  };
+  const tr = th => {
+    if (!isEn()) return th;
+    let out = th;
+    Object.keys(STATUS_EN).sort((a, b) => b.length - a.length)
+      .forEach(key => { out = out.split(key).join(STATUS_EN[key]); });
+    return out;
+  };
+
+  const statusEl = $("status");
+  const runButton = $("runButton");
+  const canvas = $("qrCanvas");
+  const outputBox = $("qrOutput");
+  const downloadLink = $("qrDownloadLink");
+
+  function showStatus(msg, state = "") {
+    statusEl.dataset.th = msg;
+    statusEl.textContent = tr(msg);
+    statusEl.className = `status ${state}`;
+  }
+
+  // คงค่าที่ผู้ใช้กรอกไว้เมื่อสลับภาษา (options ถูก re-render โดย tool-page.js)
+  const rerender = () => {
+    runButton.textContent = tr("สร้าง QR Code");
+    if (statusEl.dataset.th) statusEl.textContent = tr(statusEl.dataset.th);
+    if (!downloadLink.hidden) downloadLink.textContent = tr("ดาวน์โหลด QR Code (PNG)");
+  };
+  if (i18n) i18n.onChange(rerender);
+
+  runButton.addEventListener("click", () => {
+    if (typeof qrcode !== "function") {
+      showStatus("โหลดไลบรารีไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่อแล้วลองใหม่", "error");
+      return;
+    }
+    const text = $("qrText").value.trim();
+    if (!text) { showStatus("กรุณาใส่ข้อความหรือลิงก์ก่อน", "error"); return; }
+    const level = $("qrLevel").value;
+    const pixels = Number($("qrSize").value);
+    runButton.disabled = true;
+    showStatus("กำลังสร้าง QR Code…");
+    try {
+      const qr = qrcode(0, level);
+      qr.addData(text);
+      qr.make();
+      const count = qr.getModuleCount();
+      const quiet = 4;
+      canvas.width = (count + quiet * 2) * pixels;
+      canvas.height = (count + quiet * 2) * pixels;
+      const ctx = canvas.getContext("2d", { alpha: false });
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#1D1D1F";
+      for (let r = 0; r < count; r++) for (let c = 0; c < count; c++) {
+        if (qr.isDark(r, c)) ctx.fillRect((c + quiet) * pixels, (r + quiet) * pixels, pixels, pixels);
+      }
+      outputBox.hidden = false;
+      canvas.toBlob(blob => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        if (downloadLink.dataset.url) URL.revokeObjectURL(downloadLink.dataset.url);
+        downloadLink.href = url;
+        downloadLink.dataset.url = url;
+        downloadLink.download = "qrcode.png";
+        downloadLink.hidden = false;
+        downloadLink.textContent = tr("ดาวน์โหลด QR Code (PNG)");
+      }, "image/png");
+      showStatus("✓ สร้าง QR Code เสร็จแล้ว ไฟล์ยังอยู่ในเครื่องของคุณ", "success");
+    } catch (error) {
+      console.error(error);
+      outputBox.hidden = true;
+      downloadLink.hidden = true;
+      showStatus(`${tr("ทำรายการไม่สำเร็จ: ")}${error.message || tr("เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ")}`, "error");
+    } finally {
+      runButton.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>

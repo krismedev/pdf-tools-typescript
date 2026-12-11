@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="google-adsense-account" content="ca-pub-6820575619799201">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6820575619799201" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-title-th="ตั้งชื่อ PDF หลายไฟล์อัตโนมัติ — PDF Tools" data-title-en="Auto Rename PDF from Content — Free Online Tool">ตั้งชื่อ PDF หลายไฟล์อัตโนมัติ — PDF Tools</title>
+<meta name="description" content="ตั้งชื่อไฟล์ PDF หลายไฟล์จากข้อความในเอกสาร เลือกไฟล์ต้นแบบและพื้นที่ข้อความ ประมวลผลในเบราว์เซอร์">
+<meta name="theme-color" content="#F5F5F7">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link rel="stylesheet" href="tool.css">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer onerror="this.onerror=null;this.src='/vendor/pdf-lib.min.js'"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer onerror="this.onerror=null;this.src='/vendor/pdf.min.js'"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'"></script>
+<style>
+:root {
+  --bg: #F5F5F7;
+  --surface: #FFFFFF;
+  --surface-alt: #F5F5F7;
+  --ink: #1D1D1F;
+  --ink-secondary: #424245;
+  --sub: #6E6E73;
+  --line: #D2D2D7;
+  --line-light: rgba(0, 0, 0, 0.08);
+  --teal: #0071E3;
+  --blue: #0071E3;
+  --blue-hover: #0077ED;
+  --blue-pale: rgba(0, 113, 227, 0.08);
+  --red: #FF3B30;
+  --red-d: #D70015;
+  --green: #34C759;
+  --radius: 18px;
+  --radius-pill: 980px;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.47059 -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Kanit", "Sarabun", "Noto Sans Thai", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+button, input { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  background: rgba(250, 250, 252, 0.82);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+.brand {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand i {
+  color: var(--blue);
+  font-style: normal;
+  font-weight: 400;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.back {
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.back:hover {
+  text-decoration: underline;
+}
+main {
+  max-width: 1200px;
+  padding: 28px 20px 64px;
+  margin: auto;
+}
+.hero {
+  margin-bottom: 24px;
+}
+.eyebrow {
+  display: inline-block;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+h1 {
+  font-size: clamp(24px, 3.5vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+.lead {
+  max-width: 760px;
+  color: var(--sub);
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0 24px;
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--sub);
+  font-size: 13.5px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  transition: all .15s ease;
+}
+.step b {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 50%;
+  background: #E8E8ED;
+  color: var(--sub);
+  font-size: 12px;
+  font-weight: 600;
+}
+.step.active {
+  background: var(--surface);
+  border-color: var(--blue);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--blue);
+}
+.step.active b, .step.done b {
+  background: var(--blue);
+  color: #FFFFFF;
+}
+.step.done {
+  color: var(--blue);
+}
+.dropzone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 32px 24px;
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  text-align: left;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.dropzone.over {
+  border-color: var(--blue);
+  background: rgba(0, 113, 227, 0.04);
+}
+.dropzone.has-files {
+  justify-content: flex-start;
+  min-height: 0;
+  padding: 14px 18px;
+  border-style: solid;
+  border-width: 1px;
+  border-radius: 14px;
+}
+.dropzone.has-files .drop-icon {
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  border-radius: 10px;
+}
+.dropzone.has-files .drop-copy strong {
+  font-size: 15px;
+}
+.dropzone.has-files .drop-copy p {
+  font-size: 12px;
+}
+.drop-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 14px;
+  background: var(--blue-pale);
+  font-size: 26px;
+  color: var(--blue);
+}
+.drop-copy {
+  min-width: 0;
+}
+.drop-copy strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.drop-copy p {
+  margin: 3px 0 0;
+  color: var(--sub);
+  font-size: 13.5px;
+}
+.drop-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  flex: none;
+}
+button, .download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  padding: 8px 18px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color .15s ease, border-color .15s ease, transform .1s ease;
+}
+button:hover:not(:disabled), .download:hover {
+  background: #F5F5F7;
+  border-color: #C7C7CC;
+}
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+}
+button.primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #FFFFFF;
+}
+button.primary:hover:not(:disabled) {
+  background: var(--blue-hover);
+  border-color: var(--blue-hover);
+}
+button.danger {
+  color: var(--red);
+  border-color: rgba(255, 59, 48, 0.25);
+}
+button.danger:hover:not(:disabled) {
+  background: rgba(255, 59, 48, 0.08);
+  border-color: var(--red);
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.prefix-field {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.prefix-field input {
+  width: 190px;
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color .15s ease;
+}
+.prefix-field input:focus {
+  border-color: var(--blue);
+}
+.toolbar-spacer {
+  flex: 1;
+}
+.file-summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--sub);
+  font-size: 13px;
+  margin: 12px 0;
+}
+.file-summary .count {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--blue-pale);
+  color: var(--blue);
+  font-weight: 600;
+  font-size: 12px;
+}
+.status {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin: 16px 0 20px;
+  box-shadow: var(--shadow);
+}
+.status-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--blue-pale);
+  color: var(--blue);
+  font-size: 14px;
+}
+.status-content {
+  flex: 1;
+  min-width: 0;
+}
+#message {
+  white-space: pre-wrap;
+  overflow-wrap: anywherer;
+  line-height: 1.5;
+  font-weight: 500;
+  font-size: 13.5px;
+}
+#message.error {
+  color: var(--red);
+}
+#coords {
+  color: var(--sub);
+  font-size: 12px;
+  margin-top: 4px;
+}
+progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin-top: 10px;
+  accent-color: var(--blue);
+  border-radius: 3px;
+}
+.download {
+  display: inline-flex;
+  margin-top: 8px;
+  text-decoration: none;
+  background: rgba(52, 199, 89, 0.12);
+  color: var(--green);
+  border-color: rgba(52, 199, 89, 0.25);
+  font-weight: 600;
+}
+.download:hover {
+  background: rgba(52, 199, 89, 0.2);
+}
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 28px 0 14px;
+}
+.section-heading h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.section-heading p {
+  margin: 3px 0 0;
+  color: var(--sub);
+  font-size: 13px;
+}
+#grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+.card.template {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px rgba(0, 113, 227, 0.25), var(--shadow);
+}
+.cardhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.card-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.card-actions .remove-file {
+  padding: 5px 10px;
+  color: var(--red);
+  font-size: 12px;
+  border-color: transparent;
+}
+.card-actions .remove-file:hover {
+  background: rgba(255, 59, 48, 0.08);
+}
+.file-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 10px;
+  background: rgba(0, 113, 227, 0.08);
+  font-size: 18px;
+}
+.file-title {
+  min-width: 0;
+}
+.file-title strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.file-title small {
+  display: block;
+  color: var(--sub);
+  font-size: 11.5px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-alt);
+  color: var(--sub);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.card.template .badge {
+  background: var(--blue-pale);
+  color: var(--blue);
+}
+.cardhead button {
+  flex: none;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+.preview {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-height: 120px;
+}
+.preview canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+  background: #FFFFFF;
+}
+.card.template .preview {
+  touch-action: none;
+  cursor: crosshair;
+}
+.selection {
+  position: absolute;
+  display: none;
+  border: 2px solid var(--blue);
+  background: rgba(0, 113, 227, 0.18);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+.selection:after {
+  content: 'พื้นที่สกัด';
+  position: absolute;
+  left: 0;
+  top: -24px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--blue);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.old, .new, .itemstatus {
+  overflow-wrap: anywhere;
+}
+.old {
+  color: var(--sub);
+  font-size: 12px;
+  margin: 10px 0 4px;
+}
+.new {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+.name-edit {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+}
+.name-edit input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 12px;
+  color: var(--ink);
+  outline: none;
+}
+.name-edit input:focus {
+  border-color: var(--blue);
+}
+.itemstatus {
+  color: var(--sub);
+  font-size: 12px;
+  margin-top: 6px;
+  line-height: 1.45;
+}
+.itemstatus.ok {
+  color: var(--green);
+}
+.itemstatus.warn {
+  color: #B25E00;
+}
+.itemstatus.error {
+  color: var(--red);
+}
+.raw {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 11.5px;
+  margin-top: 8px;
+  color: var(--ink-secondary);
+}
+.raw:empty {
+  display: none;
+}
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 18px;
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--sub);
+  background: var(--surface);
+}
+.note {
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 24px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--blue);
+  background: rgba(0, 113, 227, 0.04);
+  border-radius: 0 12px 12px 0;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 760px) {
+  main {
+    padding: 20px 16px 44px;
+  }
+  .top {
+    padding: 0 16px;
+  }
+  .steps {
+    gap: 8px;
+  }
+  .step {
+    padding: 8px;
+    gap: 6px;
+    font-size: 11.5px;
+  }
+  .step b {
+    width: 22px;
+    height: 22px;
+  }
+  .dropzone {
+    flex-wrap: wrap;
+    text-align: center;
+    gap: 12px;
+    padding: 20px;
+  }
+  .dropzone.has-files {
+    padding: 10px 14px;
+  }
+  .drop-icon {
+    margin: auto;
+  }
+  .drop-copy {
+    flex: 1 1 100%;
+  }
+  .drop-actions {
+    margin: 0;
+    justify-content: center;
+    width: 100%;
+  }
+  .toolbar {
+    gap: 8px;
+  }
+  .toolbar-spacer {
+    display: none;
+  }
+  .prefix-field {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .prefix-field input {
+    width: min(65%, 240px);
+  }
+  .toolbar button {
+    flex: 1;
+  }
+  .cardhead {
+    align-items: flex-start;
+  }
+  .card-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .card-actions .badge {
+    margin-right: auto;
+  }
+  #grid {
+    grid-template-columns: 1fr;
+  }
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *:before, *:after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+/* ---------- Google Material Symbols Icons ---------- */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: 400;
+  font-style: normal;
+  font-size: 24px;
+  display: inline-block;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  vertical-align: middle;
+}
+.material-icon { font-size: 20px; vertical-align: middle; }
+.material-icon.md  { font-size: 24px; }
+.material-icon.lg  { font-size: 32px; }
+.material-icon.xl  { font-size: 48px; }
+.material-icon.bold { font-weight: 700; }
+.material-icon.filled { font-variation-settings: 'FILL' 1; }
+</style>
+  <link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../" aria-label="PDF Tools หน้าแรก">PDF <i>Tools</i></a>
+  <nav class="nav" aria-label="เมนูหลัก"><a href="../">หน้าแรก</a><button class="menubtn" type="button" aria-label="เปิดเมนูเครื่องมือ">☰</button></nav>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="eyebrow">เครื่องมือจัดการ PDF</span>
+    <h1>ตั้งชื่อ PDF หลายไฟล์อัตโนมัติ</h1>
+    <p class="lead">เลือกไฟล์ต้นแบบ ลากเลือกข้อความที่ต้องการใช้ตั้งชื่อ แล้วตรวจผลก่อนดาวน์โหลด ZIP — เอกสารประมวลผลในเบราว์เซอร์ของคุณ</p>
+  </section>
+
+  <nav class="steps" aria-label="ขั้นตอนการใช้งาน">
+    <div class="step active" id="stepUpload"><b>1</b><span>เพิ่มไฟล์ PDF</span></div>
+    <div class="step" id="stepTemplate"><b>2</b><span>เลือกต้นแบบและพื้นที่</span></div>
+    <div class="step" id="stepRename"><b>3</b><span>ตรวจชื่อและดาวน์โหลด</span></div>
+  </nav>
+
+  <section class="dropzone" id="drop">
+    <div class="drop-icon" aria-hidden="true">📄</div>
+    <div class="drop-copy">
+      <strong>ลากไฟล์ PDF มาวางที่นี่</strong>
+      <p>เพิ่มได้หลายไฟล์พร้อมกัน · ใช้ข้อความจากหน้าแรก · ไฟล์ไม่ถูกอัปโหลด</p>
+    </div>
+    <div class="drop-actions">
+      <button id="pick" class="primary" type="button">เลือกไฟล์ PDF</button>
+      <input id="files" type="file" accept=".pdf,application/pdf" multiple hidden>
+    </div>
+  </section>
+
+  <div class="file-summary" id="fileSummary" hidden><span class="count" id="fileCount">0</span><span id="fileSummaryText">ไฟล์ PDF</span></div>
+
+  <div class="toolbar">
+    <label class="prefix-field" for="prefix">คำนำหน้าชื่อไฟล์
+      <input id="prefix" type="text" maxlength="40" placeholder="เช่น Invoice-">
+    </label>
+    <button id="resetArea" type="button" disabled>↺ ล้างกรอบ</button>
+    <button id="clear" class="danger" type="button" disabled>ล้างทั้งหมด</button>
+    <span class="toolbar-spacer"></span>
+    <button id="apply" class="primary" type="button" disabled>ตั้งชื่อทุกไฟล์</button>
+    <button id="zip" type="button" disabled>ดาวน์โหลด ZIP</button>
+  </div>
+
+  <div class="status">
+    <span class="status-icon" aria-hidden="true">ℹ</span>
+    <div class="status-content">
+      <div id="message" role="status" aria-live="polite">กำลังโหลดไลบรารี…</div>
+      <div id="coords"></div>
+      <progress id="progress" max="100" value="0"></progress>
+      <a id="downloadLink" class="download" hidden>ดาวน์โหลด ZIP อีกครั้ง</a>
+    </div>
+  </div>
+
+  <div class="section-heading" id="filesHeading" hidden>
+    <div><h2>ไฟล์ของคุณ</h2><p>เลือกไฟล์ที่ต้องการใช้เป็นต้นแบบ แล้วลากกรอบบนพรีวิว</p></div>
+  </div>
+  <section id="grid" aria-label="รายการไฟล์ PDF"></section>
+
+  <p class="note">
+    กรอบสีน้ำเงินใช้กับหน้าแรกเท่านั้น และเลือก Text Item ที่มีจุดกึ่งกลางอยู่ในกรอบ
+    หากขนาดหน้า CropBox, Rotation หรือ UserUnit ไม่ตรงกับต้นแบบ ระบบจะข้ามไฟล์นั้น
+    เพื่อไม่ตั้งชื่อจากตำแหน่งที่คลาดเคลื่อน
+    ไฟล์สแกนต้องผ่าน OCR ก่อน และไฟล์เข้ารหัสต้องถอดรหัสก่อนนำเข้า
+  </p>
+  <noscript>ต้องเปิด JavaScript จึงจะใช้งานเครื่องมือนี้ได้</noscript>
+
+  <!-- Tool Info & FAQ Section (High-Value Content for Users, SEO & AdSense) -->
+  <section class="tool-info-section" aria-label="ข้อมูลและคู่มือการใช้งาน">
+    <div class="tool-info-grid">
+      <div class="tool-info-card">
+        <h3>📖 วิธีใช้งาน ตั้งชื่อ PDF อัตโนมัติจากเนื้อหา</h3>
+        <ol>
+        <li>เลือกหรือลากไฟล์ PDF หลายไฟล์มาวางในพื้นที่ทำงาน</li>
+        <li>ระบบจะใช้เทคโนโลยีอ่านข้อความในหน้าแรกของแต่ละไฟล์เพื่อค้นหาชื่อเอกสารหรือหัวเรื่อง</li>
+        <li>ตรวจสอบชื่อไฟล์ใหม่ที่ระบบแนะนำ และปรับแต่งรูปแบบได้ตามต้องการ</li>
+        <li>กดดาวน์โหลดไฟล์ทั้งหมดที่มีชื่อใหม่อย่างเป็นระเบียบรวมเป็นไฟล์ ZIP</li>
+        </ol>
+      </div>
+      <div class="tool-info-card">
+        <h3>🛡️ ความเป็นส่วนตัว 100% ประมวลผลในเครื่อง</h3>
+        <p>ประหยัดเวลาในการจัดการเอกสารจำนวนมาก ด้วยการตั้งชื่อไฟล์ PDF หลายไฟล์พร้อมกันโดยอัตโนมัติจากข้อความหรือหัวเรื่องที่อยู่ในเอกสาร เช่น ใบแจ้งหนี้ ใบเสร็จ หรือรายงาน</p>
+        <p>เอกสารทั้งหมดของคุณจะถูกประมวลผลผ่าน WebAssembly ภายในหน่วยความจำของเว็บเบราว์เซอร์เท่านั้น ปราศจากการส่งข้อมูลขึ้นสู่เซิร์ฟเวอร์ภายนอก มั่นใจได้ในความปลอดภัยของข้อมูลความลับสูงสุด</p>
+      </div>
+    </div>
+
+    <div class="tool-faq-wrap">
+      <h2>❓ คำถามที่พบบ่อย (FAQ)</h2>
+    <div class="faq-item">
+      <h4>ระบบตั้งชื่อไฟล์จากส่วนใดของเอกสาร?</h4>
+      <p>ระบบจะวิเคราะห์ข้อความสำคัญในหน้าแรก เช่น หัวข้อเอกสาร หมายเลขใบเสร็จ หรือวันที่ เพื่อตั้งเป็นชื่อไฟล์ที่เข้าใจง่าย</p>
+    </div>
+    <div class="faq-item">
+      <h4>รองรับการประมวลผลไฟล์พร้อมกันหลายไฟล์หรือไม่?</h4>
+      <p>รองรับการประมวลผลแบบ Batch processing หลายไฟล์พร้อมกันได้อย่างรวดเร็วในเครื่องของคุณ</p>
+    </div>
+    <div class="faq-item">
+      <h4>สามารถดาวน์โหลดไฟล์ทั้งหมดได้อย่างไร?</h4>
+      <p>ระบบจะรวมไฟล์ทั้งหมดที่มีชื่อใหม่เข้าเป็นไฟล์ ZIP ให้คุณดาวน์โหลดได้ในคลิกเดียว</p>
+    </div>
+    </div>
+  </section>
+
+  <div class="tool-foot-nav">
+    <a class="backlink" href="../">← กลับไปเลือกเครื่องมือ</a>
+  </div>
+</main>
+
+<script type="module">
+const $ = id => document.getElementById(id);
+
+let pdfjs = null;
+let ZipClass = null;
+let ready = false;
+let busy = false;
+let processed = false;
+let templateId = null;
+let area = null;
+let gesture = null;
+let downloadUrl = null;
+
+/*
+  items = [{
+    id,
+    arrayBuffer,        // ต้นฉบับที่ใช้สร้างไฟล์ดาวน์โหลด
+    originalName,
+    newName,
+    status,
+    rawText,
+    geometry,           // view, rotation, userUnit
+    viewport,           // viewport ที่ใช้เรนเดอร์พรีวิว
+    dom
+  }]
+*/
+const items = [];
+let sequence = 0;
+
+function message(text, error = false) {
+  $("message").textContent = text;
+  $("message").classList.toggle("error", error);
+}
+
+function progress(value) {
+  $("progress").value = value;
+}
+
+function updateControls() {
+  $("pick").disabled = !ready || busy;
+  $("files").disabled = !ready || busy;
+  $("prefix").disabled = busy;
+  $("clear").disabled = busy || !items.length;
+  $("resetArea").disabled = busy || !area;
+  $("apply").disabled = busy || !ready || !area || !templateId;
+  $("zip").disabled = busy || !processed || !items.length;
+  const valid = items.filter(item => item.geometry).length;
+  $("fileSummary").hidden = !items.length;
+  $("fileCount").textContent = valid;
+  $("fileSummaryText").textContent = `จาก ${items.length} ไฟล์ · เลือกต้นแบบแล้วลากกรอบข้อความ`;
+  $("filesHeading").hidden = !items.length;
+  const step = !items.length ? 1 : (!templateId || !area ? 2 : 3);
+  ["stepUpload","stepTemplate","stepRename"].forEach((id, index) => {
+    $(id).classList.toggle("active", index + 1 === step);
+    $(id).classList.toggle("done", index + 1 < step);
+  });
+  for (const item of items) {
+    if (item.dom.template) item.dom.template.disabled = busy || !item.geometry;
+    if (item.dom.remove) item.dom.remove.disabled = busy;
+    if (item.dom.nameInput) item.dom.nameInput.disabled = busy;
+  }
+}
+
+function invalidateResults() {
+  processed = false;
+  if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+  downloadUrl = null;
+  $("downloadLink").hidden = true;
+  $("downloadLink").removeAttribute("href");
+  for (const item of items) {
+    if (!item.manualName) item.newName = item.originalName;
+    if (item.geometry && !item.manualName) item.status = area ? "พร้อมประมวลผล" : "พร้อมเลือกพื้นที่";
+    updateCard(item);
+  }
+  updateControls();
+}
+
+function updateCard(item, kind = "") {
+  if (item.dom.nameInput && document.activeElement !== item.dom.nameInput) item.dom.nameInput.value = item.newName;
+  item.dom.status.textContent = item.status;
+  item.dom.status.className = "itemstatus " + kind;
+  item.dom.raw.textContent = item.rawText ? `อ่านข้อความได้: ${item.rawText}` : "";
+  item.dom.card.classList.toggle("template", item.id === templateId);
+  if (item.dom.badge) item.dom.badge.textContent = item.id === templateId ? "ต้นแบบ · หน้า 1" : item.geometry ? "PDF · หน้า 1" : "พรีวิวไม่ได้";
+  if (item.dom.template) item.dom.template.textContent = item.id === templateId ? "ต้นแบบที่เลือก ✓" : "ตั้งเป็นต้นแบบ";
+}
+
+/* ---------- 1. UI และรับไฟล์ ---------- */
+
+$("pick").onclick = () => $("files").click();
+$("files").onchange = event => {
+  const files = [...event.target.files];
+  $("drop").classList.toggle("has-files", items.length + files.length > 0);
+  event.target.value = "";
+  addFiles(files);
+};
+
+for (const type of ["dragenter", "dragover"]) {
+  $("drop").addEventListener(type, event => {
+    event.preventDefault();
+    if (!busy) $("drop").classList.add("over");
+  });
+}
+$("drop").addEventListener("dragleave", () => {
+  $("drop").classList.remove("over");
+});
+$("drop").addEventListener("drop", event => {
+  event.preventDefault();
+  $("drop").classList.remove("over");
+  if (event.dataTransfer.files.length) $("drop").classList.add("has-files");
+  addFiles([...event.dataTransfer.files]);
+});
+window.addEventListener("dragover", event => event.preventDefault());
+window.addEventListener("drop", event => event.preventDefault());
+
+$("prefix").oninput = invalidateResults;
+
+$("resetArea").onclick = () => {
+  area = null;
+  invalidateResults();
+  drawSelections();
+  message("ลากกรอบใหม่บนไฟล์ต้นแบบ");
+};
+
+$("clear").onclick = () => {
+  if (busy) return;
+  invalidateResults();
+  for (const item of items) {
+    item.dom.canvas.width = item.dom.canvas.height = 0;
+  }
+  items.length = 0;
+  templateId = null;
+  area = null;
+  gesture = null;
+  $("grid").replaceChildren();
+  $("drop").classList.remove("has-files");
+  $("coords").textContent = "";
+  progress(0);
+  updateControls();
+  message("ล้างข้อมูลแล้ว เลือกไฟล์ชุดใหม่ได้เลย");
+};
+
+function createCard(item) {
+  const card = document.createElement("article");
+  card.className = "card";
+  card.innerHTML = `
+    <div class="cardhead">
+      <div class="card-file"><span class="file-icon" aria-hidden="true">📄</span><span class="file-title"><strong></strong><small>หน้าแรก · พรีวิว</small></span></div>
+      <div class="card-actions"><span class="badge">PDF</span><button class="template-select" type="button">ตั้งเป็นต้นแบบ</button><button class="remove-file" type="button" aria-label="ลบไฟล์นี้">ลบ</button></div>
+    </div>
+    <div class="preview" aria-label="พรีวิวหน้าแรก — ลากกรอบเลือกข้อความ">
+      <canvas aria-label="พรีวิวหน้าแรก"></canvas>
+      <div class="selection"></div>
+    </div>
+    <div class="old"></div>
+    <div class="itemstatus"></div>
+    <label class="name-edit"><span class="sr-only">ชื่อไฟล์ที่จะดาวน์โหลด</span><input class="new" type="text" aria-label="ชื่อไฟล์ใหม่"></label>
+    <div class="raw" aria-live="polite"></div>
+  `;
+
+  item.dom = {
+    card,
+    template: card.querySelector(".template-select"),
+    remove: card.querySelector(".remove-file"),
+    badge: card.querySelector(".badge"),
+    title: card.querySelector(".file-title strong"),
+    preview: card.querySelector(".preview"),
+    canvas: card.querySelector("canvas"),
+    selection: card.querySelector(".selection"),
+    nameInput: card.querySelector(".new"),
+    status: card.querySelector(".itemstatus"),
+    raw: card.querySelector(".raw")
+  };
+
+  item.dom.title.textContent = item.originalName;
+  card.querySelector(".old").textContent = "ชื่อเดิม: " + item.originalName;
+  item.dom.template.onclick = () => chooseTemplate(item.id);
+  item.dom.remove.onclick = () => removeItem(item.id);
+  item.dom.nameInput.addEventListener("input", () => {
+    const editedName = cleanStem(item.dom.nameInput.value.replace(/\.pdf$/i, ""));
+    item.newName = (editedName || "document") + ".pdf";
+    item.manualName = true;
+    processed = items.length > 0;
+    if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+    downloadUrl = null;
+    $("downloadLink").hidden = true;
+    item.status = editedName ? "แก้ไขชื่อเอง · พร้อมดาวน์โหลด" : "ชื่อว่าง ใช้ชื่อ document.pdf";
+    item.dom.status.textContent = item.status;
+    item.dom.status.className = "itemstatus " + (editedName ? "ok" : "warn");
+    updateControls();
+  });
+  bindSelection(item);
+  $("grid").append(card);
+  updateCard(item);
+}
+
+function chooseTemplate(id) {
+  if (busy) return;
+  const item = items.find(x => x.id === id);
+  if (!item?.geometry) return;
+
+  templateId = id;
+  area = null;
+  invalidateResults();
+  drawSelections();
+  message("ลากกรอบบนต้นแบบให้ครอบข้อความที่ต้องการใช้เป็นชื่อไฟล์");
+}
+
+function removeItem(id) {
+  if (busy) return;
+  const index = items.findIndex(item => item.id === id);
+  if (index < 0) return;
+  items[index].dom.canvas.width = items[index].dom.canvas.height = 0;
+  items[index].dom.card.remove();
+  items.splice(index, 1);
+  if (templateId === id) {
+    templateId = items.find(item => item.geometry)?.id ?? null;
+    area = null;
+  }
+  invalidateResults();
+  drawSelections();
+  progress(0);
+  message(items.length ? "ไฟล์ถูกนำออกแล้ว ตรวจต้นแบบและพื้นที่เลือกก่อนตั้งชื่ออีกครั้ง" : "ล้างข้อมูลแล้ว เลือกไฟล์ชุดใหม่ได้เลย");
+}
+
+async function openPDF(arrayBuffer) {
+  /*
+    PDF.js อาจโอน ownership ของ buffer ให้ worker
+    จึงต้องส่งสำเนา ไม่ส่ง buffer ต้นฉบับที่เก็บไว้ดาวน์โหลด
+  */
+  const task = pdfjs.getDocument({
+    data: new Uint8Array(arrayBuffer.slice(0)),
+    isEvalSupported: false
+  });
+
+  try {
+    return await task.promise;
+  } catch (error) {
+    await task.destroy().catch(() => {});
+    throw error;
+  }
+}
+
+async function addFiles(files) {
+  if (busy) return message("กรุณารอให้การประมวลผลปัจจุบันเสร็จก่อน");
+  if (!ready) return message("ไลบรารียังไม่พร้อม กรุณารอหรือรีเฟรชหน้า", true);
+
+  const pdfs = files.filter(file =>
+    file.type === "application/pdf" || /\.pdf$/i.test(file.name)
+  );
+  if (!pdfs.length) return message("ไม่พบไฟล์ PDF", true);
+
+  invalidateResults();
+  busy = true;
+  updateControls();
+  let failed = 0;
+
+  try {
+    for (let i = 0; i < pdfs.length; i++) {
+      const file = pdfs[i];
+      let doc = null;
+      let item = null;
+      message(`กำลังเปิด ${i + 1}/${pdfs.length}: ${file.name}`);
+
+      try {
+        item = {
+          id: ++sequence,
+          arrayBuffer: await file.arrayBuffer(),
+          originalName: file.name,
+          newName: file.name,
+          manualName: false,
+          rawText: "",
+          status: "กำลังสร้างพรีวิว…",
+          geometry: null,
+          viewport: null
+        };
+        items.push(item);
+        createCard(item);
+        updateControls();
+
+        doc = await openPDF(item.arrayBuffer);
+        const page = await doc.getPage(1);
+
+        const base = page.getViewport({ scale: 1 });
+        const scale = 700 / Math.max(base.width, base.height);
+        const viewport = page.getViewport({ scale });
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        const canvas = item.dom.canvas;
+        canvas.width = Math.ceil(viewport.width * dpr);
+        canvas.height = Math.ceil(viewport.height * dpr);
+
+        await page.render({
+          canvasContext: canvas.getContext("2d"),
+          viewport,
+          transform: [dpr, 0, 0, dpr, 0, 0],
+          background: "rgb(255,255,255)"
+        }).promise;
+
+        item.viewport = viewport;
+        item.geometry = {
+          view: [...page.view],
+          rotation: page.rotate,
+          userUnit: page.userUnit
+        };
+        item.status = "พร้อมเลือกพื้นที่";
+        updateCard(item);
+
+        if (templateId === null) templateId = item.id;
+        drawSelections();
+      } catch (error) {
+        failed++;
+        if (item) {
+          item.status = "เปิดไม่ได้: " + error.message;
+          updateCard(item, "error");
+        }
+      } finally {
+        if (doc) await doc.destroy().catch(() => {});
+      }
+
+      drawSelections();
+      progress((i + 1) / pdfs.length * 100);
+      await new Promise(resolve => setTimeout(resolve, 0));
+    }
+  } finally {
+    busy = false;
+    updateControls();
+    message(
+      `เพิ่มไฟล์แล้ว ${pdfs.length - failed} ไฟล์` +
+      (failed ? ` · เปิดไม่ได้ ${failed} ไฟล์` : "") +
+      " — เลือกต้นแบบและลากกรอบบนพรีวิว",
+      failed > 0
+    );
+  }
+}
+
+/* ---------- 2. Canvas/CSS -> Viewport -> PDF Coordinates ---------- */
+
+function pointerToViewport(event, item) {
+  const rect = item.dom.canvas.getBoundingClientRect();
+  const vp = item.viewport;
+
+  // ใช้สัดส่วน CSS จริง ไม่ใช้ offsetX และไม่คูณ DPR ซ้ำ
+  const x = (event.clientX - rect.left) / rect.width * vp.width;
+  const y = (event.clientY - rect.top) / rect.height * vp.height;
+
+  return {
+    x: Math.max(0, Math.min(vp.width, x)),
+    y: Math.max(0, Math.min(vp.height, y))
+  };
+}
+
+function viewportBoxToPDF(viewport, a, b) {
+  /*
+    inverse viewport จัดการ scale, rotation, CropBox origin,
+    การกลับแกน Y และ UserUnit ที่รวมอยู่ใน viewport
+    แปลงทั้ง 4 มุมเพื่อไม่สมมติว่าหน้าไม่หมุน
+  */
+  const points = [
+    viewport.convertToPdfPoint(a.x, a.y),
+    viewport.convertToPdfPoint(b.x, a.y),
+    viewport.convertToPdfPoint(b.x, b.y),
+    viewport.convertToPdfPoint(a.x, b.y)
+  ];
+
+  return {
+    xMin: Math.min(...points.map(p => p[0])),
+    yMin: Math.min(...points.map(p => p[1])),
+    xMax: Math.max(...points.map(p => p[0])),
+    yMax: Math.max(...points.map(p => p[1]))
+  };
+}
+
+function pdfBoxToViewport(viewport, box) {
+  const points = [
+    viewport.convertToViewportPoint(box.xMin, box.yMin),
+    viewport.convertToViewportPoint(box.xMax, box.yMin),
+    viewport.convertToViewportPoint(box.xMax, box.yMax),
+    viewport.convertToViewportPoint(box.xMin, box.yMax)
+  ];
+  const xs = points.map(p => p[0]);
+  const ys = points.map(p => p[1]);
+  return {
+    left: Math.min(...xs),
+    top: Math.min(...ys),
+    right: Math.max(...xs),
+    bottom: Math.max(...ys)
+  };
+}
+
+function showBox(item, box) {
+  const vp = item.viewport;
+  const element = item.dom.selection;
+  element.style.display = "block";
+  element.style.left = box.left / vp.width * 100 + "%";
+  element.style.top = box.top / vp.height * 100 + "%";
+  element.style.width = (box.right - box.left) / vp.width * 100 + "%";
+  element.style.height = (box.bottom - box.top) / vp.height * 100 + "%";
+}
+
+function drawSelections() {
+  for (const item of items) {
+    const selected = item.id === templateId;
+    item.dom.card.classList.toggle("template", selected);
+    item.dom.badge.textContent = selected ? "ต้นแบบ · หน้า 1" : item.geometry ? "PDF · หน้า 1" : "พรีวิวไม่ได้";
+    if (item.dom.template) item.dom.template.textContent = selected ? "ต้นแบบที่เลือก ✓" : "ตั้งเป็นต้นแบบ";
+    item.dom.selection.style.display = "none";
+
+    if (selected && area && item.viewport) {
+      showBox(item, pdfBoxToViewport(item.viewport, area));
+    }
+  }
+
+  $("coords").textContent = area
+    ? `PDF coordinates: x=${area.xMin.toFixed(2)}…${area.xMax.toFixed(2)}, ` +
+      `y=${area.yMin.toFixed(2)}…${area.yMax.toFixed(2)} (PDF user-space units)`
+    : "ยังไม่ได้กำหนดพื้นที่";
+}
+
+function bindSelection(item) {
+  const surface = item.dom.preview;
+
+  surface.addEventListener("pointerdown", event => {
+    if (busy || item.id !== templateId || !item.viewport) return;
+    if (!event.isPrimary || event.button !== 0) return;
+
+    event.preventDefault();
+    surface.setPointerCapture(event.pointerId);
+
+    const start = pointerToViewport(event, item);
+    gesture = {
+      itemId: item.id,
+      pointerId: event.pointerId,
+      start,
+      last: start
+    };
+    showBox(item, {
+      left:start.x, right:start.x,
+      top:start.y, bottom:start.y
+    });
+  });
+
+  surface.addEventListener("pointermove", event => {
+    if (!gesture || gesture.itemId !== item.id ||
+        gesture.pointerId !== event.pointerId) return;
+
+    const point = pointerToViewport(event, item);
+    gesture.last = point;
+    showBox(item, {
+      left: Math.min(gesture.start.x, point.x),
+      right: Math.max(gesture.start.x, point.x),
+      top: Math.min(gesture.start.y, point.y),
+      bottom: Math.max(gesture.start.y, point.y)
+    });
+  });
+
+  surface.addEventListener("pointerup", event => {
+    if (!gesture || gesture.itemId !== item.id ||
+        gesture.pointerId !== event.pointerId) return;
+
+    const start = gesture.start;
+    const end = pointerToViewport(event, item);
+    gesture = null;
+    if (surface.hasPointerCapture(event.pointerId)) {
+      surface.releasePointerCapture(event.pointerId);
+    }
+
+    if (Math.abs(start.x - end.x) < 3 || Math.abs(start.y - end.y) < 3) {
+      drawSelections();
+      return;
+    }
+
+    area = viewportBoxToPDF(item.viewport, start, end);
+    invalidateResults();
+    processed = false;
+    drawSelections();
+    message("กำหนดพื้นที่แล้ว กด Apply to All & Rename");
+  });
+
+  surface.addEventListener("pointercancel", () => {
+    gesture = null;
+    drawSelections();
+  });
+}
+
+/* ---------- 3. สกัดข้อความภายในกรอบ ---------- */
+
+function geometryMatches(template, page) {
+  return template.rotation === page.rotate &&
+    Math.abs(template.userUnit - page.userUnit) < 0.00001 &&
+    template.view.every((value, index) =>
+      Math.abs(value - page.view[index]) < 0.1
+    );
+}
+
+function textItemQuad(item, style) {
+  /*
+    TextItem.transform อยู่ใน PDF user space
+    แกน baseline = [a,b], แกนขึ้นของตัวอักษร = [c,d]
+    ใช้ font ascent/descent ประมาณขอบหมึก ไม่ใช่ glyph bounds รายตัว
+  */
+  const [a,b,c,d,e,f] = item.transform;
+  const length = Math.hypot(a,b);
+  if (!length) return null;
+
+  const ux = a / length;
+  const uy = b / length;
+  const ascent = Number.isFinite(style.ascent) ? style.ascent : 0.8;
+  const descent = Number.isFinite(style.descent) ? style.descent : -0.2;
+  const width = Math.abs(item.width);
+
+  const lower = [e + c * descent, f + d * descent];
+  const upper = [e + c * ascent, f + d * ascent];
+
+  return [
+    lower,
+    [lower[0] + ux * width, lower[1] + uy * width],
+    [upper[0] + ux * width, upper[1] + uy * width],
+    upper
+  ];
+}
+
+async function extractInArea(page, box) {
+  const content = await page.getTextContent();
+  const viewport = page.getViewport({ scale:1 });
+  const hits = [];
+  let verticalSkipped = false;
+
+  for (const item of content.items) {
+    if (!("str" in item) || !item.str.trim()) continue;
+
+    const style = content.styles[item.fontName] || {};
+
+    // การวางอักษรแนวตั้งต้องใช้อัลกอริทึมแยก ไม่เดาพิกัดให้เงียบ ๆ
+    if (style.vertical) {
+      verticalSkipped = true;
+      continue;
+    }
+
+    const quad = textItemQuad(item, style);
+    if (!quad) continue;
+
+    const center = quad.reduce(
+      (sum, p) => [sum[0] + p[0] / 4, sum[1] + p[1] / 4],
+      [0,0]
+    );
+
+    if (center[0] < box.xMin || center[0] > box.xMax ||
+        center[1] < box.yMin || center[1] > box.yMax) continue;
+
+    const visible = quad.map(p => viewport.convertToViewportPoint(...p));
+    const ys = visible.map(p => p[1]);
+
+    hits.push({
+      text: item.str,
+      x: Math.min(...visible.map(p => p[0])),
+      y: ys.reduce((sum,y) => sum + y, 0) / ys.length,
+      height: Math.max(...ys) - Math.min(...ys)
+    });
+  }
+
+  /*
+    เรียงบนลงล่าง แล้วซ้ายไปขวาภายในบรรทัด
+    เป็น heuristic สำหรับฟอร์มทั่วไป ไม่ใช่ layout engine สำหรับทุกภาษา
+  */
+  hits.sort((a,b) => a.y - b.y || a.x - b.x);
+  const lines = [];
+
+  for (const hit of hits) {
+    const line = lines.find(line =>
+      Math.abs(line.y - hit.y) <= Math.max(2, Math.min(line.height, hit.height) * 0.45)
+    );
+
+    if (line) line.items.push(hit);
+    else lines.push({ y:hit.y, height:hit.height, items:[hit] });
+  }
+
+  const text = lines.map(line =>
+    line.items.sort((a,b) => a.x - b.x).map(item => item.text).join(" ")
+  ).join(" ").replace(/\s+/g, " ").trim();
+
+  return { text, verticalSkipped };
+}
+
+/* ---------- 4. ทำความสะอาดชื่อและป้องกันชื่อซ้ำ ---------- */
+
+function cleanStem(value) {
+  let text = String(value).normalize("NFC")
+    .replace(/[\u0000-\u001f\u007f<>:"/\\|?*]/g, " ")
+    .replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/[. ]+$/g, "");
+
+  text = Array.from(text).slice(0,100).join("").replace(/[. ]+$/g, "");
+
+  if (/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(text)) {
+    text = "_" + text;
+  }
+
+  return text;
+}
+
+function uniquePDF(stem, used) {
+  const base = cleanStem(stem) || "document";
+  let name = base + ".pdf";
+  let suffix = 2;
+
+  while (used.has(name.normalize("NFC").toLowerCase())) {
+    name = `${base} (${suffix++}).pdf`;
+  }
+
+  used.add(name.normalize("NFC").toLowerCase());
+  return name;
+}
+
+/* ---------- 5. Batch Processing ---------- */
+
+$("apply").onclick = batchRename;
+
+async function batchRename() {
+  if (busy || !area) return;
+
+  const template = items.find(item => item.id === templateId);
+  if (!template?.geometry) return;
+
+  // Snapshot ป้องกันใช้ค่าคนละชุดกลางงาน
+  const selectedArea = { ...area };
+  const geometry = { ...template.geometry, view:[...template.geometry.view] };
+  const prefix = $("prefix").value;
+  const jobs = [...items];
+  const used = new Set();
+
+  invalidateResults();
+  busy = true;
+  updateControls();
+  progress(0);
+  let success = 0;
+  let skipped = 0;
+
+  try {
+    for (let index = 0; index < jobs.length; index++) {
+      const item = jobs[index];
+      let doc = null;
+      let nameStem = item.manualName
+        ? item.newName.replace(/\.pdf$/i, "")
+        : item.originalName.replace(/\.pdf$/i, "");
+      let kind = item.manualName ? "ok" : "warn";
+
+      message(`กำลังตั้งชื่อ ${index + 1}/${jobs.length}: ${item.originalName}`);
+      item.status = item.manualName ? "ใช้ชื่อที่แก้ไขเอง" : "กำลังสกัดข้อความ…";
+      updateCard(item, kind);
+
+      try {
+        if (item.manualName) {
+          success++;
+        } else {
+          if (!item.geometry) throw new Error("ไฟล์นี้ไม่มีพรีวิวที่ใช้งานได้");
+
+          doc = await openPDF(item.arrayBuffer);
+          const page = await doc.getPage(1);
+
+          if (!geometryMatches(geometry, page)) {
+            throw new Error("ขนาดหน้า/CropBox/Rotation/UserUnit ไม่ตรงกับต้นแบบ");
+          }
+
+          const result = await extractInArea(page, selectedArea);
+
+          if (result.verticalSkipped) {
+            throw new Error("พบข้อความแนวตั้ง ซึ่งเวอร์ชันนี้ยังไม่รองรับ");
+          }
+
+          if (!result.text) {
+            throw new Error("ไม่พบ Text Item ในกรอบ — ตรวจพื้นที่หรือใช้ OCR ก่อน");
+          }
+
+          const extracted = cleanStem(result.text);
+          if (!extracted) throw new Error("ข้อความที่ได้ใช้เป็นชื่อไฟล์ไม่ได้");
+
+          item.rawText = result.text;
+          nameStem = prefix + extracted;
+          item.status = "ตั้งชื่อจากข้อความสำเร็จ";
+          kind = "ok";
+          success++;
+        }
+      } catch (error) {
+        item.status = "ข้ามการสกัด: " + error.message + " · ใช้ชื่อเดิมเป็นฐาน";
+        skipped++;
+      } finally {
+        if (doc) await doc.destroy().catch(() => {});
+      }
+
+      // ทุกไฟล์ต้องผ่าน dedup รวมถึงไฟล์ที่ใช้ชื่อเดิม
+      item.newName = uniquePDF(nameStem, used);
+      updateCard(item, kind);
+      progress((index + 1) / jobs.length * 100);
+
+      // เปิดโอกาสให้ Browser วาด UI ระหว่างไฟล์
+      await new Promise(resolve => setTimeout(resolve, 0));
+    }
+
+    processed = true;
+    message(
+      `เสร็จแล้ว: ตั้งชื่อจากข้อความ ${success} ไฟล์ · ` +
+      `ใช้ชื่อเดิมเป็นฐาน ${skipped} ไฟล์\n` +
+      "ตรวจชื่อบนการ์ดแล้วกดดาวน์โหลด ZIP"
+    );
+  } finally {
+    busy = false;
+    updateControls();
+  }
+}
+
+/* ---------- 6. ดาวน์โหลดสำเนา PDF ที่เปลี่ยนชื่อแล้ว ---------- */
+
+$("zip").onclick = async () => {
+  if (busy || !processed) return;
+
+  busy = true;
+  updateControls();
+
+  try {
+    const zip = new ZipClass();
+    const usedNames = new Set();
+
+    for (const item of items) {
+      // Re-check uniqueness after users edit names directly on the cards.
+      const requestedName = item.newName;
+      const uniqueName = uniquePDF(requestedName.replace(/\.pdf$/i, ""), usedNames);
+      if (uniqueName !== requestedName) {
+        item.newName = uniqueName;
+        item.status = `ชื่อซ้ำ จึงปรับเป็น ${uniqueName}`;
+      }
+      updateCard(item, item.status.includes("ข้ามการสกัด") ? "warn" : "ok");
+      // ไม่มีการแก้ไขเนื้อหา PDF: ใช้ bytes ต้นฉบับโดยตรง
+      zip.file(item.newName, item.arrayBuffer);
+    }
+
+    message("กำลังสร้าง ZIP…");
+    const blob = await zip.generateAsync(
+      { type:"blob", compression:"STORE" },
+      info => progress(info.percent)
+    );
+
+    if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+    downloadUrl = URL.createObjectURL(blob);
+
+    const link = $("downloadLink");
+    link.href = downloadUrl;
+    link.download = "renamed-pdfs.zip";
+    link.hidden = false;
+    link.click();
+
+    message("สร้าง ZIP แล้ว หากไม่เริ่มดาวน์โหลด ให้กดลิงก์ดาวน์โหลด ZIP อีกครั้ง");
+  } catch (error) {
+    message("สร้าง ZIP ไม่สำเร็จ: " + error.message, true);
+  } finally {
+    busy = false;
+    updateControls();
+  }
+};
+
+/* ---------- 7. โหลดไลบรารี ไม่อัปโหลดเอกสาร ---------- */
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = () => reject(new Error("โหลด JSZip ไม่สำเร็จ"));
+    document.head.append(script);
+  });
+}
+
+updateControls();
+
+(async () => {
+  try {
+    // Prefer the same shared PDF.js version used by the other tools; lazy-load only if blocked.
+    if (!window.pdfjsLib) {
+      await loadScript("/vendor/pdf.min.js").catch(() => loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"));
+    }
+    if (!window.JSZip) {
+      await loadScript("https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js").catch(() => loadScript("https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"));
+    }
+
+    pdfjs = window.pdfjsLib;
+    pdfjs.GlobalWorkerOptions.workerSrc = "/vendor/pdf.worker.min.js";
+    ZipClass = window.JSZip;
+    if (!ZipClass) throw new Error("ไม่พบ JSZip");
+
+    ready = true;
+    message("พร้อมใช้งาน — ลากไฟล์ PDF หรือกดเลือกไฟล์");
+  } catch (error) {
+    message(
+      "โหลดไลบรารีไม่สำเร็จ: " + error.message +
+      "\nตรวจอินเทอร์เน็ตและใช้ Browser รุ่นใหม่ หากเปิดไฟล์ตรง ๆ ไม่ได้ ให้เปิดผ่านเว็บโฮสติ้งหรือ localhost",
+      true
+    );
+  }
+  updateControls();
+})();
+
+window.addEventListener("pagehide", () => {
+  // เก็บ URL ไว้ถ้าหน้าถูกพักใน back/forward cache
+  if (downloadUrl && !processed) URL.revokeObjectURL(downloadUrl);
+});
+</script>
+<script src="../i18n.js"></script>
+<script src="tool-i18n.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

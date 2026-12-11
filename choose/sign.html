@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="google-adsense-account" content="ca-pub-6820575619799201">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6820575619799201" crossorigin="anonymous"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-title-th="เซ็น PDF ออนไลน์ ฟรี — เพิ่มลายเซ็นอิเล็กทรอนิกส์ในเอกสาร PDF | krismekriss" data-title-en="Sign PDF Online — Draw, Upload or Stamp a Signature">เซ็น PDF ออนไลน์ ฟรี — เพิ่มลายเซ็นอิเล็กทรอนิกส์ในเอกสาร PDF | krismekriss</title>
+<meta name="description" content="เซ็นเอกสาร PDF ออนไลน์ได้ทันที วาดลายเซ็น อัปโหลดรูป หรือพิมพ์ชื่อ วางตำแหน่งลายเซ็นได้ตามต้องการ ฟรี ปลอดภัย เสร็จในไม่กี่วินาที">
+<meta name="keywords" content="เซ็น pdf ออนไลน์, sign pdf, เพิ่มลายเซ็นใน pdf, เซ็นชื่อเอกสาร pdf ฟรี, เซ็นเอกสารออนไลน์">
+<meta name="robots" content="index, follow">
+<meta name="author" content="krismekriss">
+<meta name="theme-color" content="#167d78">
+<meta property="og:type" content="website">
+<meta property="og:title" content="เซ็น PDF ออนไลน์ ฟรี — เพิ่มลายเซ็นอิเล็กทรอนิกส์ในเอกสาร PDF">
+<meta property="og:description" content="เซ็นเอกสาร PDF ออนไลน์ได้ทันที วาดลายเซ็น อัปโหลดรูป หรือพิมพ์ชื่อ วางตำแหน่งลายเซ็นได้ตามต้องการ ฟรี ปลอดภัย เสร็จในไม่กี่วินาที">
+<meta property="og:locale" content="th_TH">
+<meta property="og:site_name" content="krismekriss PDF Tools">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="เซ็น PDF ออนไลน์ ฟรี — เพิ่มลายเซ็นอิเล็กทรอนิกส์ในเอกสาร PDF">
+<meta name="twitter:description" content="เซ็นเอกสาร PDF ออนไลน์ได้ทันที วาดลายเซ็น อัปโหลดรูป หรือพิมพ์ชื่อ วางตำแหน่งลายเซ็นได้ตามต้องการ ฟรี ปลอดภัย เสร็จในไม่กี่วินาที">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "เซ็น PDF ออนไลน์ (PDF Signer)",
+  "description": "เพิ่มลายเซ็นดิจิทัล วาดลายเซ็น หรือใส่รูปลายเซ็นในเอกสาร PDF ฟรีและปลอดภัย",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "THB"
+  }
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Bai+Jamjuree:wght@400;500;600;700&family=Chonburi&family=Charm:wght@400;700&family=Caveat:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Great+Vibes&family=Itim&family=Kanit:wght@400;500;600;700&family=Kodchasan:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Mali:wght@400;500;600;700&family=Merriweather:wght@400;700&family=Mitr:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@400;500;600;700&family=Pacifico&family=Playfair+Display:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&family=Pridi:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="thai-font-utils.js"></script>
+<style>
+:root {
+  --primary: #0071E3;
+  --primary-hover: #0076DF;
+  --bg: #F5F5F7;
+  --surface: #FFFFFF;
+  --surface-alt: #F5F5F7;
+  --ink: #1D1D1F;
+  --ink-secondary: #424245;
+  --sub: #6E6E73;
+  --muted: #86868B;
+  --line: #D2D2D7;
+  --line-subtle: #E5E5EA;
+  --line-translucent: rgba(0, 0, 0, 0.16);
+  --red: #FF3B30;
+  --red-dark: #D70015;
+  --green: #34C759;
+  --radius-card: 20px;
+  --radius-pill: 980px;
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.07), 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 8% 12%,rgba(255,255,255,.9),transparent 28%),radial-gradient(circle at 92% 8%,rgba(170,226,220,.78),transparent 30%),radial-gradient(circle at 82% 92%,rgba(192,185,238,.58),transparent 34%),linear-gradient(135deg,#dceceb 0%,#e9e6f2 48%,#d8e9e4 100%);color:var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Noto Sans Thai", system-ui, sans-serif;height:100vh;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.3) 42%,transparent 62%);transform:translateX(-100%);animation:light-sweep 12s ease-in-out infinite;z-index:10}
+@keyframes light-sweep{0%,35%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;}}
+
+/* ---------- topbar ---------- */
+.top {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  background: rgba(250, 250, 252, 0.88);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+.logo {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.logo i { color: var(--primary); font-style: normal; font-weight: 400; }
+.logo i{color:var(--red);font-style:normal}
+.nav{display:flex;gap:34px;font-size:15px;font-weight:600;color:var(--ink)}
+.nav a{text-decoration:none;color:inherit;cursor:pointer}
+.nav a.active,.nav a:hover{color:var(--red)}
+
+/* ---------- layout ---------- */
+.main{display:flex;height:calc(100vh - 72px);gap:14px;padding:14px}
+.stage{flex:1;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.62);border-radius:24px;position:relative;overflow:auto;padding:40px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.side{width:430px;background:rgba(255,255,255,.54);border:1px solid rgba(255,255,255,.76);border-radius:24px;display:flex;flex-direction:column;box-shadow:0 18px 42px rgba(43,87,89,.14),inset 0 1px 0 rgba(255,255,255,.82);backdrop-filter:blur(22px) saturate(130%);-webkit-backdrop-filter:blur(22px) saturate(130%);overflow:hidden}
+
+/* ---------- dropzone (empty state) ---------- */
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
+.empty .ic{font-size:64px;margin-bottom:18px}
+.empty h2{margin:0 0 10px;font-size:24px}
+.empty p{margin:0 0 24px;color:var(--sub);font-size:15px}
+.pickbtn{background:linear-gradient(135deg,var(--red),#ed6b5a);color:#fff;border:0;border-radius:13px;padding:16px 40px;
+  font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.pickbtn:hover{background:var(--red-dark)}
+.stage.over{outline:3px dashed var(--red);outline-offset:-16px;background:#fff5f5}
+
+/* ---------- document view ---------- */
+.docwrap{display:none;flex-direction:column;align-items:center;gap:18px}
+.docwrap.show{display:flex}
+.pagecard{position:relative;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.82);border-radius:10px;box-shadow:0 14px 30px rgba(43,87,89,.16),inset 0 1px 0 rgba(255,255,255,.9);line-height:0;overflow:hidden}
+.pagecard canvas{display:block}
+.pagebar{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--sub)}
+.pagebar button.nav-btn{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(255,255,255,.68);cursor:pointer;font-size:15px;color:var(--ink);box-shadow:0 6px 14px rgba(43,87,89,.1)}
+.pagebar button.nav-btn:disabled{opacity:.35;cursor:not-allowed}
+.pagebar .fn{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pagebar .changefile{margin-left:6px;border:1px solid var(--line);background:rgba(255,255,255,.62);border-radius:10px;
+  padding:6px 14px;font:inherit;font-size:13px;color:var(--sub);cursor:pointer}
+.pagebar .changefile:hover{color:var(--red);border-color:var(--red)}
+
+/* ---------- signature overlays on page ---------- */
+.sig-overlay{position:absolute;cursor:move;border:1px solid transparent;touch-action:none}
+.sig-overlay.selected{border:1px dashed var(--blue)}
+.sig-overlay img{width:100%;height:100%;display:block;pointer-events:none;user-select:none}
+.sig-overlay .handle{position:absolute;width:13px;height:13px;right:-6.5px;bottom:-6.5px;
+  background:var(--blue);border-radius:50%;cursor:nwse-resize;display:none;border:2px solid #fff}
+.sig-overlay.selected .handle{display:block}
+.sig-overlay .del{position:absolute;top:-11px;right:-11px;width:22px;height:22px;
+  background:#fff;border:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.15);
+  color:var(--sub);border-radius:50%;font-size:12px;line-height:20px;text-align:center;
+  cursor:pointer;display:none}
+.sig-overlay.selected .del{display:block}
+.sig-overlay .del:hover{background:var(--red);color:#fff;border-color:var(--red)}
+
+/* ---------- side panel ---------- */
+.side h1{margin:0;padding:26px 28px;font-size:26px;font-weight:700;text-align:center;
+  border-bottom:1px solid var(--line);color:#12363d}
+.opts{flex:1;overflow:auto}
+
+.srctabs{display:flex;gap:8px;padding:20px 28px 0}
+.srctabs button{flex:1;padding:10px 4px;border:1px solid var(--line);border-radius:11px;
+  background:rgba(255,255,255,.44);font:inherit;font-size:13.5px;font-weight:600;color:var(--sub);cursor:pointer;box-shadow:0 6px 14px rgba(43,87,89,.06)}
+.srctabs button.active{border-color:var(--red);color:var(--red);background:rgba(255,255,255,.82);box-shadow:0 6px 14px rgba(43,87,89,.12)}
+
+.srcpanel{display:none;padding:20px 28px;border-bottom:1px solid var(--line)}
+.srcpanel.active{display:block}
+
+#padCanvas{width:100%;height:150px;border:1px solid var(--line);border-radius:12px;
+  background:rgba(255,255,255,.58);box-shadow:inset 0 1px 3px rgba(43,87,89,.05);touch-action:none;cursor:crosshair}
+
+.typeinput{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:11px;
+  font-size:15px;margin-bottom:10px;font-family:inherit;background:rgba(255,255,255,.58)}
+.fontpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px;max-height:250px;overflow:auto;padding:2px}
+.fontbtn{min-width:0;padding:7px 8px;border:1px solid var(--line);background:rgba(255,255,255,.48);
+  border-radius:10px;cursor:pointer;text-align:left;color:var(--ink)}
+.fontbtn.active{border-color:var(--blue);background:#eef3ff;box-shadow:0 0 0 1px var(--blue)}
+.font-sample,.font-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.font-sample{font-size:18px;line-height:1.35}
+.font-name{font-size:11px;color:var(--sub);margin-top:2px}
+.typepreview{width:100%;height:64px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.58);
+  display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden;margin-bottom:10px}
+
+.uploaddrop{border:1.5px dashed rgba(22,125,120,.5);border-radius:12px;padding:26px 12px;text-align:center;
+  cursor:pointer;background:rgba(255,255,255,.28)}
+.uploaddrop.over{border-color:var(--red);background:#fff5f5}
+.uploaddrop .u-ic{font-size:26px;margin-bottom:8px}
+.uploaddrop p{margin:0 0 4px;font-size:13.5px;color:var(--sub)}
+.uploaddrop .fmt{font-size:12px;color:#98a2b3}
+.uploadpreview{display:none;align-items:center;justify-content:center;height:80px;
+  border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.58);margin-bottom:10px;overflow:hidden}
+.uploadpreview img{max-height:70px;max-width:90%}
+
+.savechk{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--sub)}
+.savechk input{width:15px;height:15px}
+
+.rowbtns{display:flex;gap:10px;margin-top:12px}
+.btn{flex:1;padding:10px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.52);
+  font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:var(--sub)}
+.btn.primary{background:linear-gradient(135deg,var(--red),#ed6b5a);color:#fff;border-color:var(--red)}
+.btn.primary:hover{background:var(--red-dark)}
+
+.savedwrap{padding:20px 28px;border-bottom:1px solid var(--line)}
+.savedhead{font-size:14px;font-weight:700;margin-bottom:10px}
+.savedgrid{display:flex;flex-wrap:wrap;gap:10px}
+.saveditem{position:relative;width:72px;height:50px;border:1px solid var(--line);border-radius:10px;
+  background:rgba(255,255,255,.58);display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;box-shadow:0 6px 14px rgba(43,87,89,.08)}
+.saveditem img{max-width:88%;max-height:78%}
+.saveditem:hover{border-color:var(--blue)}
+.saveditem .del{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;
+  background:#fff;border:1px solid var(--line);font-size:10px;color:var(--sub);cursor:pointer;
+  display:flex;align-items:center;justify-content:center}
+.saveditem .del:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.savedempty{font-size:12.5px;color:#98a2b3}
+
+.placedwrap{padding:20px 28px}
+.placedhead{font-size:14px;font-weight:700;margin-bottom:10px}
+.placeditem{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--line);
+  border-radius:10px;margin-bottom:8px;font-size:13px;color:var(--sub);background:rgba(255,255,255,.36)}
+.placeditem img{height:20px;max-width:60px}
+.placeditem span{flex:1}
+.placeditem button{border:none;background:none;color:var(--red);cursor:pointer;font-size:12px;font-weight:600}
+.placedempty{font-size:12.5px;color:#98a2b3}
+
+.foot{padding:20px 28px 26px;border-top:1px solid var(--line);background:rgba(255,255,255,.22)}
+#msg{font-size:13.5px;color:var(--sub);min-height:20px;margin-bottom:12px}
+#msg.ok{color:var(--green)} #msg.err{color:var(--red)}
+#go{width:100%;background:linear-gradient(135deg,var(--red),#ed6b5a);color:#fff;border:0;border-radius:14px;padding:18px;
+  font:inherit;font-size:17px;font-weight:700;cursor:pointer;display:flex;
+  align-items:center;justify-content:center;gap:12px}
+#go:hover:not(:disabled){background:var(--red-dark)}
+#go:disabled{background:#d5d8dd;cursor:not-allowed}
+
+@media(max-width:1000px){
+  body{overflow:auto;height:auto}.main{flex-direction:column;height:auto}
+  .side{width:100%;border-left:0;border-top:1px solid var(--line)}
+  .stage{min-height:60vh}.nav{display:none}
+}
+
+/* ── Apple UX Override (unified across all tools) ──────────────── */
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Noto Sans Thai","Sarabun",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:4px}
+.top{
+  height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:0 20px;
+  background:rgba(250,250,252,0.88);
+  backdrop-filter:saturate(180%) blur(24px);
+  -webkit-backdrop-filter:saturate(180%) blur(24px);
+  border-bottom:1px solid rgba(0,0,0,0.08);
+  position:sticky;top:0;z-index:60;
+}
+.logo,.brand{
+  color:var(--ink);font-size:17px;font-weight:600;
+  letter-spacing:-0.025em;text-decoration:none;white-space:nowrap;
+}
+.logo i,.brand i{color:var(--primary);font-style:normal;font-weight:400}
+.backhome{
+  display:grid;place-items:center;width:34px;height:34px;
+  border:1px solid var(--line);border-radius:10px;background:var(--surface);
+  color:var(--ink);text-decoration:none;flex:none;
+  transition:background .15s ease,border-color .15s ease;
+}
+.backhome:hover{background:var(--surface-alt);border-color:var(--muted)}
+.backhome svg{width:18px;height:18px}
+.menubtn{
+  width:36px;height:36px;display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:10px;background:var(--surface);
+  color:var(--ink);cursor:pointer;font-size:17px;flex:none;
+  transition:background .15s ease,border-color .15s ease;
+}
+.menubtn:hover{background:var(--surface-alt);border-color:var(--muted)}
+.menubtn svg{width:18px;height:18px}
+/* progress bar */
+#bar{height:4px;background:var(--surface-alt);border-radius:var(--radius-pill);overflow:hidden;display:none;margin-bottom:12px}
+#bar i{display:block;height:100%;width:0;background:var(--primary);border-radius:var(--radius-pill);transition:width .2s ease}
+#go,button[id="go"],.pickbtn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:0 28px;border:0;
+  border-radius:var(--radius-pill);background:var(--primary);
+  color:#fff;font-size:16px;font-weight:500;
+  letter-spacing:-0.01em;cursor:pointer;width:100%;
+  transition:background .18s ease,box-shadow .18s ease,transform .14s ease;
+}
+#go:hover:not(:disabled),.pickbtn:hover{
+  background:var(--primary-hover);
+  box-shadow:0 4px 16px rgba(0,113,227,0.3);
+}
+#go:disabled{background:var(--line-strong);cursor:not-allowed;opacity:.6}
+.opt{
+  padding:16px 18px;border:1.5px solid var(--line-subtle);
+  border-radius:14px;cursor:pointer;position:relative;
+  transition:border-color .15s ease,background .15s ease;
+  background:var(--surface);margin-bottom:10px;
+}
+.opt:hover{border-color:var(--line);background:var(--surface-alt)}
+.opt.sel{background:var(--primary-pale);border-color:var(--primary)}
+.opt b{display:block;color:var(--ink);font-size:14.5px;font-weight:600;letter-spacing:-0.015em}
+.opt.sel b{color:var(--primary)}
+.opt span{display:block;color:var(--sub);font-size:13px;margin-top:3px;line-height:1.4}
+.opt .tick{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--primary);color:#fff;display:none;place-items:center;font-size:12px}
+.opt.sel .tick{display:grid}
+.result{
+  background:rgba(52,199,89,0.07);border:1px solid rgba(52,199,89,0.3);
+  border-radius:14px;padding:16px;margin-bottom:14px;display:none;
+}
+.result b{display:block;font-size:15px;margin-bottom:6px;word-break:break-all;color:var(--ink)}
+.result .st{font-size:13px;color:var(--sub);line-height:1.6}
+.result a{
+  display:block;margin-top:12px;background:var(--green);color:#fff;
+  text-align:center;border-radius:var(--radius-pill);padding:12px;
+  text-decoration:none;font-weight:500;font-size:15px;
+  transition:opacity .15s ease,transform .14s ease;
+}
+.result a:hover{opacity:.9;transform:translateY(-1px)}
+#msg{font-size:13.5px;color:var(--sub);min-height:20px;margin-bottom:12px;line-height:1.4}
+#msg.ok{color:var(--green);font-weight:500}
+#msg.err{color:var(--red);font-weight:500}
+.thumb{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.04);transition:all .18s ease;
+}
+.thumb:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,0.08);border-color:rgba(0,113,227,0.4)}
+/* ---------- Google Material Symbols Icons ---------- */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: 400;
+  font-style: normal;
+  font-size: 24px;
+  display: inline-block;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  vertical-align: middle;
+}
+.material-icon { font-size: 20px; vertical-align: middle; }
+.material-icon.md  { font-size: 24px; }
+.material-icon.lg  { font-size: 32px; }
+.material-icon.xl  { font-size: 48px; }
+.material-icon.bold { font-weight: 700; }
+.material-icon.filled { font-variation-settings: 'FILL' 1; }
+</style>
+  <link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+
+<div class="top">
+  <a class="backhome" href="../index.html" aria-label="กลับไปหน้าเลือกเครื่องมือ"><svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7M8 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="logo">PDF<i>♥</i>Kitstop</div><button class="menubtn" type="button" aria-label="เมนู"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/></svg></button>
+  <nav class="nav">
+    <a href="#">MERGE PDF</a>
+    <a href="#">SPLIT PDF</a>
+    <a href="#">COMPRESS PDF</a>
+    <a href="#">UNLOCK PDF</a>
+    <a href="#" class="active">SIGN PDF</a>
+  </nav>
+</div>
+
+<div class="main">
+  <div class="stage" id="stage">
+    <div class="empty" id="empty">
+      <div>
+        <div class="ic">✍️</div>
+        <h2>ลากไฟล์ PDF มาวางที่นี่</h2>
+        <p>เซ็นในเครื่องคุณ 100% • ไฟล์ไม่ถูกส่งขึ้นเซิร์ฟเวอร์</p>
+        <button class="pickbtn" id="pick1">เลือกไฟล์ PDF</button>
+      </div>
+    </div>
+
+    <div class="docwrap" id="docwrap">
+      <div class="pagecard" id="pagecard">
+        <canvas id="pdfCanvas"></canvas>
+      </div>
+      <div class="pagebar">
+        <button class="nav-btn" id="prevPage">‹</button>
+        <span id="pageIndicator">1 / 1</span>
+        <button class="nav-btn" id="nextPage">›</button>
+        <span class="fn" id="filenameLabel"></span>
+        <button class="changefile" id="changeFile">เปลี่ยนไฟล์</button>
+      </div>
+    </div>
+  </div>
+
+  <aside class="side">
+    <h1>เซ็นเอกสาร PDF</h1>
+    <div class="opts" id="opts">
+
+      <div class="srctabs">
+        <button class="srctab active" data-src="draw">✎ วาด</button>
+        <button class="srctab" data-src="type">Aa พิมพ์</button>
+        <button class="srctab" data-src="upload">⬆ อัปโหลด</button>
+      </div>
+
+      <div class="srcpanel active" id="panelDraw">
+        <canvas id="padCanvas"></canvas>
+        <label class="savechk"><input type="checkbox" id="saveChkDraw" checked> บันทึกลายเซ็นนี้ไว้ใช้ครั้งหน้า</label>
+        <div class="rowbtns">
+          <button class="btn" id="clearPad">ล้าง</button>
+          <button class="btn primary" id="addDrawn">วางลงเอกสาร</button>
+        </div>
+      </div>
+
+      <div class="srcpanel" id="panelType">
+        <input type="text" id="typeInput" class="typeinput" placeholder="พิมพ์ชื่อ หรือข้อความตรงนี้" />
+        <div class="fontpick" role="group" aria-label="เลือกฟอนต์ลายเซ็น">
+          <button class="fontbtn active" type="button" data-font="'Sarabun', sans-serif" style="font-family:'Sarabun',sans-serif" aria-pressed="true"><span class="font-sample">Abc กขค 123</span><span class="font-name">Sarabun</span></button>
+          <button class="fontbtn" type="button" data-font="'Noto Sans Thai', sans-serif" style="font-family:'Noto Sans Thai',sans-serif" aria-pressed="false"><span class="font-sample">Abc กขค 123</span><span class="font-name">Noto Sans Thai</span></button>
+          <button class="fontbtn" type="button" data-font="'Anuphan', sans-serif" style="font-family:'Anuphan',sans-serif" aria-pressed="false"><span class="font-sample">Abc กขค 123</span><span class="font-name">Anuphan</span></button>
+          <button class="fontbtn" type="button" data-font="'Prompt', sans-serif" style="font-family:'Prompt',sans-serif" aria-pressed="false"><span class="font-sample">Abc กขค 123</span><span class="font-name">Prompt</span></button>
+          <button class="fontbtn" type="button" data-font="'Kanit', sans-serif" style="font-family:'Kanit',sans-serif" aria-pressed="false"><span class="font-sample">Abc กขค 123</span><span class="font-name">Kanit</span></button>
+          <button class="fontbtn" type="button" data-font="'Bai Jamjuree', sans-serif" style="font-family:'Bai Jamjuree',sans-serif" aria-pressed="false"><span class="font-sample">Abc กขค 123</span><span class="font-name">Bai Jamjuree</span></button>
+          <button class="fontbtn" type="button" data-font="'Mitr', sans-serif" style="font-family:'Mitr',sans-serif" aria-pressed="false"><span class="font-sample">Abc กขค 123</span><span class="font-name">Mitr</span></button>
+          <button class="fontbtn" type="button" data-font="'Kodchasan', sans-serif" style="font-family:'Kodchasan',sans-serif" aria-pressed="false"><span class="font-sample">Abc กขค 123</span><span class="font-name">Kodchasan</span></button>
+          <button class="fontbtn" type="button" data-font="'Mali', sans-serif" style="font-family:'Mali',sans-serif" aria-pressed="false"><span class="font-sample">Abc กขค 123</span><span class="font-name">Mali</span></button>
+          <button class="fontbtn" type="button" data-font="'Itim', sans-serif" style="font-family:'Itim',sans-serif" aria-pressed="false"><span class="font-sample">Abc กขค 123</span><span class="font-name">Itim</span></button>
+          <button class="fontbtn" type="button" data-font="'Charm', cursive" style="font-family:'Charm',cursive" aria-pressed="false"><span class="font-sample">Abc กขค 123</span><span class="font-name">Charm</span></button>
+          <button class="fontbtn" type="button" data-font="'Pridi', serif" style="font-family:'Pridi',serif" aria-pressed="false"><span class="font-sample">Abc กขค 123</span><span class="font-name">Pridi</span></button>
+          <button class="fontbtn" type="button" data-font="'Noto Serif Thai', serif" style="font-family:'Noto Serif Thai',serif" aria-pressed="false"><span class="font-sample">Abc กขค 123</span><span class="font-name">Noto Serif Thai</span></button>
+          <button class="fontbtn" type="button" data-font="'Chonburi', cursive" style="font-family:'Chonburi',cursive" aria-pressed="false"><span class="font-sample">Abc กขค 123</span><span class="font-name">Chonburi</span></button>
+          <button class="fontbtn" type="button" data-font="'Dancing Script', 'Noto Sans Thai', cursive" style="font-family:'Dancing Script','Noto Sans Thai',cursive" aria-pressed="false"><span class="font-sample">Abc กขค 123</span><span class="font-name">Dancing Script</span></button>
+          <button class="fontbtn" type="button" data-font="'Caveat', 'Noto Sans Thai', cursive" style="font-family:'Caveat','Noto Sans Thai',cursive" aria-pressed="false"><span class="font-sample">Abc กขค 123</span><span class="font-name">Caveat</span></button>
+          <button class="fontbtn" type="button" data-font="'Pacifico', 'Noto Sans Thai', cursive" style="font-family:'Pacifico','Noto Sans Thai',cursive" aria-pressed="false"><span class="font-sample">Abc กขค 123</span><span class="font-name">Pacifico</span></button>
+          <button class="fontbtn" type="button" data-font="'Great Vibes', 'Noto Sans Thai', cursive" style="font-family:'Great Vibes','Noto Sans Thai',cursive" aria-pressed="false"><span class="font-sample">Abc กขค 123</span><span class="font-name">Great Vibes</span></button>
+          <button class="fontbtn" type="button" data-font="'Playfair Display', 'Noto Sans Thai', serif" style="font-family:'Playfair Display','Noto Sans Thai',serif" aria-pressed="false"><span class="font-sample">Abc กขค 123</span><span class="font-name">Playfair Display</span></button>
+          <button class="fontbtn" type="button" data-font="'Lora', 'Noto Sans Thai', serif" style="font-family:'Lora','Noto Sans Thai',serif" aria-pressed="false"><span class="font-sample">Abc กขค 123</span><span class="font-name">Lora</span></button>
+          <button class="fontbtn" type="button" data-font="'Merriweather', 'Noto Sans Thai', serif" style="font-family:'Merriweather','Noto Sans Thai',serif" aria-pressed="false"><span class="font-sample">Abc กขค 123</span><span class="font-name">Merriweather</span></button>
+          <button class="fontbtn" type="button" data-font="'Montserrat', 'Noto Sans Thai', sans-serif" style="font-family:'Montserrat','Noto Sans Thai',sans-serif" aria-pressed="false"><span class="font-sample">Abc กขค 123</span><span class="font-name">Montserrat</span></button>
+        </div>
+        <div class="typepreview" id="typePreview">Abc กขค 123</div>
+        <label class="savechk"><input type="checkbox" id="saveChkType" checked> บันทึกลายเซ็นนี้ไว้ใช้ครั้งหน้า</label>
+        <div class="rowbtns">
+          <button class="btn primary" id="addTyped" style="flex:1">วางลงเอกสาร</button>
+        </div>
+      </div>
+
+      <div class="srcpanel" id="panelUpload">
+        <div class="uploaddrop" id="uploadDrop">
+          <div class="u-ic">🖼️</div>
+          <p>อัปโหลดรูปลายเซ็นหรือตราประทับ</p>
+          <p class="fmt">PNG, JPG, SVG • ลากวางหรือคลิกเลือก</p>
+        </div>
+        <div class="uploadpreview" id="uploadPreview"><img id="uploadPreviewImg" alt="พรีวิวรูปลายเซ็นที่อัปโหลด" /></div>
+        <label class="savechk"><input type="checkbox" id="saveChkUpload" checked> บันทึกลายเซ็นนี้ไว้ใช้ครั้งหน้า</label>
+        <div class="rowbtns">
+          <button class="btn primary" id="addUploaded" style="flex:1" disabled>วางลงเอกสาร</button>
+        </div>
+      </div>
+
+      <div class="savedwrap">
+        <div class="savedhead">ลายเซ็นที่บันทึกไว้</div>
+        <div class="savedgrid" id="savedGrid"></div>
+        <div class="savedempty" id="savedEmpty">ยังไม่มีลายเซ็นที่บันทึกไว้</div>
+      </div>
+
+      <div class="placedwrap">
+        <div class="placedhead">ลายเซ็นในเอกสาร (<span id="placedCount">0</span>)</div>
+        <div id="placedList"></div>
+        <div class="placedempty" id="placedEmpty">ยังไม่มีลายเซ็นในเอกสารนี้</div>
+      </div>
+
+    </div>
+
+    <div class="foot">
+      <div id="msg"></div>
+      <button id="go" disabled>ดาวน์โหลด PDF ที่เซ็นแล้ว <span>➜</span></button>
+    </div>
+  </aside>
+</div>
+
+  <!-- Tool Info & FAQ Section (High-Value Content for Users, SEO & AdSense) -->
+  <section class="tool-info-section" aria-label="ข้อมูลและคู่มือการใช้งาน">
+    <div class="tool-info-grid">
+      <div class="tool-info-card">
+        <h3>📖 วิธีใช้งาน เซ็นเอกสาร PDF ออนไลน์</h3>
+        <ol>
+        <li>เลือกไฟล์ PDF หรือแบบฟอร์มสัญญาที่ต้องการลงลายมือชื่อ</li>
+        <li>สร้างลายเซ็นโดยการวาดด้วยเมาส์/นิ้วมือ หรือพิมพ์ชื่อ</li>
+        <li>ลากลายเซ็นไปวางในตำแหน่งที่ต้องการในเอกสาร และปรับขนาดให้พอเหมาะ</li>
+        <li>กดปุ่มบันทึกและดาวน์โหลดเอกสาร PDF ที่มีลายเซ็นเรียบร้อย</li>
+        </ol>
+      </div>
+      <div class="tool-info-card">
+        <h3>🛡️ ความเป็นส่วนตัว 100% ประมวลผลในเครื่อง</h3>
+        <p>เซ็นสัญญา แบบฟอร์มอนุมัติ หรือใบเสร็จได้สะดวก รวดเร็ว รองรับการวาดลายมือชื่อด้วยนิ้วมือบนสมาร์ตโฟนหรือแท็บเล็ต ช่วยลดการใช้กระดาษและประหยัดเวลา</p>
+        <p>เอกสารทั้งหมดของคุณจะถูกประมวลผลผ่าน WebAssembly ภายในหน่วยความจำของเว็บเบราว์เซอร์เท่านั้น ปราศจากการส่งข้อมูลขึ้นสู่เซิร์ฟเวอร์ภายนอก มั่นใจได้ในความปลอดภัยของข้อมูลความลับสูงสุด</p>
+      </div>
+    </div>
+
+    <div class="tool-faq-wrap">
+      <h2>❓ คำถามที่พบบ่อย (FAQ)</h2>
+    <div class="faq-item">
+      <h4>สามารถเซ็นบนหน้าจอมือถือหรือ iPad ได้หรือไม่?</h4>
+      <p>รองรับการวาดลายมือชื่อด้วยระบบสัมผัส (Touchscreen) และปากกาสไตลัสได้อย่างลื่นไหล</p>
+    </div>
+    <div class="faq-item">
+      <h4>สามารถบันทึกลายเซ็นไว้ใช้ซ้ำได้หรือไม่?</h4>
+      <p>คุณสามารถนำภาพลายเซ็นเดิมมาใช้ หรือวาดลายเซ็นใหม่ได้สะดวกทุกเมื่อ</p>
+    </div>
+    <div class="faq-item">
+      <h4>เอกสารที่เซ็นจะถูกส่งไปที่อื่นหรือไม่?</h4>
+      <p>เอกสารและลายเซ็นของคุณจะถูกรวมเข้าด้วยกันในเบราว์เซอร์เท่านั้น ไม่มีการจัดเก็บบนเซิร์ฟเวอร์</p>
+    </div>
+    </div>
+  </section>
+
+  <div class="tool-foot-nav">
+    <a class="backlink" href="../">← กลับไปเลือกเครื่องมือ</a>
+  </div>
+
+
+<input type="file" id="picker" accept="application/pdf" hidden />
+<input type="file" id="imgPicker" accept="image/png,image/jpeg,image/svg+xml" hidden />
+
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+  '/vendor/pdf.worker.min.js';
+const { PDFDocument } = PDFLib;
+const $ = id => document.getElementById(id);
+
+/* ================= state ================= */
+let originalBytes = null;
+let pdfDoc = null;
+let currentPage = 1;
+let totalPages = 1;
+let renderScale = 1.4;
+let pageDims = {};
+let signatures = [];   // {id, page, dataUrl, mime, x, y, w, h}
+let sigCounter = 0;
+let fileName = '';
+const SAVED_KEY = 'pdfSignTool_savedSignatures';
+let savedSigs = [];     // {id, dataUrl, mime}
+
+/* ================= saved signature library (localStorage) ================= */
+function loadSaved(){
+  try{ savedSigs = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]'); }
+  catch{ savedSigs = []; }
+  renderSavedGrid();
+}
+function persistSaved(){
+  try{ localStorage.setItem(SAVED_KEY, JSON.stringify(savedSigs)); }catch{}
+}
+function addSavedSig(dataUrl, mime){
+  if (savedSigs.some(s => s.dataUrl === dataUrl)) return;
+  savedSigs.unshift({ id:'s'+Date.now()+Math.random().toString(16).slice(2), dataUrl, mime });
+  if (savedSigs.length > 10) savedSigs = savedSigs.slice(0,10);
+  persistSaved();
+  renderSavedGrid();
+}
+function removeSavedSig(id){
+  savedSigs = savedSigs.filter(s=>s.id!==id);
+  persistSaved();
+  renderSavedGrid();
+}
+function renderSavedGrid(){
+  const grid = $('savedGrid');
+  grid.innerHTML = '';
+  $('savedEmpty').style.display = savedSigs.length ? 'none' : 'block';
+  savedSigs.forEach(s=>{
+    const el = document.createElement('div');
+    el.className = 'saveditem';
+    el.innerHTML = '<img src="'+s.dataUrl+'" alt="ลายเซ็นที่บันทึกไว้"><span class="del">✕</span>';
+    el.querySelector('img').addEventListener('click', ()=>{
+      if (!pdfDoc){ say('กรุณาเปิดไฟล์ PDF ก่อน','err'); return; }
+      placeSignature(s.dataUrl, s.mime);
+    });
+    el.querySelector('.del').addEventListener('click', e=>{
+      e.stopPropagation();
+      removeSavedSig(s.id);
+    });
+    grid.appendChild(el);
+  });
+}
+loadSaved();
+
+/* ================= file open (drag + pick) ================= */
+const stage = $('stage');
+$('pick1').onclick = e => { e.stopPropagation(); $('picker').click(); };
+$('picker').onchange = e => { if (e.target.files[0]) loadFile(e.target.files[0]); $('picker').value=''; };
+$('changeFile').onclick = resetAll;
+
+['dragenter','dragover'].forEach(ev =>
+  stage.addEventListener(ev, e => { e.preventDefault(); stage.classList.add('over'); }));
+['dragleave','drop'].forEach(ev =>
+  stage.addEventListener(ev, e => { e.preventDefault(); stage.classList.remove('over'); }));
+stage.addEventListener('drop', e => {
+  const f = e.dataTransfer.files && e.dataTransfer.files[0];
+  if (f) loadFile(f);
+});
+window.addEventListener('dragover', e => { if(!pdfDoc) e.preventDefault(); });
+window.addEventListener('drop', e => { if(!pdfDoc) e.preventDefault(); });
+
+async function loadFile(file){
+  if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')){
+    say('รองรับเฉพาะไฟล์ PDF เท่านั้น','err'); return;
+  }
+  fileName = file.name;
+  $('filenameLabel').textContent = fileName;
+  const buf = await file.arrayBuffer();
+  originalBytes = buf.slice(0);
+  pdfDoc = await pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
+  totalPages = pdfDoc.numPages;
+  currentPage = 1;
+  signatures = [];
+  renderPlacedList();
+  $('empty').style.display = 'none';
+  $('docwrap').classList.add('show');
+  $('go').disabled = false;
+  say('');
+  await renderPage(currentPage);
+}
+
+async function renderPage(num){
+  const page = await pdfDoc.getPage(num);
+  const viewport = page.getViewport({ scale: renderScale });
+  const cv = $('pdfCanvas');
+  cv.width = viewport.width; cv.height = viewport.height;
+  $('pagecard').style.width = viewport.width+'px';
+  $('pagecard').style.height = viewport.height+'px';
+  await page.render({ canvasContext: cv.getContext('2d'), viewport }).promise;
+
+  const unscaled = page.getViewport({ scale:1 });
+  pageDims[num] = { wPts: unscaled.width, hPts: unscaled.height };
+
+  $('pageIndicator').textContent = num+' / '+totalPages;
+  $('prevPage').disabled = num<=1;
+  $('nextPage').disabled = num>=totalPages;
+
+  $('pagecard').querySelectorAll('.sig-overlay').forEach(el=>el.remove());
+  signatures.filter(s=>s.page===num).forEach(createOverlayEl);
+}
+$('prevPage').onclick = async ()=>{ if(currentPage>1){ currentPage--; await renderPage(currentPage);} };
+$('nextPage').onclick = async ()=>{ if(currentPage<totalPages){ currentPage++; await renderPage(currentPage);} };
+
+function resetAll(){
+  originalBytes=null; pdfDoc=null; signatures=[]; pageDims={};
+  $('picker').value='';
+  $('docwrap').classList.remove('show');
+  $('empty').style.display='grid';
+  $('go').disabled = true;
+  renderPlacedList();
+  say('');
+}
+
+/* ================= source tabs ================= */
+document.querySelectorAll('.srctab').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.srctab').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.srcpanel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    const map = { draw:'panelDraw', type:'panelType', upload:'panelUpload' };
+    $(map[btn.dataset.src]).classList.add('active');
+  });
+});
+
+/* ================= draw pad ================= */
+const padCanvas = $('padCanvas');
+const padCtx = padCanvas.getContext('2d');
+function fitPadCanvas(){
+  const rect = padCanvas.getBoundingClientRect();
+  padCanvas.width = rect.width*2; padCanvas.height = rect.height*2;
+  padCtx.scale(2,2); padCtx.lineWidth=2.2; padCtx.lineCap='round'; padCtx.strokeStyle='#1f2328';
+}
+window.addEventListener('resize', fitPadCanvas);
+setTimeout(fitPadCanvas, 50);
+
+let drawing=false,lastX=0,lastY=0,hasInk=false;
+function padPos(e){
+  const rect=padCanvas.getBoundingClientRect();
+  const cx=(e.touches?e.touches[0].clientX:e.clientX)-rect.left;
+  const cy=(e.touches?e.touches[0].clientY:e.clientY)-rect.top;
+  return [cx,cy];
+}
+function startDraw(e){ drawing=true; hasInk=true; [lastX,lastY]=padPos(e); e.preventDefault(); }
+function moveDraw(e){
+  if(!drawing) return;
+  const [x,y]=padPos(e);
+  padCtx.beginPath(); padCtx.moveTo(lastX,lastY); padCtx.lineTo(x,y); padCtx.stroke();
+  [lastX,lastY]=[x,y]; e.preventDefault();
+}
+function endDraw(){ drawing=false; }
+padCanvas.addEventListener('mousedown', startDraw);
+padCanvas.addEventListener('mousemove', moveDraw);
+window.addEventListener('mouseup', endDraw);
+padCanvas.addEventListener('touchstart', startDraw, {passive:false});
+padCanvas.addEventListener('touchmove', moveDraw, {passive:false});
+padCanvas.addEventListener('touchend', endDraw);
+
+$('clearPad').onclick = ()=>{ padCtx.clearRect(0,0,padCanvas.width,padCanvas.height); hasInk=false; };
+
+$('addDrawn').onclick = ()=>{
+  if(!pdfDoc){ say('กรุณาเปิดไฟล์ PDF ก่อน','err'); return; }
+  if(!hasInk){ say('กรุณาวาดลายเซ็นก่อน','err'); return; }
+  const trimmed = trimCanvas(padCanvas);
+  placeSignature(trimmed, 'image/png');
+  if ($('saveChkDraw').checked) addSavedSig(trimmed, 'image/png');
+};
+
+function trimCanvas(srcCanvas){
+  const ctx=srcCanvas.getContext('2d');
+  const w=srcCanvas.width,h=srcCanvas.height;
+  const data=ctx.getImageData(0,0,w,h).data;
+  let minX=w,minY=h,maxX=0,maxY=0,found=false;
+  for(let y=0;y<h;y+=2){
+    for(let x=0;x<w;x+=2){
+      const a=data[(y*w+x)*4+3];
+      if(a>10){ found=true; if(x<minX)minX=x; if(x>maxX)maxX=x; if(y<minY)minY=y; if(y>maxY)maxY=y; }
+    }
+  }
+  if(!found) return srcCanvas.toDataURL('image/png');
+  const pad=10;
+  minX=Math.max(0,minX-pad); minY=Math.max(0,minY-pad);
+  maxX=Math.min(w,maxX+pad); maxY=Math.min(h,maxY+pad);
+  const tw=maxX-minX, th=maxY-minY;
+  const out=document.createElement('canvas');
+  out.width=tw; out.height=th;
+  out.getContext('2d').drawImage(srcCanvas,minX,minY,tw,th,0,0,tw,th);
+  return out.toDataURL('image/png');
+}
+
+/* ================= typed signature ================= */
+const typeInput = $('typeInput');
+const typePreview = $('typePreview');
+let activeFont = "'Sarabun', sans-serif";
+const fontSample = 'Abc กขค 123';
+typeInput.addEventListener('input', ()=>{ typePreview.textContent = typeInput.value || fontSample; });
+document.querySelectorAll('.fontbtn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.fontbtn').forEach(b=>{
+      b.classList.remove('active');
+      b.setAttribute('aria-pressed', 'false');
+    });
+    btn.classList.add('active');
+    btn.setAttribute('aria-pressed', 'true');
+    activeFont = btn.dataset.font;
+    typePreview.style.fontFamily = activeFont;
+  });
+});
+typePreview.style.fontFamily = activeFont;
+
+$('addTyped').onclick = async ()=>{
+  if(!pdfDoc){ say('กรุณาเปิดไฟล์ PDF ก่อน','err'); return; }
+  const rawText = typeInput.value.trim();
+  if(!rawText){ say('กรุณาพิมพ์ชื่อก่อน','err'); return; }
+  const text = (window.PDFToolsThai && window.PDFToolsThai.correctThaiGlyphs)
+    ? window.PDFToolsThai.correctThaiGlyphs(rawText)
+    : rawText;
+  const c=document.createElement('canvas'); c.width=600; c.height=160;
+  const ctx=c.getContext('2d');
+  ctx.clearRect(0,0,c.width,c.height);
+  ctx.fillStyle='#1f2328';
+  await document.fonts.load(`70px ${activeFont}`, text);
+  ctx.font='70px '+activeFont;
+  ctx.textBaseline='middle'; ctx.textAlign='center';
+  ctx.fillText(text, c.width/2, c.height/2);
+  const dataUrl = c.toDataURL('image/png');
+  placeSignature(dataUrl, 'image/png');
+  if ($('saveChkType').checked) addSavedSig(dataUrl, 'image/png');
+};
+
+/* ================= upload signature ================= */
+const uploadDrop = $('uploadDrop');
+const imgPicker = $('imgPicker');
+let pendingUpload = null; // {dataUrl, mime}
+
+uploadDrop.onclick = ()=> imgPicker.click();
+imgPicker.onchange = e => { if(e.target.files[0]) handleUploadFile(e.target.files[0]); imgPicker.value=''; };
+['dragenter','dragover'].forEach(ev=> uploadDrop.addEventListener(ev, e=>{ e.preventDefault(); e.stopPropagation(); uploadDrop.classList.add('over'); }));
+['dragleave','drop'].forEach(ev=> uploadDrop.addEventListener(ev, e=>{ e.preventDefault(); e.stopPropagation(); uploadDrop.classList.remove('over'); }));
+uploadDrop.addEventListener('drop', e=>{
+  const f = e.dataTransfer.files && e.dataTransfer.files[0];
+  if (f) handleUploadFile(f);
+});
+
+function handleUploadFile(file){
+  const okTypes = ['image/png','image/jpeg','image/svg+xml'];
+  if (!okTypes.includes(file.type)){ say('รองรับไฟล์ PNG, JPG หรือ SVG เท่านั้น','err'); return; }
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    if (file.type === 'image/svg+xml'){
+      rasterizeSvg(reader.result, dataUrl => setPendingUpload(dataUrl, 'image/png'));
+    } else {
+      setPendingUpload(reader.result, file.type);
+    }
+  };
+  reader.readAsDataURL(file);
+}
+function rasterizeSvg(svgDataUrl, cb){
+  const img = new Image();
+  img.onload = ()=>{
+    const w = img.naturalWidth || 300, h = img.naturalHeight || 150;
+    const c = document.createElement('canvas');
+    c.width = w*2; c.height = h*2;
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    cb(c.toDataURL('image/png'));
+  };
+  img.src = svgDataUrl;
+}
+function setPendingUpload(dataUrl, mime){
+  pendingUpload = { dataUrl, mime };
+  $('uploadPreview').style.display = 'flex';
+  $('uploadPreviewImg').src = dataUrl;
+  $('addUploaded').disabled = false;
+}
+$('addUploaded').onclick = ()=>{
+  if(!pdfDoc){ say('กรุณาเปิดไฟล์ PDF ก่อน','err'); return; }
+  if(!pendingUpload){ return; }
+  placeSignature(pendingUpload.dataUrl, pendingUpload.mime);
+  if ($('saveChkUpload').checked) addSavedSig(pendingUpload.dataUrl, pendingUpload.mime);
+};
+
+/* ================= placing & manipulating overlays ================= */
+function placeSignature(dataUrl, mime){
+  const img = new Image();
+  img.onload = ()=>{
+    const aspect = img.width/img.height || 2;
+    const cardW = $('pagecard').clientWidth || 600;
+    let w = Math.min(220, cardW*0.4);
+    let h = w/aspect;
+    const x = (cardW - w)/2;
+    const y = (($('pagecard').clientHeight||800) - h)/2;
+    const id = 'sig'+(++sigCounter);
+    const sig = { id, page:currentPage, dataUrl, mime: mime||'image/png', x, y, w, h };
+    signatures.push(sig);
+    createOverlayEl(sig);
+    renderPlacedList();
+  };
+  img.src = dataUrl;
+}
+
+function createOverlayEl(sig){
+  const el = document.createElement('div');
+  el.className = 'sig-overlay';
+  el.dataset.id = sig.id;
+  el.style.left = sig.x+'px'; el.style.top = sig.y+'px';
+  el.style.width = sig.w+'px'; el.style.height = sig.h+'px';
+  el.innerHTML = '<img src="'+sig.dataUrl+'" draggable="false" alt="ลายเซ็นที่วางบนเอกสาร"><span class="del">✕</span><span class="handle"></span>';
+  $('pagecard').appendChild(el);
+
+  el.addEventListener('mousedown', e=>{ if(!e.target.classList.contains('handle')) startMove(e,sig,el); });
+  el.addEventListener('touchstart', e=>{ if(!e.target.classList.contains('handle')) startMove(e,sig,el); }, {passive:false});
+  const handle = el.querySelector('.handle');
+  handle.addEventListener('mousedown', e=>{ e.stopPropagation(); startResize(e,sig,el); });
+  handle.addEventListener('touchstart', e=>{ e.stopPropagation(); startResize(e,sig,el); }, {passive:false});
+  el.querySelector('.del').addEventListener('click', e=>{
+    e.stopPropagation();
+    signatures = signatures.filter(s=>s.id!==sig.id);
+    el.remove();
+    renderPlacedList();
+  });
+  el.addEventListener('click', e=>{ e.stopPropagation(); selectSig(sig.id); });
+}
+
+function selectSig(id){
+  $('pagecard').querySelectorAll('.sig-overlay').forEach(el=>{
+    el.classList.toggle('selected', el.dataset.id===id);
+  });
+}
+$('stage').addEventListener('click', e=>{
+  if (!e.target.closest('.sig-overlay')) selectSig(null);
+});
+
+function startMove(e, sig, el){
+  e.preventDefault(); selectSig(sig.id);
+  const pos = eventPos(e);
+  const startX=pos.x, startY=pos.y, origX=sig.x, origY=sig.y;
+  const bound = { w:$('pagecard').clientWidth, h:$('pagecard').clientHeight };
+  function onMove(ev){
+    const p=eventPos(ev);
+    let nx=origX+(p.x-startX), ny=origY+(p.y-startY);
+    nx=Math.max(0,Math.min(bound.w-sig.w,nx));
+    ny=Math.max(0,Math.min(bound.h-sig.h,ny));
+    sig.x=nx; sig.y=ny; el.style.left=nx+'px'; el.style.top=ny+'px';
+  }
+  function onUp(){
+    window.removeEventListener('mousemove',onMove); window.removeEventListener('mouseup',onUp);
+    window.removeEventListener('touchmove',onMove); window.removeEventListener('touchend',onUp);
+  }
+  window.addEventListener('mousemove',onMove); window.addEventListener('mouseup',onUp);
+  window.addEventListener('touchmove',onMove,{passive:false}); window.addEventListener('touchend',onUp);
+}
+function startResize(e, sig, el){
+  e.preventDefault(); selectSig(sig.id);
+  const pos=eventPos(e);
+  const startX=pos.x, origW=sig.w, origH=sig.h, aspect=origW/origH;
+  function onMove(ev){
+    const p=eventPos(ev);
+    let nw=Math.max(30, origW+(p.x-startX));
+    let nh=nw/aspect;
+    sig.w=nw; sig.h=nh; el.style.width=nw+'px'; el.style.height=nh+'px';
+  }
+  function onUp(){
+    window.removeEventListener('mousemove',onMove); window.removeEventListener('mouseup',onUp);
+    window.removeEventListener('touchmove',onMove); window.removeEventListener('touchend',onUp);
+  }
+  window.addEventListener('mousemove',onMove); window.addEventListener('mouseup',onUp);
+  window.addEventListener('touchmove',onMove,{passive:false}); window.addEventListener('touchend',onUp);
+}
+function eventPos(e){
+  const rect = $('pagecard').getBoundingClientRect();
+  const clientX = e.touches?e.touches[0].clientX:e.clientX;
+  const clientY = e.touches?e.touches[0].clientY:e.clientY;
+  return { x: clientX-rect.left, y: clientY-rect.top };
+}
+
+function renderPlacedList(){
+  const list = $('placedList');
+  list.innerHTML = '';
+  $('placedCount').textContent = signatures.length;
+  $('placedEmpty').style.display = signatures.length ? 'none' : 'block';
+  signatures.forEach(s=>{
+    const item = document.createElement('div');
+    item.className = 'placeditem';
+    item.innerHTML = '<img src="'+s.dataUrl+'" alt="ลายเซ็นหน้า '+s.page+'"><span>หน้า '+s.page+'</span><button>ลบ</button>';
+    item.addEventListener('mouseenter', ()=>{ if(s.page===currentPage) selectSig(s.id); });
+    item.querySelector('button').addEventListener('click', ()=>{
+      signatures = signatures.filter(x=>x.id!==s.id);
+      const el = $('pagecard').querySelector('[data-id="'+s.id+'"]');
+      if (el) el.remove();
+      renderPlacedList();
+    });
+    list.appendChild(item);
+  });
+}
+
+/* ================= export ================= */
+$('go').onclick = async ()=>{
+  if (!originalBytes) return;
+  if (signatures.length===0){
+    say('ยังไม่ได้วางลายเซ็นในเอกสาร — จะดาวน์โหลดไฟล์เดิม','');
+  }
+  $('go').disabled = true;
+  say('กำลังสร้างไฟล์...');
+  try{
+    const hasSignatures = signatures.length > 0;
+    let rasterized = false;
+    let outputBytes = originalBytes;
+
+    if (hasSignatures){
+      let pdfLibDoc;
+      try{
+        pdfLibDoc = await PDFDocument.load(originalBytes.slice(0));
+      }catch(loadError){
+        if (!pdfDoc) throw loadError;
+        rasterized = true;
+        pdfLibDoc = await PDFDocument.create();
+        for (let num = 1; num <= totalPages; num++){
+          const page = await pdfDoc.getPage(num);
+          const viewport = page.getViewport({ scale: 2 });
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.ceil(viewport.width);
+          canvas.height = Math.ceil(viewport.height);
+          const context = canvas.getContext('2d');
+          context.fillStyle = '#fff';
+          context.fillRect(0, 0, canvas.width, canvas.height);
+          await page.render({ canvasContext: context, viewport }).promise;
+          const image = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.92));
+          if (!image) throw new Error('Could not render a PDF page');
+          const embedded = await pdfLibDoc.embedJpg(await image.arrayBuffer());
+          const dimensions = page.getViewport({ scale: 1 });
+          pdfLibDoc.addPage([dimensions.width, dimensions.height])
+            .drawImage(embedded, { x: 0, y: 0, width: dimensions.width, height: dimensions.height });
+          canvas.width = 0;
+          canvas.height = 0;
+        }
+      }
+
+      const cache = {};
+      for (const sig of signatures){
+        let embedded = cache[sig.dataUrl];
+        if (!embedded){
+          const bytes = dataUrlToBytes(sig.dataUrl);
+          embedded = sig.mime === 'image/jpeg'
+            ? await pdfLibDoc.embedJpg(bytes)
+            : await pdfLibDoc.embedPng(bytes);
+          cache[sig.dataUrl] = embedded;
+        }
+        const page = pdfLibDoc.getPage(sig.page-1);
+        const dims = pageDims[sig.page];
+        const wPts = sig.w/renderScale, hPts = sig.h/renderScale;
+        const xPts = sig.x/renderScale;
+        const yPts = dims.hPts - (sig.y/renderScale) - hPts;
+        page.drawImage(embedded, { x:xPts, y:yPts, width:wPts, height:hPts });
+      }
+      outputBytes = await pdfLibDoc.save();
+    }
+
+    const blob = new Blob([outputBytes], { type:'application/pdf' });
+    const url = URL.createObjectURL(blob);
+    const outName = hasSignatures
+      ? fileName.replace(/\.pdf$/i,'') + '-signed.pdf'
+      : fileName;
+    const a = document.createElement('a');
+    a.href=url; a.download=outName; a.style.display='none';
+    document.body.appendChild(a); a.click(); setTimeout(()=>a.remove(),0);
+    setTimeout(()=>URL.revokeObjectURL(url), 4000);
+    const message = !hasSignatures
+      ? '✓ ดาวน์โหลดไฟล์ต้นฉบับแล้ว: '+outName
+      : rasterized
+        ? '✓ เซ็นเสร็จแล้ว: '+outName+' (ไฟล์เข้ารหัสถูกบันทึกเป็นภาพ ข้อความค้นหา/คัดลอกไม่ได้)'
+        : '✓ เซ็นเสร็จแล้ว บันทึกลงเครื่องเป็น '+outName;
+    say(message, rasterized ? '' : 'ok');
+  }catch(err){
+    say('✕ เกิดข้อผิดพลาด: '+err.message, 'err');
+  }finally{
+    $('go').disabled = false;
+  }
+};
+
+function dataUrlToBytes(dataUrl){
+  const base64 = dataUrl.split(',')[1];
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
+  return bytes;
+}
+function say(m,c=''){ $('msg').className=c; $('msg').textContent=m; }
+</script>
+<script src="../i18n.js"></script>
+<script src="tool-i18n.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

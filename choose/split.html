@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="google-adsense-account" content="ca-pub-6820575619799201">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6820575619799201" crossorigin="anonymous"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-title-th="แยกไฟล์ PDF ออนไลน์ ฟรี — ตัดแยกหน้า PDF หรือบันทึกเป็นหลายไฟล์ | krismekriss" data-title-en="Split PDF Online — Free PDF Splitter">แยกไฟล์ PDF ออนไลน์ ฟรี — ตัดแยกหน้า PDF หรือบันทึกเป็นหลายไฟล์ | krismekriss</title>
+<meta name="description" content="แยกหน้าเอกสาร PDF เลือกเฉพาะหน้าที่ต้องการ หรือแยกทุกหน้าเป็นไฟล์เดี่ยว ดาวน์โหลดเป็น ZIP สะดวก รวดเร็ว ปลอดภัยในเครื่องคุณ">
+<meta name="keywords" content="แยกไฟล์ pdf, split pdf, แยกหน้า pdf, ตัดหน้า pdf ฟรี, แบ่งไฟล์ pdf">
+<meta name="robots" content="index, follow">
+<meta name="author" content="krismekriss">
+<meta name="theme-color" content="#167d78">
+<meta property="og:type" content="website">
+<meta property="og:title" content="แยกไฟล์ PDF ออนไลน์ ฟรี — ตัดแยกหน้า PDF หรือบันทึกเป็นหลายไฟล์">
+<meta property="og:description" content="แยกหน้าเอกสาร PDF เลือกเฉพาะหน้าที่ต้องการ หรือแยกทุกหน้าเป็นไฟล์เดี่ยว ดาวน์โหลดเป็น ZIP สะดวก รวดเร็ว ปลอดภัยในเครื่องคุณ">
+<meta property="og:locale" content="th_TH">
+<meta property="og:site_name" content="krismekriss PDF Tools">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="แยกไฟล์ PDF ออนไลน์ ฟรี — ตัดแยกหน้า PDF หรือบันทึกเป็นหลายไฟล์">
+<meta name="twitter:description" content="แยกหน้าเอกสาร PDF เลือกเฉพาะหน้าที่ต้องการ หรือแยกทุกหน้าเป็นไฟล์เดี่ยว ดาวน์โหลดเป็น ZIP สะดวก รวดเร็ว ปลอดภัยในเครื่องคุณ">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "แยกไฟล์ PDF ออนไลน์ (PDF Splitter)",
+  "description": "แยกหน้าเอกสาร PDF ดึงเฉพาะหน้าที่ต้องการ หรือแยกเอกสารเป็นไฟล์เดี่ยว",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "THB"
+  }
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="pdf-render-utils.js"></script>
+<script src="memory-guard.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root {
+  --primary: #0071E3;
+  --primary-hover: #0076DF;
+  --bg: #F5F5F7;
+  --surface: #FFFFFF;
+  --surface-alt: #F5F5F7;
+  --ink: #1D1D1F;
+  --ink-secondary: #424245;
+  --sub: #6E6E73;
+  --muted: #86868B;
+  --line: #D2D2D7;
+  --line-subtle: #E5E5EA;
+  --line-translucent: rgba(0, 0, 0, 0.16);
+  --red: #FF3B30;
+  --red-dark: #D70015;
+  --green: #34C759;
+  --radius-card: 20px;
+  --radius-pill: 980px;
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.07), 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 8% 12%,rgba(255,255,255,.9),transparent 28%),radial-gradient(circle at 92% 8%,rgba(170,226,220,.78),transparent 30%),radial-gradient(circle at 82% 92%,rgba(192,185,238,.58),transparent 34%),linear-gradient(135deg,#dceceb 0%,#e9e6f2 48%,#d8e9e4 100%);color:var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Noto Sans Thai", system-ui, sans-serif;height:100vh;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.3) 42%,transparent 62%);transform:translateX(-100%);animation:light-sweep 12s ease-in-out infinite;z-index:10}
+@keyframes light-sweep{0%,35%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;}}
+
+.top {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  background: rgba(250, 250, 252, 0.88);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+.logo {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.logo i { color: var(--primary); font-style: normal; font-weight: 400; }
+.logo i{color:var(--red);font-style:normal}
+.nav{display:flex;gap:34px;font-size:15px;font-weight:600}
+.nav a{text-decoration:none;color:inherit;cursor:pointer}
+.nav a.active,.nav a:hover{color:var(--red)}
+
+.main{display:flex;height:calc(100vh - 72px);gap:14px;padding:14px}
+.stage{flex:1;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.62);border-radius:24px;position:relative;overflow:auto;padding:40px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.side{width:440px;background:rgba(255,255,255,.54);border:1px solid rgba(255,255,255,.76);border-radius:24px;display:flex;flex-direction:column;box-shadow:0 18px 42px rgba(43,87,89,.14),inset 0 1px 0 rgba(255,255,255,.82);backdrop-filter:blur(22px) saturate(130%);-webkit-backdrop-filter:blur(22px) saturate(130%);overflow:hidden}
+
+/* empty */
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
+.empty .ic{font-size:64px;margin-bottom:18px}
+.empty h2{margin:0 0 10px;font-size:24px}
+.empty p{margin:0 0 24px;color:var(--sub);font-size:15px}
+.pickbtn{background:linear-gradient(135deg,var(--red),#ed6b5a);color:#fff;border:0;border-radius:13px;padding:16px 40px;
+  font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.pickbtn:hover{background:var(--red-dark)}
+.stage.over{outline:3px dashed var(--red);outline-offset:-16px;background:#fff5f5}
+
+/* file bar */
+.fbar{display:none;align-items:center;gap:14px;background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.78);
+  border-radius: var(--radius-card);padding:14px 18px;margin-bottom:28px;box-shadow:0 10px 24px rgba(43,87,89,.1),inset 0 1px 0 rgba(255,255,255,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.fbar .nm{flex:1;min-width:0;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fbar .mt{color:var(--sub);font-size:13.5px}
+.fbar button{background:none;border:1px solid var(--line);border-radius:8px;padding:8px 14px;
+  font:inherit;font-size:13.5px;color:var(--sub);cursor:pointer}
+.fbar button:hover{border-color:var(--red);color:var(--red)}
+
+/* preview groups */
+.groups{display:flex;flex-wrap:wrap;gap:34px;justify-content:center}
+.gp{text-align:center}
+.gp .gt{font-size:16px;margin-bottom:12px;color:var(--ink)}
+.gp .box{border:1.5px dashed rgba(22,125,120,.5);border-radius:12px;padding:22px;display:flex;
+  align-items:center;gap:16px;background:rgba(255,255,255,.2)}
+.pg{width:150px;background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.8);border-radius:10px;padding:10px;
+  box-shadow:0 10px 20px rgba(43,87,89,.12),inset 0 1px 0 rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pg img{width:100%;display:block;border:1px solid var(--line);border-radius:3px}
+.pg .ph{height:180px;display:grid;place-items:center;color:#b0b7c3;font-size:12.5px;
+  border:1px solid var(--line);border-radius:3px}
+.pg .n{margin-top:8px;font-size:13px;color:var(--sub)}
+.dots{color:#9aa4b2;font-size:20px;letter-spacing:2px}
+.gp .cnt{margin-top:10px;font-size:13px;color:var(--sub)}
+
+/* side */
+.side h1{margin:0;padding:28px;font-size:29px;font-weight:700;text-align:center;
+  border-bottom:1px solid var(--line);color:#12363d}
+.side .body{flex:1;overflow:auto;padding:0 0 20px}
+
+.tabs{display:flex;border-bottom:1px solid var(--line);background:rgba(255,255,255,.22)}
+.tab{flex:1;padding:22px 8px;text-align:center;cursor:pointer;position:relative;
+  border-right:1px solid var(--line);transition:.15s}
+.tab:last-child{border-right:0}
+.tab:hover{background:rgba(255,255,255,.5)}
+.tab.sel{background:rgba(219,255,247,.5);box-shadow:inset 0 -3px 0 var(--red)}
+.tab .ti{font-size:24px;line-height:1}
+.tab .tl{margin-top:8px;font-size:15px;font-weight:600}
+.tab .tick{position:absolute;top:8px;left:8px;width:22px;height:22px;border-radius:50%;
+  background:var(--green);color:#fff;display:none;place-items:center;font-size:12px}
+.tab.sel .tick{display:grid}
+
+.sec{padding:22px 26px;border-bottom:1px solid var(--line)}
+.sec h3{margin:0 0 14px;font-size:15.5px;font-weight:700}
+.seg{display:flex;gap:10px}
+.seg button{flex:1;padding:14px 6px;border:1.5px solid var(--line);background:rgba(255,255,255,.4);
+  border-radius:9px;font:inherit;font-size:15px;color:var(--sub);cursor:pointer;transition:.15s}
+.seg button.sel{border-color:var(--red);color:var(--red);background:rgba(255,255,255,.82);font-weight:600;box-shadow:0 5px 12px rgba(43,87,89,.08)}
+
+.rowline{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.rowline .lbl{font-size:15px;font-weight:600}
+.rangebox{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.inp{flex:1;display:flex;align-items:center;border:1px solid var(--line);border-radius:11px;
+  overflow:hidden;background:rgba(255,255,255,.58);box-shadow:inset 0 1px 3px rgba(43,87,89,.05)}
+.inp span{padding:0 12px;font-size:13.5px;color:var(--sub);white-space:nowrap}
+.inp input{flex:1;width:100%;border:0;outline:0;padding:13px 12px;font:inherit;font-size:15px;
+  text-align:right;background:transparent}
+.del{width:38px;height:38px;border:1px solid var(--line);background:rgba(255,255,255,.62);border-radius:10px;
+  cursor:pointer;color:var(--sub);font-size:14px}
+.del:hover{border-color:var(--red);color:var(--red)}
+.addr{display:block;margin:6px auto 0;border:1.5px solid var(--red);color:var(--red);
+  background:#fff;border-radius:9px;padding:11px 22px;font:inherit;font-size:14.5px;
+  font-weight:600;cursor:pointer}
+.addr:hover{background:#fff5f5}
+.txtinp{width:100%;border:1px solid var(--line);border-radius:11px;padding:13px 14px;
+  font:inherit;font-size:15px;outline:0;background:rgba(255,255,255,.58);box-shadow:inset 0 1px 3px rgba(43,87,89,.05)}
+.txtinp:focus{border-color:var(--red)}
+.hint{font-size:13px;color:#98a2b3;margin-top:8px;line-height:1.6}
+.chk{display:flex;align-items:center;gap:12px;font-size:15px;cursor:pointer;padding:4px 0}
+.chk input{width:20px;height:20px;accent-color:var(--red);cursor:pointer}
+
+.foot{padding:20px 26px 28px;border-top:1px solid var(--line);background:rgba(255,255,255,.22)}
+#bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;display:none;margin-bottom:12px}
+#bar i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
+#msg{font-size:14px;color:var(--sub);min-height:20px;margin-bottom:12px}
+#msg.ok{color:var(--green)} #msg.err{color:var(--red)}
+#go{width:100%;background:linear-gradient(135deg,var(--red),#ed6b5a);color:#fff;border:0;border-radius:14px;padding:20px;
+  font:inherit;font-size:20px;font-weight:700;cursor:pointer;display:flex;
+  align-items:center;justify-content:center;gap:14px}
+#go:hover:not(:disabled){background:var(--red-dark)}
+#go:disabled{background:#d5d8dd;cursor:not-allowed}
+.result{background:#e9f9f0;border:1px solid #bfe8d3;border-radius:12px;padding:16px;
+  margin-bottom:14px;display:none}
+.result b{display:block;font-size:15px;margin-bottom:6px;word-break:break-all}
+.result .st{font-size:13.5px;color:var(--sub);line-height:1.7}
+.result a{display:block;margin-top:12px;background:var(--green);color:#fff;text-align:center;
+  border-radius:10px;padding:12px;text-decoration:none;font-weight:700;font-size:15px}
+
+@media(max-width:1000px){
+  body{overflow:auto;height:auto}.main{flex-direction:column;height:auto}
+  .side{width:100%;border-left:0;border-top:1px solid var(--line)}
+  .stage{min-height:50vh}.nav{display:none}
+}
+
+/* ── Apple UX Override (unified across all tools) ──────────────── */
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Noto Sans Thai","Sarabun",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:4px}
+.top{
+  height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:0 20px;
+  background:rgba(250,250,252,0.88);
+  backdrop-filter:saturate(180%) blur(24px);
+  -webkit-backdrop-filter:saturate(180%) blur(24px);
+  border-bottom:1px solid rgba(0,0,0,0.08);
+  position:sticky;top:0;z-index:60;
+}
+.logo,.brand{
+  color:var(--ink);font-size:17px;font-weight:600;
+  letter-spacing:-0.025em;text-decoration:none;white-space:nowrap;
+}
+.logo i,.brand i{color:var(--primary);font-style:normal;font-weight:400}
+.backhome{
+  display:grid;place-items:center;width:34px;height:34px;
+  border:1px solid var(--line);border-radius:10px;background:var(--surface);
+  color:var(--ink);text-decoration:none;flex:none;
+  transition:background .15s ease,border-color .15s ease;
+}
+.backhome:hover{background:var(--surface-alt);border-color:var(--muted)}
+.backhome svg{width:18px;height:18px}
+.menubtn{
+  width:36px;height:36px;display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:10px;background:var(--surface);
+  color:var(--ink);cursor:pointer;font-size:17px;flex:none;
+  transition:background .15s ease,border-color .15s ease;
+}
+.menubtn:hover{background:var(--surface-alt);border-color:var(--muted)}
+.menubtn svg{width:18px;height:18px}
+/* progress bar */
+#bar{height:4px;background:var(--surface-alt);border-radius:var(--radius-pill);overflow:hidden;display:none;margin-bottom:12px}
+#bar i{display:block;height:100%;width:0;background:var(--primary);border-radius:var(--radius-pill);transition:width .2s ease}
+#go,button[id="go"],.pickbtn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:0 28px;border:0;
+  border-radius:var(--radius-pill);background:var(--primary);
+  color:#fff;font-size:16px;font-weight:500;
+  letter-spacing:-0.01em;cursor:pointer;width:100%;
+  transition:background .18s ease,box-shadow .18s ease,transform .14s ease;
+}
+#go:hover:not(:disabled),.pickbtn:hover{
+  background:var(--primary-hover);
+  box-shadow:0 4px 16px rgba(0,113,227,0.3);
+}
+#go:disabled{background:var(--line-strong);cursor:not-allowed;opacity:.6}
+.opt{
+  padding:16px 18px;border:1.5px solid var(--line-subtle);
+  border-radius:14px;cursor:pointer;position:relative;
+  transition:border-color .15s ease,background .15s ease;
+  background:var(--surface);margin-bottom:10px;
+}
+.opt:hover{border-color:var(--line);background:var(--surface-alt)}
+.opt.sel{background:var(--primary-pale);border-color:var(--primary)}
+.opt b{display:block;color:var(--ink);font-size:14.5px;font-weight:600;letter-spacing:-0.015em}
+.opt.sel b{color:var(--primary)}
+.opt span{display:block;color:var(--sub);font-size:13px;margin-top:3px;line-height:1.4}
+.opt .tick{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--primary);color:#fff;display:none;place-items:center;font-size:12px}
+.opt.sel .tick{display:grid}
+.result{
+  background:rgba(52,199,89,0.07);border:1px solid rgba(52,199,89,0.3);
+  border-radius:14px;padding:16px;margin-bottom:14px;display:none;
+}
+.result b{display:block;font-size:15px;margin-bottom:6px;word-break:break-all;color:var(--ink)}
+.result .st{font-size:13px;color:var(--sub);line-height:1.6}
+.result a{
+  display:block;margin-top:12px;background:var(--green);color:#fff;
+  text-align:center;border-radius:var(--radius-pill);padding:12px;
+  text-decoration:none;font-weight:500;font-size:15px;
+  transition:opacity .15s ease,transform .14s ease;
+}
+.result a:hover{opacity:.9;transform:translateY(-1px)}
+#msg{font-size:13.5px;color:var(--sub);min-height:20px;margin-bottom:12px;line-height:1.4}
+#msg.ok{color:var(--green);font-weight:500}
+#msg.err{color:var(--red);font-weight:500}
+.thumb{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.04);transition:all .18s ease;
+}
+.thumb:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,0.08);border-color:rgba(0,113,227,0.4)}
+/* ---------- Memory Guard banner (memory-guard.js) ---------- */
+.memguard{display:block;padding:14px 18px;margin:0 0 22px;border:1px solid #f0d49b;
+  border-radius:14px;background:#fffaf0;color:var(--ink);font-size:13.5px;line-height:1.55}
+.memguard[data-level="danger"]{border-color:#f3b3ae;background:#fff5f4}
+.memguard-title{display:block;font-size:14.5px;font-weight:650;color:#8a5a00}
+.memguard[data-level="danger"] .memguard-title{color:var(--red-dark)}
+.memguard-body{margin:6px 0 0;color:var(--sub)}
+.memguard-tips{margin:8px 0 0;color:var(--ink-secondary);font-size:13px}
+.memguard-tip{display:block;position:relative;padding-left:16px}
+.memguard-tip::before{content:"•";position:absolute;left:4px;color:var(--sub)}
+.memguard-link{display:inline-block;margin-top:8px;color:var(--primary);font-size:13.5px;
+  font-weight:600;text-decoration:none}
+.memguard-link:hover{text-decoration:underline}
+
+/* ---------- Google Material Symbols Icons ---------- */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: 400;
+  font-style: normal;
+  font-size: 24px;
+  display: inline-block;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  vertical-align: middle;
+}
+.material-icon { font-size: 20px; vertical-align: middle; }
+.material-icon.md  { font-size: 24px; }
+.material-icon.lg  { font-size: 32px; }
+.material-icon.xl  { font-size: 48px; }
+.material-icon.bold { font-weight: 700; }
+.material-icon.filled { font-variation-settings: 'FILL' 1; }
+</style>
+  <link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+
+<div class="top">
+  <a class="backhome" href="../index.html" aria-label="กลับไปหน้าเลือกเครื่องมือ"><svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7M8 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="logo">PDF<i>♥</i>Kitstop</div><button class="menubtn" type="button" aria-label="เมนู"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/></svg></button>
+  <nav class="nav">
+    <a href="#">MERGE PDF</a>
+    <a href="#" class="active">SPLIT PDF</a>
+    <a href="#">COMPRESS PDF</a>
+    <a href="#">UNLOCK PDF</a>
+  </nav>
+</div>
+
+<div class="main">
+  <div class="stage" id="stage">
+    <div class="empty" id="empty">
+      <div>
+        <div class="ic">✂️</div>
+        <h2>ลากไฟล์ PDF มาวางที่นี่</h2>
+        <p>ตัดแยกหน้าในเครื่องคุณ 100% • ไฟล์ไม่ถูกส่งขึ้นเซิร์ฟเวอร์</p>
+        <button class="pickbtn" id="pick1">เลือกไฟล์ PDF</button>
+      </div>
+    </div>
+
+    <div class="fbar" id="fbar">
+      <div style="font-size:22px">📄</div>
+      <div class="nm" id="fName">—</div>
+      <div class="mt" id="fMeta">—</div>
+      <button id="chg">เปลี่ยนไฟล์</button>
+    </div>
+    <div id="memGuard"></div>
+
+    <div class="groups" id="groups"></div>
+  </div>
+
+  <aside class="side">
+    <h1>Split</h1>
+    <div class="body">
+
+      <div class="tabs" id="tabs">
+        <div class="tab sel" data-m="range">
+          <div class="tick">✓</div><div class="ti">▯-▯</div><div class="tl">Range</div>
+        </div>
+        <div class="tab" data-m="pages">
+          <div class="tick">✓</div><div class="ti">▯▤</div><div class="tl">Pages</div>
+        </div>
+      </div>
+
+      <!-- ===== โหมด RANGE ===== -->
+      <div id="paneRange">
+        <div class="sec">
+          <h3>Range mode:</h3>
+          <div class="seg" id="rmode">
+            <button class="sel" data-v="custom">Custom</button>
+            <button data-v="fixed">Fixed</button>
+          </div>
+        </div>
+
+        <div class="sec" id="customBox">
+          <div id="ranges"></div>
+          <button class="addr" id="addRange">＋ Add Range</button>
+        </div>
+
+        <div class="sec" id="fixedBox" style="display:none">
+          <h3>แยกทุก ๆ กี่หน้า</h3>
+          <input class="txtinp" type="number" id="fixedN" value="1" min="1" />
+          <div class="hint" id="fixedHint">จะได้ไฟล์ย่อยละ 1 หน้า</div>
+        </div>
+      </div>
+
+      <!-- ===== โหมด PAGES ===== -->
+      <div id="panePages" style="display:none">
+        <div class="sec">
+          <h3>Pages mode:</h3>
+          <div class="seg" id="pmode">
+            <button class="sel" data-v="all">แยกทุกหน้า</button>
+            <button data-v="select">เลือกหน้า</button>
+          </div>
+        </div>
+        <div class="sec" id="selBox" style="display:none">
+          <h3>ระบุหน้าที่ต้องการ</h3>
+          <input class="txtinp" id="pageStr" placeholder="เช่น 1,3,5-9,12" />
+          <div class="hint">ใช้ , คั่นหน้า และ - สำหรับช่วงหน้า เช่น 1,3,5-9</div>
+        </div>
+      </div>
+
+      <div class="sec" style="border-bottom:0">
+        <label class="chk">
+          <input type="checkbox" id="mergeAll" />
+          <span>รวมทุกช่วงเป็นไฟล์ PDF เดียว</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="foot">
+      <div class="result" id="result">
+        <b id="rName">output.zip</b>
+        <div class="st" id="rInfo"></div>
+        <a id="dl" download>⤓ ดาวน์โหลดไฟล์</a>
+      </div>
+      <div id="bar"><i id="barFill"></i></div>
+      <div id="msg"></div>
+      <button id="go" disabled>Split PDF <span>➜</span></button>
+    </div>
+  </aside>
+</div>
+
+  <!-- Tool Info & FAQ Section (High-Value Content for Users, SEO & AdSense) -->
+  <section class="tool-info-section" aria-label="ข้อมูลและคู่มือการใช้งาน">
+    <div class="tool-info-grid">
+      <div class="tool-info-card">
+        <h3>📖 วิธีใช้งาน แยกไฟล์ PDF ออนไลน์</h3>
+        <ol>
+        <li>เลือกไฟล์ PDF ที่ต้องการแยกหน้าเอกสาร</li>
+        <li>เลือกโหมดการแยก เช่น กำหนดช่วงหน้า (Range) หรือแยกทุกหน้าเป็นไฟล์เดี่ยว (Pages)</li>
+        <li>กดปุ่ม "Split PDF" เพื่อเริ่มการตัดแยกเอกสาร</li>
+        <li>ดาวน์โหลดไฟล์ที่แยกแล้วเป็นไฟล์ PDF หรือไฟล์ ZIP ที่รวมทุกหน้า</li>
+        </ol>
+      </div>
+      <div class="tool-info-card">
+        <h3>🛡️ ความเป็นส่วนตัว 100% ประมวลผลในเครื่อง</h3>
+        <p>แยกหน้าเอกสาร PDF ได้อย่างแม่นยำ เลือกดึงเฉพาะหน้าที่ต้องการหรือตัดแบ่งเอกสารเป็นชุดๆ ได้ทันทีโดยไม่ต้องส่งไฟล์ออกจากเครื่องของคุณ</p>
+        <p>เอกสารทั้งหมดของคุณจะถูกประมวลผลผ่าน WebAssembly ภายในหน่วยความจำของเว็บเบราว์เซอร์เท่านั้น ปราศจากการส่งข้อมูลขึ้นสู่เซิร์ฟเวอร์ภายนอก มั่นใจได้ในความปลอดภัยของข้อมูลความลับสูงสุด</p>
+      </div>
+    </div>
+
+    <div class="tool-faq-wrap">
+      <h2>❓ คำถามที่พบบ่อย (FAQ)</h2>
+    <div class="faq-item">
+      <h4>สามารถเลือกแยกเฉพาะบางหน้าได้หรือไม่?</h4>
+      <p>ได้ คุณสามารถระบุหมายเลขหน้า เช่น 1, 3, 5-9 เพื่อดึงเฉพาะหน้าที่ต้องการได้ทันที</p>
+    </div>
+    <div class="faq-item">
+      <h4>ไฟล์ที่ดาวน์โหลดมาจะเป็นรูปแบบใด?</h4>
+      <p>หากแยกหลายไฟล์ ระบบจะรวมเป็นไฟล์ ZIP ให้คุณดาวน์โหลดครั้งเดียวอย่างสะดวกสบาย</p>
+    </div>
+    <div class="faq-item">
+      <h4>มีความปลอดภัยในการประมวลผลเอกสารลับหรือไม่?</h4>
+      <p>ปลอดภัย 100% เพราะทุกกระบวนการคำนวณและตัดแยกไฟล์ทำงานในเบราว์เซอร์ของคุณเท่านั้น</p>
+    </div>
+    </div>
+  </section>
+
+  <div class="tool-foot-nav">
+    <a class="backlink" href="../">← กลับไปเลือกเครื่องมือ</a>
+  </div>
+
+
+<input type="file" id="picker" accept="application/pdf" hidden />
+
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+  '/vendor/pdf.worker.min.js';
+const { PDFDocument } = PDFLib;
+const $ = id => document.getElementById(id);
+
+/* ---------- state ---------- */
+let file = null, buf = null, pdfjsDoc = null, numPages = 0;
+let mode = 'range', rmode = 'custom', pmode = 'all';
+let ranges = [{ from:1, to:1 }];
+// Thumbnail cache แบบมีขอบเขต — ไฟล์หลายร้อยหน้าจะไม่กิน RAM จนแท็บพัง
+const THUMB_CACHE_LIMIT = 120;
+const thumbCache = new Map();
+let lastUrl = null;
+
+function cacheThumb(p, dataUrl){
+  thumbCache.set(p, dataUrl);
+  while (thumbCache.size > THUMB_CACHE_LIMIT){
+    thumbCache.delete(thumbCache.keys().next().value);
+  }
+}
+
+/* ---------- Memory Guard: ตรวจขนาดไฟล์เทียบ RAM ของเครื่อง ---------- */
+function checkMemory(){
+  const memory = window.PDFToolsMemory;
+  if (!memory || !file) return null;
+  const info = memory.estimate(file.size, { pageCount: numPages, tool: 'split' });
+  memory.banner(info, { anchor: $('fbar'), id: 'memGuard' });
+  return info;
+}
+
+/* ---------- 1) รับไฟล์: ลากวาง + คลิกเลือก ---------- */
+const stage = $('stage');
+$('pick1').onclick = e => { e.stopPropagation(); $('picker').click(); };
+$('chg').onclick   = () => $('picker').click();
+$('picker').onchange = e => { if (e.target.files[0]) loadFile(e.target.files[0]); $('picker').value=''; };
+
+['dragenter','dragover'].forEach(ev =>
+  stage.addEventListener(ev, e => { e.preventDefault(); stage.classList.add('over'); }));
+['dragleave','drop'].forEach(ev =>
+  stage.addEventListener(ev, e => { e.preventDefault(); stage.classList.remove('over'); }));
+stage.addEventListener('drop', e => {
+  const f = [...e.dataTransfer.files].find(x =>
+    x.type === 'application/pdf' || x.name.toLowerCase().endsWith('.pdf'));
+  f ? loadFile(f) : say('ไม่พบไฟล์ PDF ที่รองรับ','err');
+});
+window.addEventListener('dragover', e => e.preventDefault());
+window.addEventListener('drop',     e => e.preventDefault());
+// แปลแบนเนอร์ Memory Guard ใหม่เมื่อผู้ใช้สลับภาษา
+window.PDFi18n?.onChange?.(() => window.PDFToolsMemory?.refreshBanners());
+
+async function loadFile(f){
+  try{
+    say('กำลังอ่านไฟล์…');
+    file = f; buf = await f.arrayBuffer();
+    thumbCache.clear();
+    window.PDFToolsMemory?.clearBanner('memGuard');
+    pdfjsDoc = await pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
+    numPages = pdfjsDoc.numPages;
+
+    ranges = [{ from:1, to:numPages }];
+    $('fixedN').max = numPages;
+    $('pageStr').value = '';
+    $('empty').style.display = 'none';
+    $('fbar').style.display  = 'flex';
+    $('fName').textContent = f.name;
+    $('fMeta').textContent = `${numPages} หน้า • ${fmt(f.size)}`;
+    $('result').style.display = 'none'; releaseUrl();
+    drawRanges(); refresh(); say('');
+    checkMemory();
+  }catch(err){
+    say('✕ เปิดไฟล์ไม่ได้: ' + err.message + ' (ไฟล์อาจถูกล็อกด้วยรหัสผ่าน)','err');
+  }
+}
+
+/* ---------- 2) สลับโหมด ---------- */
+$('tabs').onclick = e => {
+  const t = e.target.closest('.tab'); if(!t) return;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('sel'));
+  t.classList.add('sel'); mode = t.dataset.m;
+  $('paneRange').style.display = mode==='range' ? 'block' : 'none';
+  $('panePages').style.display = mode==='pages' ? 'block' : 'none';
+  refresh();
+};
+$('rmode').onclick = e => {
+  const b = e.target.closest('button'); if(!b) return;
+  [...$('rmode').children].forEach(x=>x.classList.remove('sel'));
+  b.classList.add('sel'); rmode = b.dataset.v;
+  $('customBox').style.display = rmode==='custom' ? 'block' : 'none';
+  $('fixedBox').style.display  = rmode==='fixed'  ? 'block' : 'none';
+  refresh();
+};
+$('pmode').onclick = e => {
+  const b = e.target.closest('button'); if(!b) return;
+  [...$('pmode').children].forEach(x=>x.classList.remove('sel'));
+  b.classList.add('sel'); pmode = b.dataset.v;
+  $('selBox').style.display = pmode==='select' ? 'block' : 'none';
+  refresh();
+};
+$('fixedN').oninput  = refresh;
+$('pageStr').oninput = refresh;
+$('mergeAll').onchange = refresh;
+
+/* ---------- 3) UI ช่วงหน้าแบบ Custom ---------- */
+function drawRanges(){
+  const w = $('ranges'); w.innerHTML = '';
+  ranges.forEach((r,i) => {
+    const row = document.createElement('div');
+    row.innerHTML = `
+      <div class="rowline"><span class="lbl">Range ${i+1}</span></div>
+      <div class="rangebox">
+        <div class="inp"><span>from page</span>
+          <input type="number" min="1" max="${numPages||1}" value="${r.from}" data-i="${i}" data-k="from"></div>
+        <div class="inp"><span>to</span>
+          <input type="number" min="1" max="${numPages||1}" value="${r.to}" data-i="${i}" data-k="to"></div>
+        ${ranges.length>1 ? `<button class="del" data-del="${i}">✕</button>` : ''}
+      </div>`;
+    w.appendChild(row);
+  });
+}
+$('ranges').addEventListener('input', e => {
+  const t = e.target; if (t.tagName !== 'INPUT') return;
+  let v = parseInt(t.value || '1', 10);
+  if (isNaN(v)) return;
+  v = Math.min(Math.max(v,1), numPages || 1);
+  ranges[t.dataset.i][t.dataset.k] = v;
+  refresh();
+});
+$('ranges').addEventListener('click', e => {
+  const b = e.target.closest('[data-del]'); if(!b) return;
+  ranges.splice(+b.dataset.del, 1); drawRanges(); refresh();
+});
+$('addRange').onclick = () => {
+  const last = ranges[ranges.length-1];
+  const start = Math.min((last?.to || 0) + 1, numPages || 1);
+  ranges.push({ from:start, to:numPages || 1 });
+  drawRanges(); refresh();
+};
+
+/* ---------- 4) คำนวณกลุ่มผลลัพธ์ ---------- */
+function parsePageStr(s){
+  const set = new Set();
+  s.split(',').forEach(part => {
+    const p = part.trim(); if (!p) return;
+    const m = p.match(/^(\d+)\s*-\s*(\d+)$/);
+    if (m){
+      let a = +m[1], b = +m[2]; if (a > b) [a,b] = [b,a];
+      for (let i = a; i <= b; i++) if (i>=1 && i<=numPages) set.add(i);
+    } else if (/^\d+$/.test(p)){
+      const n = +p; if (n>=1 && n<=numPages) set.add(n);
+    }
+  });
+  return [...set].sort((a,b)=>a-b);
+}
+
+function computeGroups(){
+  if (!numPages) return [];
+  let g = [];
+  if (mode === 'range'){
+    if (rmode === 'custom'){
+      g = ranges.map((r,i) => {
+        let a = Math.min(r.from, r.to), b = Math.max(r.from, r.to);
+        const pages = []; for (let p=a; p<=b; p++) pages.push(p);
+        return { label:`Range ${i+1}`, pages };
+      }).filter(x => x.pages.length);
+    } else {
+      const n = Math.max(1, Math.min(parseInt($('fixedN').value||'1',10) || 1, numPages));
+      for (let s=1; s<=numPages; s+=n){
+        const pages = []; for (let p=s; p<Math.min(s+n, numPages+1); p++) pages.push(p);
+        g.push({ label:`Range ${g.length+1}`, pages });
+      }
+    }
+  } else {
+    if (pmode === 'all'){
+      for (let p=1; p<=numPages; p++) g.push({ label:`หน้า ${p}`, pages:[p] });
+    } else {
+      const list = parsePageStr($('pageStr').value);
+      g = list.map(p => ({ label:`หน้า ${p}`, pages:[p] }));
+    }
+  }
+  if ($('mergeAll').checked && g.length){
+    const all = [...new Set(g.flatMap(x => x.pages))].sort((a,b)=>a-b);
+    g = [{ label:'รวมทุกช่วง', pages:all }];
+  }
+  return g;
+}
+
+/* ---------- 5) พรีวิว ---------- */
+async function refresh(){
+  const g = computeGroups();
+  if (rmode === 'fixed')
+    $('fixedHint').textContent = numPages
+      ? `จะได้ ${g.length} ไฟล์ ไฟล์ละไม่เกิน ${$('fixedN').value||1} หน้า` : '';
+
+  const box = $('groups'); box.innerHTML = '';
+  const show = g.slice(0, 40);
+  show.forEach(grp => {
+    const first = grp.pages[0], last = grp.pages[grp.pages.length-1];
+    const el = document.createElement('div');
+    el.className = 'gp';
+    el.innerHTML = `<div class="gt">${grp.label}</div>
+      <div class="box">
+        ${pgHTML(first)}
+        ${grp.pages.length>1 ? `<div class="dots">•••</div>${pgHTML(last)}` : ''}
+      </div>
+      <div class="cnt">${grp.pages.length} หน้า</div>`;
+    box.appendChild(el);
+  });
+  if (g.length > show.length){
+    const more = document.createElement('div');
+    more.className = 'gp'; more.style.alignSelf='center';
+    more.innerHTML = `<div class="cnt">…และอีก ${g.length-show.length} ไฟล์</div>`;
+    box.appendChild(more);
+  }
+
+  $('go').disabled = !g.length;
+  $('go').innerHTML = `Split PDF${g.length?` (${g.length} ไฟล์)`:''} <span>➜</span>`;
+
+  for (const grp of show){
+    await paint(grp.pages[0]);
+    if (grp.pages.length>1) await paint(grp.pages[grp.pages.length-1]);
+  }
+}
+function pgHTML(p){
+  const c = thumbCache.get(p);
+  return `<div class="pg" data-p="${p}">
+    ${c ? `<img src="${c}" alt="ภาพตัวอย่างหน้า ${p}">` : `<div class="ph">…</div>`}<div class="n">${p}</div></div>`;
+}
+async function paint(p){
+  if (!thumbCache.has(p)) await makeThumb(p);
+  const src = thumbCache.get(p); if (!src) return;
+  document.querySelectorAll(`.pg[data-p="${p}"]`).forEach(el => {
+    if (!el.querySelector('img'))
+      el.querySelector('.ph').outerHTML = `<img src="${src}" alt="ภาพตัวอย่างหน้า ${p}">`;
+  });
+}
+async function makeThumb(p){
+  try{
+    const page = await pdfjsDoc.getPage(p);
+    const v1 = page.getViewport({ scale:1 });
+    const vp = page.getViewport({ scale: 190 / v1.height });
+    const cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.floor(vp.width));
+    cv.height = Math.max(1, Math.floor(vp.height));
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0,0,cv.width,cv.height);
+    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+    cacheThumb(p, cv.toDataURL('image/jpeg', 0.7));
+    cv.width = cv.height = 0;
+  }catch{ cacheThumb(p, ''); }
+}
+
+/* ---------- 6) ตัดไฟล์จริง ---------- */
+$('go').onclick = async () => {
+  const groups = computeGroups(); if (!groups.length) return;
+  $('go').disabled = true; $('result').style.display='none';
+  releaseUrl(); $('bar').style.display='block';
+
+  const base = file.name.replace(/\.pdf$/i,'');
+  try{
+    const loaded = await PDFToolsPdf.loadEditablePdf(buf, {
+      // ไฟล์เข้ารหัสต้องเรนเดอร์เป็นภาพทีละหน้า — แสดงความคืบหน้าและปล่อย RAM เป็นชุด
+      onPage: (done, total) => prog(done/total*0.6, `กำลังเตรียมไฟล์เข้ารหัส … หน้า ${done}/${total}`)
+    });
+    const src = loaded.document;
+    const outs = [];
+
+    for (let i = 0; i < groups.length; i++){
+      const g = groups[i];
+      prog(i/groups.length, `กำลังสร้างไฟล์ ${i+1}/${groups.length} …`);
+      const doc = await PDFDocument.create();
+      const copied = await doc.copyPages(src, g.pages.map(p => p-1));
+      copied.forEach(pg => doc.addPage(pg));
+      const bytes = await doc.save({ useObjectStreams:true });
+      const nm = groups.length === 1
+        ? `${base}_split.pdf`
+        : `${base}_${String(i+1).padStart(2,'0')}_p${g.pages[0]}-${g.pages[g.pages.length-1]}.pdf`;
+      outs.push({ nm, bytes });
+      await new Promise(r => setTimeout(r, 0));
+    }
+
+    let blob, name;
+    if (outs.length === 1){
+      blob = new Blob([outs[0].bytes], { type:'application/pdf' });
+      name = outs[0].nm;
+    } else {
+      prog(.95, 'กำลังบีบเป็นไฟล์ ZIP …');
+      const zip = new JSZip();
+      outs.forEach(o => zip.file(o.nm, o.bytes));
+      blob = await zip.generateAsync({ type:'blob', compression:'DEFLATE' });
+      name = `${base}_split_${outs.length}files.zip`;
+    }
+
+    lastUrl = URL.createObjectURL(blob);
+
+    $('rName').textContent = name;
+    $('rInfo').innerHTML =
+      `ได้ทั้งหมด <b>${outs.length}</b> ไฟล์ • จากต้นฉบับ ${numPages} หน้า<br>` +
+      `ขนาดผลลัพธ์: <b>${fmt(blob.size)}</b>` +
+      (loaded.rasterized ? '<br>เรนเดอร์ไฟล์เข้ารหัสเป็นภาพ ข้อความค้นหา/คัดลอกไม่ได้' : '');
+    $('dl').href = lastUrl; $('dl').download = name;
+    $('result').style.display = 'block';
+    prog(1, '✓ เสร็จแล้ว — กดปุ่มดาวน์โหลดไฟล์', 'ok');
+
+  }catch(err){
+    say('✕ แยกไฟล์ไม่สำเร็จ: ' + (window.PDFToolsMemory?.friendlyError(err) || err.message),'err');
+  }finally{
+    $('go').disabled = false;
+    setTimeout(()=>{ $('bar').style.display='none'; $('barFill').style.width='0'; }, 1800);
+  }
+};
+
+/* ---------- helper ---------- */
+function releaseUrl(){ if(lastUrl){ URL.revokeObjectURL(lastUrl); lastUrl=null; } }
+function prog(r,m,c=''){ $('barFill').style.width=(r*100)+'%'; say(m,c); }
+function say(m,c=''){ $('msg').className=c; $('msg').textContent=m; }
+function fmt(b){ return b<1048576 ? (b/1024).toFixed(0)+' KB' : (b/1048576).toFixed(2)+' MB'; }
+window.addEventListener('beforeunload', releaseUrl);
+drawRanges();
+</script>
+<script src="../i18n.js"></script>
+<script src="tool-i18n.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

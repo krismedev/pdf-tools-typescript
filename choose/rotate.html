@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="google-adsense-account" content="ca-pub-6820575619799201">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6820575619799201" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5F5F7">
+<title data-title-th="หมุนหน้า PDF ออนไลน์ ฟรี" data-title-en="Rotate PDF Pages Online — Free Tool">หมุนหน้า PDF ออนไลน์ ฟรี</title>
+<meta name="description" content="หมุนหน้าหรือทุกหน้าในไฟล์ PDF ตามเข็มหรือทวนเข็มนาฬิกา ประมวลผลในเบราว์เซอร์">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link rel="stylesheet" href="tool.css">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer onerror="this.onerror=null;this.src='/vendor/pdf-lib.min.js'"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer onerror="this.onerror=null;this.src='/vendor/pdf.min.js'"></script>
+<script src="../i18n.js"></script>
+<script src="tool-i18n.js"></script>
+<script src="memory-guard.js"></script>
+<script src="tool-page.js" defer></script>
+  <link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body data-tool="rotate">
+<header class="top"><a class="brand" href="../">PDF <i>Tools</i></a><nav class="nav" aria-label="เมนูหลัก"><a href="../">หน้าแรก</a><button class="menubtn" type="button" aria-label="เปิดเมนูเครื่องมือ">☰</button></nav></header>
+<main class="workspace">
+  <section class="intro"><span class="eyebrow">เครื่องมือ PDF</span><h1><span id="toolIcon"></span> <span id="pageTitle"></span></h1><p id="pageDescription"></p></section>
+  <section class="panel" aria-label="หมุนหน้า PDF">
+    <div class="dropzone" id="dropZone"><input id="fileInput" type="file" accept="application/pdf,.pdf" hidden><div><div class="dropicon" aria-hidden="true">📄</div><h2>วางไฟล์ PDF ที่นี่</h2><p>รองรับไฟล์ PDF ประมวลผลในเครื่องของคุณ</p><button class="btn" id="pickFile" type="button">เลือกไฟล์ PDF</button></div></div>
+    <div class="fileinfo" id="fileInfo" hidden><div><strong id="fileName"></strong><span id="fileSize"></span></div><button class="text-btn" id="removeFile" type="button">เอาไฟล์ออก</button></div>
+    <section class="page-selection" id="pageSelection" aria-label="เลือกหน้าที่ต้องการหมุน" hidden>
+      <div class="page-selection-head">
+        <div><h2>เลือกหน้าที่ต้องการหมุน</h2><p id="selectionCount" aria-live="polite">เลือกแล้ว 0 หน้า</p></div>
+        <div class="selection-actions"><button class="text-btn" id="selectAllPages" type="button">เลือกทั้งหมด</button><button class="text-btn" id="clearSelectedPages" type="button">ล้างที่เลือก</button></div>
+      </div>
+      <div class="page-thumbnails" id="pageThumbnails"></div>
+    </section>
+    <div class="options" id="options"></div>
+    <div class="actions"><button class="btn run" id="runButton" type="button" disabled>หมุนหน้า PDF</button><a class="download" id="downloadLink" hidden>ดาวน์โหลดผลลัพธ์</a></div>
+    <p class="status" id="status" role="status" aria-live="polite">เลือกไฟล์ PDF เพื่อเริ่มต้น</p>
+    <div class="privacy"><strong>เป็นส่วนตัว:</strong> ไฟล์ประมวลผลในเบราว์เซอร์ ไม่มีการอัปโหลด</div>
+  </section>
+
+  <!-- Tool Info & FAQ Section (High-Value Content for Users, SEO & AdSense) -->
+  <section class="tool-info-section" aria-label="ข้อมูลและคู่มือการใช้งาน">
+    <div class="tool-info-grid">
+      <div class="tool-info-card">
+        <h3>📖 วิธีใช้งาน หมุนหน้า PDF ออนไลน์</h3>
+        <ol>
+        <li>เลือกไฟล์ PDF ที่มีหน้าเอกสารกลับหัวหรือวางแนวนอนไม่ถูกต้อง</li>
+        <li>เลือกหน้าที่ต้องการหมุน หรือเลือกหมุนทุกหน้าในเอกสาร</li>
+        <li>กดปุ่มหมุนตามเข็มนาฬิกา (90°) หมุนกลับหัว (180°) หรือหมุนทวนเข็มนาฬิกา</li>
+        <li>กดบันทึกและดาวน์โหลดไฟล์ PDF ในทิศทางที่ถูกต้องสมบูรณ์</li>
+        </ol>
+      </div>
+      <div class="tool-info-card">
+        <h3>🛡️ ความเป็นส่วนตัว 100% ประมวลผลในเครื่อง</h3>
+        <p>แก้ไขทิศทางการวางหน้าของเอกสาร PDF ได้สะดวกรวดเร็ว หมุนหน้าเอกสารสแกนที่เอียงหรือกลับหัวให้ตรงตำแหน่งพร้อมอ่านและพิมพ์</p>
+        <p>เอกสารทั้งหมดของคุณจะถูกประมวลผลผ่าน WebAssembly ภายในหน่วยความจำของเว็บเบราว์เซอร์เท่านั้น ปราศจากการส่งข้อมูลขึ้นสู่เซิร์ฟเวอร์ภายนอก มั่นใจได้ในความปลอดภัยของข้อมูลความลับสูงสุด</p>
+      </div>
+    </div>
+
+    <div class="tool-faq-wrap">
+      <h2>❓ คำถามที่พบบ่อย (FAQ)</h2>
+    <div class="faq-item">
+      <h4>สามารถเลือกหมุนเฉพาะบางหน้าที่กลับหัวได้หรือไม่?</h4>
+      <p>ได้ คุณสามารถเลือกเฉพาะหน้าที่ต้องการหมุน หรือเลือกหมุนทุกหน้าพร้อมกันได้ตามสะดวก</p>
+    </div>
+    <div class="faq-item">
+      <h4>หลังจากหมุนแล้ว ขนาดไฟล์จะเพิ่มขึ้นหรือไม่?</h4>
+      <p>ขนาดไฟล์จะใกล้เคียงเดิม เพราะเป็นการปรับเปลี่ยนเมตริกซ์การแสดงผลของหน้าเอกสารโดยตรง</p>
+    </div>
+    <div class="faq-item">
+      <h4>ทิศทางการหมุนจะถูกบันทึกถาวรหรือไม่?</h4>
+      <p>เมื่อดาวน์โหลดไฟล์ใหม่ ทิศทางของหน้าเอกสารจะถูกบันทึกอย่างถาวร เปิดดูบนอุปกรณ์ใดก็ถูกต้อง</p>
+    </div>
+    </div>
+  </section>
+
+  <div class="tool-foot-nav">
+    <a class="backlink" href="../">← กลับไปเลือกเครื่องมือ</a>
+  </div>
+</main>
+<script src="menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="google-adsense-account" content="ca-pub-6820575619799201">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6820575619799201" crossorigin="anonymous"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-title-th="เปรียบเทียบ PDF ออนไลน์ ฟรี — ตรวจสอบความแตกต่างระหว่างเอกสารสองไฟล์ | krismekriss" data-title-en="Compare PDF Files Online — Free Tool">เปรียบเทียบ PDF ออนไลน์ ฟรี — ตรวจสอบความแตกต่างระหว่างเอกสารสองไฟล์ | krismekriss</title>
+<meta name="description" content="เปรียบเทียบความแตกต่างระหว่างไฟล์ PDF 2 ฉบับ ไฮไลต์ข้อความและจุดที่แก้ไขแบบหน้าต่อหน้า แสดงผลชัดเจน รวดเร็ว ปลอดภัย">
+<meta name="keywords" content="เปรียบเทียบ pdf, compare pdf, เช็คความต่างเอกสาร pdf, ตรวจสอบไฟล์ pdf, เทียบไฟล์ pdf">
+<meta name="robots" content="index, follow">
+<meta name="author" content="krismekriss">
+<meta name="theme-color" content="#167d78">
+<meta property="og:type" content="website">
+<meta property="og:title" content="เปรียบเทียบ PDF ออนไลน์ ฟรี — ตรวจสอบความแตกต่างระหว่างเอกสารสองไฟล์">
+<meta property="og:description" content="เปรียบเทียบความแตกต่างระหว่างไฟล์ PDF 2 ฉบับ ไฮไลต์ข้อความและจุดที่แก้ไขแบบหน้าต่อหน้า แสดงผลชัดเจน รวดเร็ว ปลอดภัย">
+<meta property="og:locale" content="th_TH">
+<meta property="og:site_name" content="krismekriss PDF Tools">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="เปรียบเทียบ PDF ออนไลน์ ฟรี — ตรวจสอบความแตกต่างระหว่างเอกสารสองไฟล์">
+<meta name="twitter:description" content="เปรียบเทียบความแตกต่างระหว่างไฟล์ PDF 2 ฉบับ ไฮไลต์ข้อความและจุดที่แก้ไขแบบหน้าต่อหน้า แสดงผลชัดเจน รวดเร็ว ปลอดภัย">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "เปรียบเทียบ PDF ออนไลน์ (PDF Compare)",
+  "description": "ตรวจสอบความแตกต่างระหว่างเอกสาร PDF สองไฟล์แบบเคียงข้างกันและไฮไลต์ความต่าง",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "THB"
+  }
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+:root {
+  --primary: #0071E3;
+  --primary-hover: #0076DF;
+  --bg: #F5F5F7;
+  --surface: #FFFFFF;
+  --surface-alt: #F5F5F7;
+  --ink: #1D1D1F;
+  --ink-secondary: #424245;
+  --sub: #6E6E73;
+  --muted: #86868B;
+  --line: #D2D2D7;
+  --line-subtle: #E5E5EA;
+  --line-translucent: rgba(0, 0, 0, 0.16);
+  --red: #FF3B30;
+  --red-dark: #D70015;
+  --green: #34C759;
+  --radius-card: 20px;
+  --radius-pill: 980px;
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.07), 0 2px 6px rgba(0, 0, 0, 0.03);
+  --blue: #0071E3;
+  --blue-soft: rgba(0, 113, 227, 0.08);
+  --navy: #1D1D1F;
+  --pink-bg: #FFEBEA;
+  --pink-txt: #D70015;
+  --green-bg: #E8F8EE;
+  --green-txt: #1E7E34;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 8% 12%,rgba(255,255,255,.9),transparent 28%),radial-gradient(circle at 92% 8%,rgba(170,226,220,.78),transparent 30%),radial-gradient(circle at 82% 92%,rgba(192,185,238,.58),transparent 34%),linear-gradient(135deg,#dceceb 0%,#e9e6f2 48%,#d8e9e4 100%);color:var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Noto Sans Thai", system-ui, sans-serif;height:100vh;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.3) 42%,transparent 62%);transform:translateX(-100%);animation:light-sweep 12s ease-in-out infinite;z-index:10}
+@keyframes light-sweep{0%,35%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;}}
+
+.top {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  background: rgba(250, 250, 252, 0.88);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+.backhome,.menubtn{width:34px;height:34px;border:0;border-radius:10px;display:grid;place-items:center;color:var(--navy);background:rgba(255,255,255,.48);cursor:pointer;text-decoration:none;transition:background .2s ease,transform .2s ease}
+.backhome:hover,.menubtn:hover{background:rgba(219,255,247,.7);transform:translateY(-1px)}
+.backhome svg{width:18px;height:18px}
+.logo {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.logo i { color: var(--primary); font-style: normal; font-weight: 400; }
+.logo i{color:#e1262f;font-style:normal;margin:0 2px}
+.menubtn{margin-left:auto}
+.menubtn svg{width:18px;height:18px}
+.nav{display:flex;gap:34px;font-size:15px;font-weight:600}
+.nav a{text-decoration:none;color:inherit;cursor:pointer}
+.nav a.active,.nav a:hover{color:var(--red)}
+
+.main{display:flex;height:calc(100vh - 72px);gap:14px;padding:14px}
+.stage{flex:1;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.62);border-radius:24px;position:relative;display:flex;flex-direction:column;min-width:0;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden}
+.side{width:430px;background:rgba(255,255,255,.54);border:1px solid rgba(255,255,255,.76);border-radius:24px;display:flex;flex-direction:column;box-shadow:0 18px 42px rgba(43,87,89,.14),inset 0 1px 0 rgba(255,255,255,.82);backdrop-filter:blur(22px) saturate(130%);-webkit-backdrop-filter:blur(22px) saturate(130%);overflow:hidden}
+
+/* ---- drop stage ---- */
+.dropgrid{flex:1;display:flex;gap:24px;padding:32px;overflow:auto}
+.dropcol{flex:1;display:flex;flex-direction:column;min-width:240px}
+#slotOld, #slotNew{flex:1;display:flex;flex-direction:column}
+.dropcol .label{font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:10px;
+  text-transform:uppercase;letter-spacing:.5px}
+.dropzone{flex:1;border:2px dashed rgba(0,113,227,.35);border-radius:18px;background:rgba(255,255,255,.5);
+  display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;transition:.15s}
+.dropzone:hover{border-color:var(--primary);background:rgba(255,255,255,.8)}
+.dropzone.over{border-color:var(--primary);background:#f0f7ff}
+.dropzone .ic{font-size:52px;margin-bottom:14px}
+.dropzone h3{margin:0 0 8px;font-size:17px}
+.dropzone p{margin:0 0 18px;color:var(--sub);font-size:13px;line-height:1.6}
+.pickbtn{background:var(--primary);color:#fff;border:0;border-radius:12px;padding:12px 24px;
+  font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;transition:background .15s}
+.pickbtn:hover{background:var(--primary-hover)}
+
+.filecard{flex:1;background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.78);border-radius:18px;padding:18px;
+  display:flex;flex-direction:column;position:relative;box-shadow:0 10px 24px rgba(43,87,89,.1),inset 0 1px 0 rgba(255,255,255,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.filecard .x{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;
+  background:#fff;border:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.12);
+  cursor:pointer;font-size:14px;color:var(--sub);z-index:2}
+.filecard .x:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.filecard .art{flex:1;display:grid;place-items:center;border:1px solid var(--line);
+  border-radius:10px;background:rgba(255,255,255,.45);overflow:hidden;min-height:0}
+.filecard .art canvas{max-width:100%;max-height:100%;display:block}
+.filecard .fn{margin-top:12px;font-size:13.5px;font-weight:600;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.filecard .meta{margin-top:4px;font-size:12.5px;color:var(--sub)}
+
+/* ---- view stage ---- */
+.viewbar{height:56px;min-height:56px;border-bottom:1px solid var(--line);display:flex;
+  align-items:center;gap:10px;padding:0 18px;background:rgba(255,255,255,.4);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.viewbar .grow{flex:1}
+.viewbar .grp{display:flex;align-items:center;gap:4px;border:1px solid var(--line);
+  border-radius:11px;padding:4px;background:rgba(255,255,255,.4)}
+.viewbar button.tool{background:none;border:0;width:34px;height:34px;border-radius:8px;
+  cursor:pointer;font-size:16px;color:var(--sub);display:grid;place-items:center}
+.viewbar button.tool:hover{background:var(--bg);color:var(--ink)}
+.viewbar button.tool.active{background:var(--blue-soft);color:var(--blue)}
+.viewbar .zoomlabel{font-size:13px;color:var(--sub);width:46px;text-align:center}
+.viewbar .sep{width:1px;height:26px;background:var(--line)}
+.viewbar .titlebtn{font-size:13.5px;font-weight:700;color:var(--sub);background:none;border:0;
+  cursor:pointer;padding:8px 10px;border-radius:8px;display:flex;align-items:center;gap:6px}
+.viewbar .titlebtn:hover{background:var(--bg);color:var(--ink)}
+
+.panes{flex:1;display:flex;overflow:hidden;position:relative}
+.pane{flex:1;overflow:auto;position:relative;background:rgba(255,255,255,.2)}
+.pane+.pane{border-left:1px solid var(--line)}
+.panehead{position:sticky;top:0;z-index:3;background:rgba(255,255,255,.64);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);padding:9px 16px;font-size:12.5px;font-weight:700;
+  color:var(--sub);display:flex;justify-content:space-between;gap:10px}
+.panehead b{color:var(--ink);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panebody{padding:22px 0 60px}
+.pagewrap{position:relative;margin:0 auto 22px;box-shadow:0 14px 30px rgba(43,87,89,.16),inset 0 1px 0 rgba(255,255,255,.9);
+  background:rgba(255,255,255,.76);border:1px solid rgba(255,255,255,.82);border-radius:9px;overflow:hidden;width:fit-content}
+.pagewrap canvas{display:block}
+.hllayer{position:absolute;inset:0;pointer-events:none}
+.hl{position:absolute;border-radius:2px}
+.hl.del{background:rgba(229,50,45,.30);outline:1px solid rgba(200,40,35,.55)}
+.hl.add{background:rgba(18,161,80,.26);outline:1px solid rgba(15,140,70,.55)}
+.pagenote{text-align:center;font-size:12.5px;color:var(--sub);padding:40px 20px}
+
+/* content overlay mode */
+.overlaypane{flex:1;overflow:auto;background:var(--bg);display:none}
+.overlaypane .panebody{padding:22px 0 60px}
+.overlay-legend{position:sticky;top:0;z-index:3;background:rgba(255,255,255,.94);
+  border-bottom:1px solid var(--line);padding:9px 16px;font-size:12.5px;color:var(--sub);
+  display:flex;gap:18px;align-items:center}
+.overlay-legend b{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+/* ---- sidebar ---- */
+.side h1{margin:0;padding:24px 28px;font-size:24px;font-weight:700;text-align:center;
+  border-bottom:1px solid var(--line);color:var(--ink)}
+.side .body{flex:1;overflow:auto;padding:22px 26px}
+.tip{background:rgba(0,113,227,0.06);border:1px solid rgba(0,113,227,0.18);border-radius:14px;padding:14px 16px;color:#004a99;
+  font-size:13.5px;line-height:1.65;display:flex;gap:10px;margin-bottom:20px}
+.warn{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:12px 14px;
+  color:#7c4a03;font-size:12.5px;line-height:1.6;margin-top:16px}
+
+.modes{display:flex;gap:12px;margin-bottom:16px}
+.modebtn{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:16px 8px;
+  text-align:center;cursor:pointer;background:rgba(255,255,255,.44);box-shadow:0 6px 14px rgba(43,87,89,.06);transition:all .15s ease}
+.modebtn .ic{font-size:24px;margin-bottom:8px;display:block}
+.modebtn .lb{font-size:13px;font-weight:700}
+.modebtn.active{border-color:var(--primary);background:rgba(0,113,227,0.08);box-shadow:0 8px 18px rgba(0,113,227,.12)}
+.modebtn.active .lb{color:var(--primary)}
+.modebtn:hover:not(.active){border-color:#c3c9d4}
+
+.modedesc{background:rgba(0,113,227,0.06);border:1px solid rgba(0,113,227,0.18);border-radius:13px;padding:13px 15px;color:#004a99;
+  font-size:13.5px;line-height:1.6;margin-bottom:18px}
+
+.searchwrap{position:relative;margin-bottom:18px}
+.searchwrap input{width:100%;border:1px solid var(--line);border-radius:11px;
+  padding:12px 14px 12px 38px;font:inherit;font-size:14px;outline:0;background:rgba(255,255,255,.58)}
+.searchwrap input:focus{border-color:var(--red)}
+.searchwrap .sic{position:absolute;left:12px;top:50%;transform:translateY(-50%);
+  color:var(--sub);font-size:14px}
+
+.crhead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.crhead h3{margin:0;font-size:15.5px;font-weight:700}
+.ptitle{font-size:12.5px;font-weight:700;color:var(--sub);margin:18px 0 8px;
+  text-transform:uppercase;letter-spacing:.4px}
+.ptitle:first-child{margin-top:0}
+.editcard{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;background:rgba(255,255,255,.36);box-shadow:0 6px 14px rgba(43,87,89,.06);
+  cursor:pointer;transition:.12s}
+.editcard:hover{border-color:#c3c9d4;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.editcard .lbl{font-size:10.5px;font-weight:700;color:var(--sub);letter-spacing:.4px;
+  padding:9px 12px 0;text-transform:uppercase}
+.editcard .row{display:flex;align-items:flex-start;justify-content:space-between;
+  gap:10px;padding:7px 12px 11px;font-size:14px;line-height:1.45}
+.editcard .row.old{background:var(--pink-bg)}
+.editcard .row.new{background:var(--green-bg)}
+.editcard .row .val{word-break:break-word;flex:1}
+.editcard .row.old .val{color:var(--pink-txt);text-decoration:line-through}
+.editcard .row.new .val{color:var(--green-txt)}
+.editcard .row .delta{font-weight:700;font-size:12.5px;white-space:nowrap;margin-top:1px}
+.editcard .row.old .delta{color:var(--red)}
+.editcard .row.new .delta{color:var(--green)}
+.emptyreport{text-align:center;color:var(--sub);font-size:13.5px;padding:30px 10px}
+
+.foot{padding:18px 26px 24px;border-top:1px solid var(--line);background:rgba(255,255,255,.22)}
+#msg{font-size:13px;color:var(--sub);min-height:18px;margin-bottom:10px}
+#msg.err{color:var(--red)} #msg.ok{color:var(--green)}
+#dlbtn{width:100%;background:var(--primary);color:#fff;border:0;border-radius:14px;padding:16px;
+  font:inherit;font-size:16px;font-weight:600;cursor:pointer;display:flex;
+  align-items:center;justify-content:center;gap:10px;transition:background .15s}
+#dlbtn:hover:not(:disabled){background:var(--primary-hover)}
+#dlbtn:disabled{background:#E5E5EA!important;color:#86868B!important;border-color:#E5E5EA!important;cursor:not-allowed!important}
+
+input[type=file]{display:none}
+
+@media(max-width:1000px){
+  body{overflow:auto;height:auto}.main{flex-direction:column;height:auto}
+  .side{width:100%;border-left:0;border-top:1px solid var(--line)}
+  .stage{min-height:60vh}.nav{display:none}
+  .dropgrid{flex-direction:column}
+  .panes{flex-direction:column}
+  .pane+.pane{border-left:0;border-top:1px solid var(--line)}
+}
+/* ---------- Google Material Symbols Icons ---------- */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: 400;
+  font-style: normal;
+  font-size: 24px;
+  display: inline-block;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  vertical-align: middle;
+}
+.material-icon { font-size: 20px; vertical-align: middle; }
+.material-icon.md  { font-size: 24px; }
+.material-icon.lg  { font-size: 32px; }
+.material-icon.xl  { font-size: 48px; }
+.material-icon.bold { font-weight: 700; }
+.material-icon.filled { font-variation-settings: 'FILL' 1; }
+</style>
+  <link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+
+<div class="top">
+  <a class="backhome" href="../index.html" title="กลับไปหน้าเลือกเครื่องมือ" aria-label="กลับไปหน้าเลือกเครื่องมือ">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7M8 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <div class="logo">PDF<i>♥</i>Kitstop</div>
+  <button class="menubtn" type="button" title="เมนู" aria-label="เมนู">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/></svg>
+  </button>
+</div>
+
+<div class="main">
+  <div class="stage" id="stage">
+
+    <!-- ============ DROP STAGE ============ -->
+    <div class="dropgrid" id="dropStage">
+      <div class="dropcol">
+        <div class="label">ไฟล์ต้นฉบับ (เดิม)</div>
+        <div id="slotOld"></div>
+      </div>
+      <div class="dropcol">
+        <div class="label">ไฟล์ที่แก้ไข (ใหม่)</div>
+        <div id="slotNew"></div>
+      </div>
+    </div>
+
+    <!-- ============ VIEW STAGE ============ -->
+    <div class="viewbar" id="viewbar" style="display:none">
+      <button class="tool active" id="syncBtn" title="เลื่อนหน้าจอพร้อมกัน">⇅</button>
+      <div class="sep"></div>
+      <div class="grp">
+        <button class="tool" id="zoomOut" title="ย่อ">−</button>
+        <span class="zoomlabel" id="zoomLabel">100%</span>
+        <button class="tool" id="zoomIn" title="ขยาย">+</button>
+      </div>
+      <div class="sep"></div>
+      <button class="titlebtn" id="swapBtn" title="สลับไฟล์เดิม/ใหม่">⇄ สลับไฟล์</button>
+      <div class="grow"></div>
+      <button class="titlebtn" id="resetBtn" title="เริ่มใหม่">🗑 เริ่มใหม่</button>
+    </div>
+
+    <div class="panes" id="panes" style="display:none">
+      <div class="pane" id="paneOldWrap">
+        <div class="panehead"><span>เดิม</span><b id="labelOld">—</b></div>
+        <div class="panebody" id="paneOld"></div>
+      </div>
+      <div class="pane" id="paneNewWrap">
+        <div class="panehead"><span>ใหม่</span><b id="labelNew">—</b></div>
+        <div class="panebody" id="paneNew"></div>
+      </div>
+    </div>
+
+    <div class="overlaypane" id="overlayPaneWrap">
+      <div class="overlay-legend">
+        <span><i class="sw" style="background:rgba(229,50,45,.55)"></i> จุดที่แตกต่าง</span>
+        <b id="overlayLabel">เปรียบเทียบภาพซ้อนทับ</b>
+      </div>
+      <div class="panebody" id="overlayPane"></div>
+    </div>
+
+  </div>
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="side">
+    <h1>Compare PDF</h1>
+    <div class="body">
+
+      <div class="modes">
+        <div class="modebtn active" id="modeSemantic">
+          <span class="ic">📝</span><span class="lb">Semantic Text</span>
+        </div>
+        <div class="modebtn" id="modeOverlay">
+          <span class="ic">🗂️</span><span class="lb">Content Overlay</span>
+        </div>
+      </div>
+
+      <div class="modedesc" id="modedesc">เปรียบเทียบการเปลี่ยนแปลงของข้อความระหว่างไฟล์ PDF สองไฟล์ พร้อมไฮไลต์ตำแหน่งที่เปลี่ยนบนหน้าเอกสารจริง</div>
+
+      <div id="preCompareTip" class="tip">ℹ️ ลากไฟล์ PDF สองไฟล์วางในช่องซ้าย-ขวา (หรือกดเลือกไฟล์) ระบบจะประมวลผลทั้งหมดในเบราว์เซอร์ของคุณ ไม่มีการอัปโหลดไฟล์ขึ้นเซิร์ฟเวอร์</div>
+
+      <div id="reportArea" style="display:none">
+        <div class="searchwrap">
+          <span class="sic">🔎</span>
+          <input type="text" id="searchInput" placeholder="ค้นหาข้อความในผลเปรียบเทียบ" autocomplete="off">
+        </div>
+
+        <div class="crhead">
+          <h3>Change report (<span id="changeCount">0</span>)</h3>
+        </div>
+        <div id="changeList"></div>
+      </div>
+
+      <div class="warn">⚠️ การเปรียบเทียบจะจับคู่ไฟล์ทีละหน้า (หน้าที่ 1 กับ 1, 2 กับ 2, …) เหมาะกับเอกสารที่มีโครงสร้างหน้าใกล้เคียงกัน เช่น ใบแจ้งยอด สัญญา หรือรายงานฉบับแก้ไข</div>
+    </div>
+
+    <div class="foot">
+      <div id="msg"></div>
+      <button id="dlbtn" disabled>⤓ Download report</button>
+    </div>
+  </aside>
+</div>
+
+  <!-- Tool Info & FAQ Section (High-Value Content for Users, SEO & AdSense) -->
+  <section class="tool-info-section" aria-label="ข้อมูลและคู่มือการใช้งาน">
+    <div class="tool-info-grid">
+      <div class="tool-info-card">
+        <h3>📖 วิธีใช้งาน เปรียบเทียบเอกสาร PDF</h3>
+        <ol>
+        <li>เลือกไฟล์ PDF ไฟล์ที่ 1 (เอกสารต้นฉบับ)</li>
+        <li>เลือกไฟล์ PDF ไฟล์ที่ 2 (เอกสารฉบับแก้ไข)</li>
+        <li>ระบบจะทำการตรวจจับและไฮไลต์จุดที่แตกต่างระหว่างสองไฟล์</li>
+        <li>ตรวจสอบจุดแก้ไข ข้อความที่ถูกตัดออก หรือเนื้อหาที่เพิ่มเข้ามา</li>
+        </ol>
+      </div>
+      <div class="tool-info-card">
+        <h3>🛡️ ความเป็นส่วนตัว 100% ประมวลผลในเครื่อง</h3>
+        <p>ตรวจสอบความแตกต่างระหว่างร่างเอกสาร สัญญา หรือไฟล์แก้ไขสองเวอร์ชัน เพื่อค้นหาจุดเปลี่ยนแปลงได้อย่างแม่นยำ ไม่พลาดทุกรายละเอียดสำคัญ</p>
+        <p>เอกสารทั้งหมดของคุณจะถูกประมวลผลผ่าน WebAssembly ภายในหน่วยความจำของเว็บเบราว์เซอร์เท่านั้น ปราศจากการส่งข้อมูลขึ้นสู่เซิร์ฟเวอร์ภายนอก มั่นใจได้ในความปลอดภัยของข้อมูลความลับสูงสุด</p>
+      </div>
+    </div>
+
+    <div class="tool-faq-wrap">
+      <h2>❓ คำถามที่พบบ่อย (FAQ)</h2>
+    <div class="faq-item">
+      <h4>ระบบตรวจจับความแตกต่างประเภทใดบ้าง?</h4>
+      <p>สามารถตรวจจับความเปลี่ยนแปลงของตัวอักษร ข้อความ โครงสร้าง และองค์ประกอบภาพในแต่ละหน้า</p>
+    </div>
+    <div class="faq-item">
+      <h4>เหมาะสำหรับการตรวจสอบเอกสารประเภทใด?</h4>
+      <p>เหมาะอย่างยิ่งสำหรับร่างสัญญา ข้อตกลงทางกฎหมาย เอกสารราชการ และงานวิจัย</p>
+    </div>
+    <div class="faq-item">
+      <h4>เอกสารทั้งสองไฟล์ปลอดภัยหรือไม่?</h4>
+      <p>การเปรียบเทียบทำงานบนหน่วยความจำของเบราว์เซอร์ ปลอดภัยและเป็นความลับ 100%</p>
+    </div>
+    </div>
+  </section>
+
+  <div class="tool-foot-nav">
+    <a class="backlink" href="../">← กลับไปเลือกเครื่องมือ</a>
+  </div>
+
+
+<input type="file" id="pickerOld" accept="application/pdf" />
+<input type="file" id="pickerNew" accept="application/pdf" />
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* ---------------- state ---------------- */
+// state.old / state.new : { file, doc, pages:[{num,page,lines,canvas,hlLayer}] }
+const state = { old:null, new:null, changes:[], mode:'semantic' };
+let zoom = 1.15;
+let syncOn = true, syncing = false;
+let overlayBuilt = false;
+
+/* ---------------- drop zone / picking ---------------- */
+function dropzoneHtml(side){
+  const label = side==='old' ? 'วางไฟล์ PDF ต้นฉบับ' : 'วางไฟล์ PDF ที่แก้ไขแล้ว';
+  return `<div class="dropzone" data-side="${side}">
+    <div>
+      <div class="ic">📄</div>
+      <h3>${label}</h3>
+      <p>ลากไฟล์มาวาง หรือกดปุ่มด้านล่าง<br>ไม่มีการอัปโหลดขึ้นเซิร์ฟเวอร์</p>
+      <button class="pickbtn" data-pick="${side}">เลือกไฟล์ PDF</button>
+    </div>
+  </div>`;
+}
+function wireDropzone(side){
+  const slot = $(side==='old' ? 'slotOld' : 'slotNew');
+  const zone = slot.querySelector('.dropzone');
+  if (!zone) return;
+  zone.addEventListener('click', () => {
+    pickFile(side);
+  });
+  ['dragenter','dragover'].forEach(ev =>
+    zone.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); zone.classList.add('over'); }));
+  ['dragleave'].forEach(ev =>
+    zone.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); zone.classList.remove('over'); }));
+  zone.addEventListener('drop', e => {
+    e.preventDefault(); e.stopPropagation(); zone.classList.remove('over');
+    const f = [...e.dataTransfer.files].find(f => f.type==='application/pdf' || f.name.toLowerCase().endsWith('.pdf'));
+    if (f) loadFile(side, f); else say('ไม่พบไฟล์ PDF ในสิ่งที่วาง','err');
+  });
+}
+window.addEventListener('dragover', e => e.preventDefault());
+window.addEventListener('drop', e => e.preventDefault());
+
+function pickFile(side){ (side==='old' ? $('pickerOld') : $('pickerNew')).click(); }
+$('pickerOld').onchange = e => { if (e.target.files[0]) loadFile('old', e.target.files[0]); e.target.value=''; };
+$('pickerNew').onchange = e => { if (e.target.files[0]) loadFile('new', e.target.files[0]); e.target.value=''; };
+
+/* ---------------- loading & text extraction ---------------- */
+async function loadFile(side, file){
+  if (typeof pdfjsLib === 'undefined'){
+    say('ไลบรารี PDF.js ยังโหลดไม่เสร็จ (หรือถูกบล็อก) กรุณารอสักครู่แล้วลองใหม่ หรือรีเฟรชหน้า','err');
+    return;
+  }
+  say('กำลังอ่านไฟล์ ' + file.name + ' …');
+  const slot = $(side==='old' ? 'slotOld' : 'slotNew');
+  slot.innerHTML = `<div class="filecard"><div class="art"><div style="color:#98a2b3;font-size:13px">กำลังโหลด…</div></div>
+    <div class="fn">${escapeHtml(file.name)}</div><div class="meta">กำลังตรวจสอบไฟล์</div></div>`;
+
+  const buf = await file.arrayBuffer();
+  let doc = null, pw = '';
+  for (let attempt = 0; attempt < 4; attempt++){
+    try{
+      doc = await pdfjsLib.getDocument({ data: buf.slice(0), password: pw }).promise;
+      break;
+    }catch(err){
+      if (err && err.name === 'PasswordException'){
+        pw = window.prompt(`ไฟล์ "${file.name}" มีรหัสผ่านป้องกัน กรุณากรอกรหัสผ่าน:`);
+        if (pw === null || pw === ''){ resetSlot(side); say('ยกเลิกการเปิดไฟล์ที่มีรหัสผ่าน','err'); return; }
+        continue;
+      }
+      resetSlot(side); say('ไม่สามารถอ่านไฟล์นี้เป็น PDF ได้','err'); return;
+    }
+  }
+  if (!doc){ resetSlot(side); say('กรอกรหัสผ่านไม่ถูกต้องหลายครั้งเกินไป','err'); return; }
+
+  const pages = [];
+  for (let p = 1; p <= doc.numPages; p++){
+    const page = await doc.getPage(p);
+    const tc = await page.getTextContent();
+    const lines = extractLines(tc);
+    pages.push({ num:p, page, lines, canvas:null, hlLayer:null });
+  }
+  state[side] = { file, doc, pages };
+
+  // thumbnail
+  const thumbPage = pages[0].page;
+  const v1 = thumbPage.getViewport({ scale: 1 });
+  const vp = thumbPage.getViewport({ scale: Math.min(220 / v1.height, 220 / v1.width * (v1.height/v1.width)) });
+  const vp2 = thumbPage.getViewport({ scale: 220 / v1.height });
+  const cv = document.createElement('canvas');
+  cv.width = Math.max(1, Math.floor(vp2.width)); cv.height = Math.max(1, Math.floor(vp2.height));
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0,0,cv.width,cv.height);
+  await thumbPage.render({ canvasContext: ctx, viewport: vp2 }).promise;
+
+  slot.innerHTML = `<div class="filecard">
+      <button class="x" data-remove="${side}">✕</button>
+      <div class="art"></div>
+      <div class="fn" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</div>
+      <div class="meta">${doc.numPages} หน้า • ${fmtSize(file.size)}</div>
+    </div>`;
+  slot.querySelector('.art').appendChild(cv);
+  slot.querySelector('[data-remove]').onclick = (e) => {
+    e.stopPropagation();
+    state[side] = null;
+    slot.innerHTML = dropzoneHtml(side);
+    wireDropzone(side);
+    $('dropStage').style.display = 'flex';
+    $('viewbar').style.display = 'none';
+    $('panes').style.display = 'none';
+    $('overlayPaneWrap').style.display = 'none';
+    $('reportArea').style.display = 'none';
+    $('preCompareTip').style.display = 'flex';
+    $('dlbtn').disabled = true;
+    say('');
+  };
+
+  say('');
+  if (state.old && state.new) await startCompareView();
+}
+function resetSlot(side){
+  const slot = $(side==='old' ? 'slotOld' : 'slotNew');
+  slot.innerHTML = dropzoneHtml(side); wireDropzone(side);
+}
+
+/* ---------------- extract lines with position ---------------- */
+function extractLines(textContent){
+  const items = textContent.items.filter(it => it.str && it.str.trim().length);
+  const arr = items.map(it => {
+    const fh = Math.hypot(it.transform[2], it.transform[3]) || 10;
+    return { str: it.str, x: it.transform[4], y: it.transform[5], w: it.width || (it.str.length*fh*0.5), h: fh };
+  });
+  arr.sort((p,q) => q.y - p.y || p.x - q.x);
+  const lines = [];
+  for (const it of arr){
+    let line = lines.find(l => Math.abs(l.y - it.y) <= Math.max(2.5, it.h*0.35));
+    if (!line){ line = { y: it.y, items: [] }; lines.push(line); }
+    line.items.push(it);
+  }
+  lines.sort((a,b) => b.y - a.y);
+  return lines.map(l => {
+    l.items.sort((a,b) => a.x - b.x);
+    const text = l.items.map(i => i.str).join(' ').replace(/\s+/g,' ').trim();
+    const x0 = Math.min(...l.items.map(i => i.x));
+    const x1 = Math.max(...l.items.map(i => i.x + i.w));
+    const h  = Math.max(...l.items.map(i => i.h));
+    const y0 = l.y - h*0.30;
+    const y1 = l.y + h*0.95;
+    return { text, x0, x1, y0, y1, changeType:null };
+  }).filter(l => l.text.length > 0);
+}
+
+/* ---------------- diff engine (LCS) ---------------- */
+function lcsDiff(a, b){
+  const n = a.length, m = b.length;
+  if (n*m > 400000){ // too large — fall back to a coarse diff to avoid hanging
+    const ops = [];
+    const max = Math.max(n,m);
+    for (let i=0;i<max;i++){
+      if (i<n && i<m && a[i].text===b[i].text) ops.push({type:'equal'});
+      else { if(i<n) ops.push({type:'del', a:a[i]}); if(i<m) ops.push({type:'add', b:b[i]}); }
+    }
+    return ops;
+  }
+  const dp = [];
+  for (let i=0;i<=n;i++) dp.push(new Int32Array(m+1));
+  for (let i=n-1;i>=0;i--)
+    for (let j=m-1;j>=0;j--)
+      dp[i][j] = (a[i].text === b[j].text) ? dp[i+1][j+1]+1 : Math.max(dp[i+1][j], dp[i][j+1]);
+  const ops = [];
+  let i=0, j=0;
+  while (i<n && j<m){
+    if (a[i].text === b[j].text){ ops.push({type:'equal'}); i++; j++; }
+    else if (dp[i+1][j] >= dp[i][j+1]){ ops.push({type:'del', a:a[i]}); i++; }
+    else { ops.push({type:'add', b:b[j]}); j++; }
+  }
+  while (i<n){ ops.push({type:'del', a:a[i]}); i++; }
+  while (j<m){ ops.push({type:'add', b:b[j]}); j++; }
+  return ops;
+}
+function diffAndMark(oldLines, newLines){
+  const ops = lcsDiff(oldLines, newLines);
+  const entries = [];
+  let bufDel = [], bufAdd = [];
+  function flush(){
+    const n = Math.max(bufDel.length, bufAdd.length);
+    for (let k=0;k<n;k++){
+      const o = bufDel[k], nw = bufAdd[k];
+      if (o)  o.changeType  = nw ? 'del-part'  : 'del';
+      if (nw) nw.changeType = o  ? 'add-part'  : 'add';
+      if (o || nw) entries.push({ old: o ? o.text : null, new: nw ? nw.text : null });
+    }
+    bufDel = []; bufAdd = [];
+  }
+  for (const op of ops){
+    if (op.type === 'equal') flush();
+    else if (op.type === 'del') bufDel.push(op.a);
+    else bufAdd.push(op.b);
+  }
+  flush();
+  return entries;
+}
+function numDelta(oldText, newText){
+  const clean = s => { const t=(s||'').trim().replace(/,/g,''); return /^-?\d+(\.\d+)?$/.test(t) ? parseFloat(t) : null; };
+  const o = clean(oldText), n = clean(newText);
+  if (o===null || n===null) return null;
+  const d = +(n-o).toFixed(4);
+  if (d===0) return null;
+  return d>0 ? `+${d}` : `${d}`;
+}
+
+/* ---------------- run compare ---------------- */
+function runCompare(){
+  const oldPages = state.old.pages, newPages = state.new.pages;
+  const maxPages = Math.max(oldPages.length, newPages.length);
+  const changes = [];
+  for (let i=0;i<maxPages;i++){
+    const op = oldPages[i], np = newPages[i];
+    op && op.lines.forEach(l => l.changeType = null);
+    np && np.lines.forEach(l => l.changeType = null);
+    const oldLines = op ? op.lines : [];
+    const newLines = np ? np.lines : [];
+    const entries = diffAndMark(oldLines, newLines);
+    entries.forEach(e => changes.push({ page: i+1, old: e.old, new: e.new }));
+  }
+  state.changes = changes;
+  renderChangeList();
+  $('reportArea').style.display = changes.length || (state.old && state.new) ? 'block' : 'none';
+  $('preCompareTip').style.display = 'none';
+  $('dlbtn').disabled = changes.length === 0;
+}
+
+function renderChangeList(filter){
+  const list = $('changeList');
+  const q = (filter||'').trim().toLowerCase();
+  const filtered = q ? state.changes.filter(c =>
+      (c.old||'').toLowerCase().includes(q) || (c.new||'').toLowerCase().includes(q)) : state.changes;
+  $('changeCount').textContent = filtered.length;
+  if (!filtered.length){
+    list.innerHTML = `<div class="emptyreport">${state.changes.length ? 'ไม่พบข้อความที่ตรงกับคำค้นหา' : 'ไม่พบความแตกต่างระหว่างสองไฟล์ 🎉'}</div>`;
+    return;
+  }
+  let html = '', curPage = null;
+  filtered.forEach((c, idx) => {
+    if (c.page !== curPage){ html += `<div class="ptitle">Page ${c.page}</div>`; curPage = c.page; }
+    const delta = numDelta(c.old, c.new);
+    html += `<div class="editcard" data-page="${c.page}"><div class="lbl">Edit</div>`;
+    if (c.old != null) html += `<div class="row old"><span class="val">${escapeHtml(c.old)}</span>${delta?`<span class="delta">${delta.startsWith('+')?'':''}${delta}</span>`:''}</div>`;
+    if (c.new != null) html += `<div class="row new"><span class="val">${escapeHtml(c.new)}</span>${delta?`<span class="delta">${delta}</span>`:''}</div>`;
+    html += `</div>`;
+  });
+  list.innerHTML = html;
+  list.querySelectorAll('.editcard').forEach(card => {
+    card.addEventListener('click', () => {
+      const page = card.dataset.page;
+      const a = document.querySelector(`#paneOld .pagewrap[data-page="${page}"]`);
+      const b = document.querySelector(`#paneNew .pagewrap[data-page="${page}"]`);
+      if (a && b) {
+        syncing = true;
+        $('paneOldWrap').scrollTo({ top: a.offsetTop - 20, behavior: 'smooth' });
+        $('paneNewWrap').scrollTo({ top: b.offsetTop - 20, behavior: 'smooth' });
+        setTimeout(() => { syncing = false; }, 350);
+      } else {
+        if (a) a.scrollIntoView({ behavior:'smooth', block:'center' });
+        if (b) b.scrollIntoView({ behavior:'smooth', block:'center' });
+      }
+    });
+  });
+}
+$('searchInput').oninput = e => renderChangeList(e.target.value);
+
+/* ---------------- rendering panes ---------------- */
+async function startCompareView(){
+  $('dropStage').style.display = 'none';
+  $('viewbar').style.display = 'flex';
+  $('panes').style.display = 'flex';
+  $('labelOld').textContent = state.old.file.name;
+  $('labelNew').textContent = state.new.file.name;
+  overlayBuilt = false;
+  await renderPane('old');
+  await renderPane('new');
+  runCompare();
+  await redrawAll();
+  setMode('semantic');
+}
+
+async function renderPane(side){
+  const st = state[side];
+  const container = $(side==='old' ? 'paneOld' : 'paneNew');
+  container.innerHTML = '';
+  for (const pg of st.pages){
+    const wrap = document.createElement('div');
+    wrap.className = 'pagewrap';
+    wrap.dataset.page = pg.num;
+    const canvas = document.createElement('canvas');
+    const hl = document.createElement('div');
+    hl.className = 'hllayer';
+    wrap.appendChild(canvas); wrap.appendChild(hl);
+    container.appendChild(wrap);
+    pg.canvas = canvas; pg.hlLayer = hl;
+  }
+}
+
+async function drawPage(side, pg){
+  const viewport = pg.page.getViewport({ scale: zoom });
+  const canvas = pg.canvas;
+  canvas.width = Math.floor(viewport.width);
+  canvas.height = Math.floor(viewport.height);
+  const ctx = canvas.getContext('2d');
+  await pg.page.render({ canvasContext: ctx, viewport }).promise;
+  positionOverlays(pg, viewport);
+}
+function positionOverlays(pg, viewport){
+  pg.hlLayer.innerHTML = '';
+  for (const line of pg.lines){
+    if (!line.changeType) continue;
+    const p0 = viewport.convertToViewportPoint(line.x0, line.y0);
+    const p1 = viewport.convertToViewportPoint(line.x1, line.y1);
+    const left = Math.min(p0[0], p1[0]), right = Math.max(p0[0], p1[0]);
+    const top  = Math.min(p0[1], p1[1]), bottom = Math.max(p0[1], p1[1]);
+    const div = document.createElement('div');
+    div.className = 'hl ' + (line.changeType.startsWith('del') ? 'del' : 'add');
+    div.style.left = (left-2) + 'px'; div.style.top = (top-1) + 'px';
+    div.style.width = (right-left+4) + 'px'; div.style.height = (bottom-top+2) + 'px';
+    pg.hlLayer.appendChild(div);
+  }
+}
+async function redrawAll(){
+  for (const side of ['old','new']) for (const pg of state[side].pages) await drawPage(side, pg);
+  $('zoomLabel').textContent = Math.round(zoom*100) + '%';
+  if (state.mode === 'overlay') { overlayBuilt = false; await buildOverlayView(); }
+}
+$('zoomIn').onclick = () => { zoom = Math.min(3, +(zoom+0.1).toFixed(2)); redrawAll(); };
+$('zoomOut').onclick = () => { zoom = Math.max(0.3, +(zoom-0.1).toFixed(2)); redrawAll(); };
+
+/* ---------------- scroll sync ---------------- */
+$('paneOldWrap').addEventListener('scroll', () => syncFrom($('paneOldWrap'), $('paneNewWrap')));
+$('paneNewWrap').addEventListener('scroll', () => syncFrom($('paneNewWrap'), $('paneOldWrap')));
+function syncFrom(src, dst){
+  if (!syncOn || syncing) return;
+  syncing = true;
+  const ratio = src.scrollTop / Math.max(1, (src.scrollHeight - src.clientHeight));
+  dst.scrollTop = ratio * (dst.scrollHeight - dst.clientHeight);
+  requestAnimationFrame(() => syncing = false);
+}
+$('syncBtn').onclick = () => { syncOn = !syncOn; $('syncBtn').classList.toggle('active', syncOn); };
+
+/* ---------------- swap / reset ---------------- */
+$('swapBtn').onclick = async () => {
+  [state.old, state.new] = [state.new, state.old];
+  await startCompareView();
+};
+$('resetBtn').onclick = backToDropStage;
+function backToDropStage(){
+  state.old = null; state.new = null; state.changes = [];
+  $('dropStage').style.display = 'flex';
+  $('viewbar').style.display = 'none';
+  $('panes').style.display = 'none';
+  $('overlayPaneWrap').style.display = 'none';
+  $('reportArea').style.display = 'none';
+  $('preCompareTip').style.display = 'flex';
+  $('dlbtn').disabled = true;
+  resetSlot('old'); resetSlot('new');
+  say('');
+}
+
+/* ---------------- mode toggle ---------------- */
+$('modeSemantic').onclick = () => setMode('semantic');
+$('modeOverlay').onclick  = () => setMode('overlay');
+function setMode(m){
+  state.mode = m;
+  $('modeSemantic').classList.toggle('active', m==='semantic');
+  $('modeOverlay').classList.toggle('active', m==='overlay');
+  $('modedesc').textContent = m==='semantic'
+    ? 'เปรียบเทียบการเปลี่ยนแปลงของข้อความระหว่างไฟล์ PDF สองไฟล์ พร้อมไฮไลต์ตำแหน่งที่เปลี่ยนบนหน้าเอกสารจริง'
+    : 'ซ้อนภาพทั้งสองไฟล์แบบพิกเซลต่อพิกเซล เพื่อดูความแตกต่างของเลย์เอาต์และตำแหน่งเนื้อหา เหมาะกับเอกสารที่มีกราฟิก/ตาราง';
+  const showPanes = !state.old || !state.new || m === 'semantic';
+  $('panes').style.display = (state.old && state.new) ? (m==='semantic' ? 'flex' : 'none') : 'none';
+  $('overlayPaneWrap').style.display = (state.old && state.new && m==='overlay') ? 'block' : 'none';
+  if (m === 'overlay' && state.old && state.new && !overlayBuilt) buildOverlayView();
+}
+
+/* ---------------- content overlay mode ---------------- */
+async function buildOverlayView(){
+  const container = $('overlayPane');
+  container.innerHTML = '';
+  const oldPages = state.old.pages, newPages = state.new.pages;
+  const maxPages = Math.max(oldPages.length, newPages.length);
+  for (let i=0;i<maxPages;i++){
+    const op = oldPages[i], np = newPages[i];
+    const wrap = document.createElement('div');
+    wrap.className = 'pagewrap';
+    if (op && np && op.canvas && np.canvas){
+      const w = np.canvas.width, h = np.canvas.height;
+      const out = buildDiffCanvas(op.canvas, np.canvas, w, h);
+      wrap.appendChild(out);
+    } else if (np && np.canvas){
+      const note = document.createElement('div'); note.className='pagenote';
+      note.textContent = `หน้า ${i+1}: มีเฉพาะในไฟล์ใหม่`;
+      wrap.appendChild(np.canvas.cloneNode ? np.canvas : note);
+      const clone = document.createElement('canvas');
+      clone.width = np.canvas.width; clone.height = np.canvas.height;
+      clone.getContext('2d').drawImage(np.canvas,0,0);
+      wrap.innerHTML=''; wrap.appendChild(clone); wrap.appendChild(note);
+    } else if (op && op.canvas){
+      const note = document.createElement('div'); note.className='pagenote';
+      note.textContent = `หน้า ${i+1}: มีเฉพาะในไฟล์เดิม (ถูกลบออก)`;
+      const clone = document.createElement('canvas');
+      clone.width = op.canvas.width; clone.height = op.canvas.height;
+      clone.getContext('2d').drawImage(op.canvas,0,0);
+      wrap.appendChild(clone); wrap.appendChild(note);
+    }
+    container.appendChild(wrap);
+  }
+  overlayBuilt = true;
+}
+function buildDiffCanvas(oldCanvas, newCanvas, w, h){
+  const diffC = document.createElement('canvas'); diffC.width=w; diffC.height=h;
+  const dctx = diffC.getContext('2d');
+  dctx.drawImage(newCanvas, 0, 0, w, h);
+  dctx.globalCompositeOperation = 'difference';
+  dctx.drawImage(oldCanvas, 0, 0, w, h);
+  dctx.globalCompositeOperation = 'source-over';
+  const diffData = dctx.getImageData(0, 0, w, h);
+  const d = diffData.data;
+  for (let k=0;k<d.length;k+=4){
+    const sum = d[k]+d[k+1]+d[k+2];
+    if (sum > 60){ d[k]=229; d[k+1]=50; d[k+2]=45; d[k+3]=150; }
+    else { d[k+3]=0; }
+  }
+  const maskC = document.createElement('canvas'); maskC.width=w; maskC.height=h;
+  maskC.getContext('2d').putImageData(diffData, 0, 0);
+  const outC = document.createElement('canvas'); outC.width=w; outC.height=h;
+  const octx = outC.getContext('2d');
+  octx.drawImage(newCanvas, 0, 0, w, h);
+  octx.drawImage(maskC, 0, 0);
+  return outC;
+}
+
+/* ---------------- download report ---------------- */
+$('dlbtn').onclick = () => {
+  if (!state.changes.length) return;
+  let html = `<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>รายงานเปรียบเทียบ PDF</title>
+<style>
+body{font-family:"Noto Sans Thai",-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;padding:32px 24px;max-width:840px;margin:auto;color:#1D1D1F;background:#F5F5F7;line-height:1.5}
+h1{font-size:24px;margin-bottom:8px}
+h2{margin-top:28px;font-size:13.5px;color:#6E6E73;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid #D2D2D7;padding-bottom:6px}
+.row{padding:10px 14px;border-radius:8px;margin-bottom:6px;font-size:14px;word-break:break-word}
+.old{background:#FFEBEA;color:#D70015;text-decoration:line-through}
+.new{background:#E8F8EE;color:#1E7E34}
+.meta{color:#6E6E73;font-size:13.5px;line-height:1.7;margin-bottom:20px}
+</style>
+</head><body>
+<h1>รายงานเปรียบเทียบ PDF</h1>
+<p class="meta">ไฟล์เดิม: <b>${escapeHtml(state.old.file.name)}</b><br>
+ไฟล์ใหม่: <b>${escapeHtml(state.new.file.name)}</b><br>
+จำนวนการเปลี่ยนแปลงทั้งหมด: <b>${state.changes.length}</b><br>
+สร้างเมื่อ: ${new Date().toLocaleString('th-TH')}</p>`;
+  let curPage = null;
+  state.changes.forEach(c => {
+    if (c.page !== curPage){ html += `<h2>Page ${c.page}</h2>`; curPage = c.page; }
+    if (c.old != null) html += `<div class="row old">${escapeHtml(c.old)}</div>`;
+    if (c.new != null) html += `<div class="row new">${escapeHtml(c.new)}</div>`;
+  });
+  html += '<' + '/body>' + '<' + '/html>';
+  const blob = new Blob([html], { type:'text/html' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `compare-report-${Date.now()}.html`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  say('✓ ดาวน์โหลดรายงานแล้ว','ok');
+};
+
+/* ---------------- helpers ---------------- */
+function say(m, c=''){ $('msg').className = c; $('msg').textContent = m; }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmtSize(b){ return b<1048576 ? (b/1024).toFixed(0)+' KB' : (b/1048576).toFixed(2)+' MB'; }
+
+/* ---------------- boot ---------------- */
+// Render the drop zones immediately — this never depends on pdf.js, so the
+// UI always shows even if the PDF library is slow, blocked, or fails.
+function boot(){
+  $('slotOld').innerHTML = dropzoneHtml('old'); wireDropzone('old');
+  $('slotNew').innerHTML = dropzoneHtml('new'); wireDropzone('new');
+  waitForPdfJs();
+}
+function waitForPdfJs(triesLeft){
+  if (triesLeft === undefined) triesLeft = 30; // ~9s of polling
+  if (typeof pdfjsLib !== 'undefined'){
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      '/vendor/pdf.worker.min.js';
+    say('');
+    return;
+  }
+  if (triesLeft <= 0){
+    say('กำลังเชื่อมต่อเครือข่ายสำหรับประมวลผล PDF...','');
+    return;
+  }
+  setTimeout(() => waitForPdfJs(triesLeft - 1), 300);
+}
+if (document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', boot);
+} else {
+  boot();
+}
+  </script>
+  
+<script src="../i18n.js"></script>
+<script src="tool-i18n.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

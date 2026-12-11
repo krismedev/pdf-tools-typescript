@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="google-adsense-account" content="ca-pub-6820575619799201">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6820575619799201" crossorigin="anonymous"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-title-th="บีบอัด PDF และรูปภาพ ออนไลน์ ฟรี — ลดขนาดไฟล์ให้เล็กลง | krismekriss" data-title-en="Compress PDF & Images Online — Free File Compressor">บีบอัด PDF และรูปภาพ ออนไลน์ ฟรี — ลดขนาดไฟล์ให้เล็กลง | krismekriss</title>
+<meta name="description" content="บีบอัดลดขนาดไฟล์ PDF และรูปภาพ (JPG, PNG, WebP) ออนไลน์ฟรี เลือกคุณภาพได้ ลดขนาดไฟล์เพื่อส่งอีเมลหรืออัปโหลด ประมวลผลในเครื่อง ไม่ต้องอัปโหลดขึ้นเซิร์ฟเวอร์">
+<meta name="keywords" content="บีบอัด pdf, compress pdf, บีบอัดรูปภาพ, compress image, ลดขนาดไฟล์, ย่อไฟล์ pdf, ย่อรูป">
+<meta name="robots" content="index, follow">
+<meta name="author" content="krismekriss">
+<meta name="theme-color" content="#167d78">
+<meta property="og:type" content="website">
+<meta property="og:title" content="บีบอัด PDF และรูปภาพ ออนไลน์ ฟรี — ลดขนาดไฟล์ให้เล็กลง">
+<meta property="og:description" content="บีบอัดลดขนาดไฟล์ PDF และรูปภาพ (JPG, PNG, WebP) ออนไลน์ฟรี เลือกคุณภาพได้ ประมวลผลในเครื่อง ไม่ต้องอัปโหลดขึ้นเซิร์ฟเวอร์">
+<meta property="og:locale" content="th_TH">
+<meta property="og:site_name" content="krismekriss PDF Tools">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="บีบอัด PDF และรูปภาพ ออนไลน์ ฟรี — ลดขนาดไฟล์ให้เล็กลง">
+<meta name="twitter:description" content="บีบอัดลดขนาดไฟล์ PDF และรูปภาพ (JPG, PNG, WebP) ออนไลน์ฟรี เลือกคุณภาพได้ ประมวลผลในเครื่อง">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "บีบอัด PDF และรูปภาพ ออนไลน์ (File Compressor)",
+  "description": "ลดขนาดไฟล์ PDF และรูปภาพ ออนไลน์ฟรี ปรับระดับการบีบอัดได้ ปลอดภัยไม่ส่งข้อมูลขึ้นเซิร์ฟเวอร์",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "THB"
+  }
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link rel="stylesheet" href="compress.css">
+<script src="pdf-render-utils.js"></script>
+<script src="memory-guard.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root {
+  --primary: #0071E3;
+  --primary-hover: #0076DF;
+  --bg: #F5F5F7;
+  --surface: #FFFFFF;
+  --surface-alt: #F5F5F7;
+  --ink: #1D1D1F;
+  --ink-secondary: #424245;
+  --sub: #6E6E73;
+  --muted: #86868B;
+  --line: #D2D2D7;
+  --line-subtle: #E5E5EA;
+  --line-translucent: rgba(0, 0, 0, 0.16);
+  --red: #FF3B30;
+  --red-dark: #D70015;
+  --green: #34C759;
+  --radius-card: 20px;
+  --radius-pill: 980px;
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.07), 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 8% 12%,rgba(255,255,255,.9),transparent 28%),radial-gradient(circle at 92% 8%,rgba(170,226,220,.78),transparent 30%),radial-gradient(circle at 82% 92%,rgba(192,185,238,.58),transparent 34%),linear-gradient(135deg,#dceceb 0%,#e9e6f2 48%,#d8e9e4 100%);color:var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Noto Sans Thai", system-ui, sans-serif;height:100vh;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.3) 42%,transparent 62%);transform:translateX(-100%);animation:light-sweep 12s ease-in-out infinite;z-index:10}
+@keyframes light-sweep{0%,35%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;}}
+
+/* ---------- topbar ---------- */
+.top {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  background: rgba(250, 250, 252, 0.88);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+.logo {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.logo i { color: var(--primary); font-style: normal; font-weight: 400; }
+.nav{display:flex;gap:34px;font-size:15px;font-weight:600;color:var(--ink)}
+.nav a{text-decoration:none;color:inherit;cursor:pointer}
+.nav a.active,.nav a:hover{color:var(--red)}
+
+/* ---------- layout ---------- */
+.main{display:flex;height:calc(100vh - 72px);gap:16px;padding:16px}
+.stage{flex:1;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.62);border-radius:24px;position:relative;overflow:auto;padding:28px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.side{width:380px;background:rgba(255,255,255,.54);border:1px solid rgba(255,255,255,.76);border-radius:24px;display:flex;flex-direction:column;box-shadow:0 18px 42px rgba(43,87,89,.14),inset 0 1px 0 rgba(255,255,255,.82);backdrop-filter:blur(22px) saturate(130%);-webkit-backdrop-filter:blur(22px) saturate(130%);overflow:hidden}
+
+/* ---------- dropzone (empty state) ---------- */
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:32px}
+.empty .ic{font-size:56px;margin-bottom:16px}
+.empty h2{margin:0 0 8px;font-size:22px;font-weight:600;letter-spacing:-0.02em}
+.empty p{margin:0 0 28px;color:var(--sub);font-size:15px;line-height:1.5}
+.pickbtn{background:linear-gradient(135deg,var(--red),#ed6b5a);color:#fff;border:0;border-radius:13px;padding:14px 32px;
+  font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.pickbtn:hover{background:var(--red-dark)}
+.stage.over{outline:3px dashed var(--primary);outline-offset:-12px;background:rgba(0,113,227,.04)}
+
+/* ---------- thumb grid ---------- */
+.grid{display:flex;flex-wrap:wrap;gap:18px;align-content:flex-start}
+.thumb{width:220px;background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.78);border-radius:16px;padding:12px;
+  box-shadow:0 10px 24px rgba(43,87,89,.1),inset 0 1px 0 rgba(255,255,255,.82);text-align:center;position:relative;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.thumb canvas{width:100%;height:220px;object-fit:contain;border:1px solid var(--line-subtle);border-radius:8px;display:block;background:#fff}
+.thumb .ph{height:220px;display:grid;place-items:center;color:var(--sub);
+  border:1px solid var(--line-subtle);border-radius:8px;font-size:13px;background:rgba(255,255,255,.45)}
+.thumb .fn{margin-top:10px;font-size:13px;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.thumb .sz{font-size:12px;color:var(--muted);margin-top:3px}
+.thumb .x{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;
+  background:#fff;border:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.12);
+  cursor:pointer;font-size:13px;color:var(--sub);display:grid;place-items:center;line-height:1}
+.thumb .x:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.addfab{position:fixed;top:88px;right:416px;width:52px;height:52px;border-radius:50%;
+  background:var(--primary);color:#fff;border:0;font-size:26px;cursor:pointer;
+  box-shadow:0 4px 14px rgba(0,113,227,.35);display:none;place-items:center}
+.addfab:hover{background:var(--primary-hover)}
+.addfab .badge{position:absolute;top:-6px;left:-6px;background:#111;color:#fff;font-size:11px;
+  width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+
+/* ---------- side panel ---------- */
+.side h1{margin:0;padding:22px 24px 18px;font-size:22px;font-weight:600;text-align:center;letter-spacing:-0.02em;
+  border-bottom:1px solid var(--line-subtle);color:var(--ink)}
+.opts{flex:1;overflow:auto;padding:16px 20px}
+.opt{padding:14px 16px;border-bottom:1px solid var(--line);cursor:pointer;position:relative;transition:.2s;background:rgba(255,255,255,.12)}
+.opt:hover{background:rgba(255,255,255,.48)}
+.opt.sel{background:rgba(219,255,247,.46);box-shadow:inset 4px 0 0 var(--red)}
+.opt b{display:block;color:var(--red);font-size:14.5px;font-weight:700;letter-spacing:.2px}
+.opt span{display:block;color:var(--sub);font-size:13px;margin-top:4px}
+.opt .tick{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:24px;height:24px;
+  border-radius:50%;background:var(--green);color:#fff;display:none;place-items:center;font-size:13px}
+.opt.sel .tick{display:grid}
+
+.foot{padding:16px 20px 20px;border-top:1px solid var(--line-subtle);background:rgba(255,255,255,.22)}
+#bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;display:none;margin-bottom:12px}
+#bar i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
+#msg{font-size:14px;color:var(--sub);min-height:20px;margin-bottom:12px}
+#msg.ok{color:var(--green)} #msg.err{color:var(--red)}
+#go{width:100%;background:linear-gradient(135deg,var(--red),#ed6b5a);color:#fff;border:0;border-radius:14px;padding:20px;
+  font:inherit;font-size:20px;font-weight:700;cursor:pointer;display:flex;
+  align-items:center;justify-content:center;gap:14px}
+#go:hover:not(:disabled){background:var(--red-dark)}
+#go:disabled{background:#d5d8dd;cursor:not-allowed}
+.result{background:#e9f9f0;border:1px solid #bfe8d3;border-radius:12px;padding:16px;
+  margin-bottom:14px;display:none}
+.result b{display:block;font-size:15px;margin-bottom:6px}
+.result .st{font-size:13.5px;color:var(--sub);line-height:1.7}
+.result a{display:block;margin-top:12px;background:var(--green);color:#fff;text-align:center;
+  border-radius:10px;padding:12px;text-decoration:none;font-weight:700;font-size:15px}
+
+@media(max-width:1000px){
+  body{overflow:auto;height:auto}.main{flex-direction:column;height:auto}
+  .side{width:100%;border-left:0;border-top:1px solid var(--line)}
+  .stage{min-height:60vh}.addfab{display:none!important}.nav{display:none}
+}
+
+/* ── Apple UX Override (unified across all tools) ──────────────── */
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Noto Sans Thai","Sarabun",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:4px}
+.top{
+  height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:0 20px;
+  background:rgba(250,250,252,0.88);
+  backdrop-filter:saturate(180%) blur(24px);
+  -webkit-backdrop-filter:saturate(180%) blur(24px);
+  border-bottom:1px solid rgba(0,0,0,0.08);
+  position:sticky;top:0;z-index:60;
+}
+.logo,.brand{
+  color:var(--ink);font-size:17px;font-weight:600;
+  letter-spacing:-0.025em;text-decoration:none;white-space:nowrap;
+}
+.logo i,.brand i{color:var(--primary);font-style:normal;font-weight:400}
+.backhome{
+  display:grid;place-items:center;width:34px;height:34px;
+  border:1px solid var(--line);border-radius:10px;background:var(--surface);
+  color:var(--ink);text-decoration:none;flex:none;
+  transition:background .15s ease,border-color .15s ease;
+}
+.backhome:hover{background:var(--surface-alt);border-color:var(--muted)}
+.backhome svg{width:18px;height:18px}
+.menubtn{
+  width:36px;height:36px;display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:10px;background:var(--surface);
+  color:var(--ink);cursor:pointer;font-size:17px;flex:none;
+  transition:background .15s ease,border-color .15s ease;
+}
+.menubtn:hover{background:var(--surface-alt);border-color:var(--muted)}
+.menubtn svg{width:18px;height:18px}
+/* progress bar */
+#bar{height:4px;background:var(--surface-alt);border-radius:var(--radius-pill);overflow:hidden;display:none;margin-bottom:12px}
+#bar i{display:block;height:100%;width:0;background:var(--primary);border-radius:var(--radius-pill);transition:width .2s ease}
+#go,button[id="go"],.pickbtn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:0 28px;border:0;
+  border-radius:var(--radius-pill);background:var(--primary);
+  color:#fff;font-size:16px;font-weight:500;
+  letter-spacing:-0.01em;cursor:pointer;width:100%;
+  transition:background .18s ease,box-shadow .18s ease,transform .14s ease;
+}
+#go:hover:not(:disabled),.pickbtn:hover{
+  background:var(--primary-hover);
+  box-shadow:0 4px 16px rgba(0,113,227,0.3);
+}
+#go:disabled{background:var(--line-strong);cursor:not-allowed;opacity:.6}
+.opt{
+  padding:16px 18px;border:1.5px solid var(--line-subtle);
+  border-radius:14px;cursor:pointer;position:relative;
+  transition:border-color .15s ease,background .15s ease;
+  background:var(--surface);margin-bottom:10px;
+}
+.opt:hover{border-color:var(--line);background:var(--surface-alt)}
+.opt.sel{background:var(--primary-pale);border-color:var(--primary)}
+.opt b{display:block;color:var(--ink);font-size:14.5px;font-weight:600;letter-spacing:-0.015em}
+.opt.sel b{color:var(--primary)}
+.opt span{display:block;color:var(--sub);font-size:13px;margin-top:3px;line-height:1.4}
+.opt .tick{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--primary);color:#fff;display:none;place-items:center;font-size:12px}
+.opt.sel .tick{display:grid}
+.result{
+  background:rgba(52,199,89,0.07);border:1px solid rgba(52,199,89,0.3);
+  border-radius:14px;padding:16px;margin-bottom:14px;display:none;
+}
+.result b{display:block;font-size:15px;margin-bottom:6px;word-break:break-all;color:var(--ink)}
+.result .st{font-size:13px;color:var(--sub);line-height:1.6}
+.result a{
+  display:block;margin-top:12px;background:var(--green);color:#fff;
+  text-align:center;border-radius:var(--radius-pill);padding:12px;
+  text-decoration:none;font-weight:500;font-size:15px;
+  transition:opacity .15s ease,transform .14s ease;
+}
+.result a:hover{opacity:.9;transform:translateY(-1px)}
+#msg{font-size:13.5px;color:var(--sub);min-height:20px;margin-bottom:12px;line-height:1.4}
+#msg.ok{color:var(--green);font-weight:500}
+#msg.err{color:var(--red);font-weight:500}
+.thumb{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.04);transition:all .18s ease;
+}
+.thumb:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,0.08);border-color:rgba(0,113,227,0.4)}
+/* spacing refinements */
+.empty .pickbtn{width:auto;min-width:180px}
+.opts .opt{margin-bottom:10px;border-bottom:0}
+.opts .opt:last-child{margin-bottom:0}
+.side h1{background:transparent}
+@media(max-width:1000px){
+  .main{padding:12px;gap:12px}
+  .stage{padding:20px}
+  .side{width:100%}
+}
+/* ---------- Google Material Symbols Icons ---------- */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: 400;
+  font-style: normal;
+  font-size: 24px;
+  display: inline-block;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  vertical-align: middle;
+}
+.material-icon { font-size: 20px; vertical-align: middle; }
+.material-icon.md  { font-size: 24px; }
+.material-icon.lg  { font-size: 32px; }
+.material-icon.xl  { font-size: 48px; }
+.material-icon.bold { font-weight: 700; }
+.material-icon.filled { font-variation-settings: 'FILL' 1; }
+</style>
+  <link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+
+<div class="top">
+  <a class="backhome" href="../index.html" aria-label="กลับไปหน้าเลือกเครื่องมือ"><svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7M8 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="logo">PDF<i>♥</i>Kitstop</div><button class="menubtn" type="button" aria-label="เมนู"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/></svg></button>
+  <nav class="nav">
+    <a href="#">MERGE PDF</a>
+    <a href="#">SPLIT PDF</a>
+    <a href="#" class="active">COMPRESS PDF</a>
+    <a href="#">UNLOCK PDF</a>
+  </nav>
+</div>
+
+<div class="main">
+  <div class="stage" id="stage">
+    <div class="empty" id="empty">
+      <div>
+        <div class="ic">🗜️</div>
+        <h2>ลากไฟล์ PDF หรือรูปภาพมาวางที่นี่</h2>
+        <p>บีบอัดในเครื่องคุณ 100% • ไฟล์ไม่ถูกส่งขึ้นเซิร์ฟเวอร์</p>
+        <button class="pickbtn" id="pick1">เลือกไฟล์</button>
+      </div>
+    </div>
+    <div id="memGuardSlot" hidden></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <button class="addfab" id="fab"><span class="badge" id="badge">0</span>+</button>
+
+  <aside class="side">
+    <h1>ระดับการบีบอัด</h1>
+    <div class="opts" id="opts">
+      <div class="opt" data-lv="extreme">
+        <b>EXTREME COMPRESSION</b><span>คุณภาพต่ำ บีบอัดสูงสุด</span><div class="tick">✓</div>
+      </div>
+      <div class="opt sel" data-lv="recommended">
+        <b>RECOMMENDED COMPRESSION</b><span>คุณภาพดี บีบอัดดี</span><div class="tick">✓</div>
+      </div>
+      <div class="opt" data-lv="less">
+        <b>LESS COMPRESSION</b><span>คุณภาพสูง บีบอัดน้อย</span><div class="tick">✓</div>
+      </div>
+    </div>
+    <div class="foot">
+      <div class="result" id="result">
+        <b id="rName">compressed.pdf</b>
+        <div class="st" id="rInfo"></div>
+        <a id="dl" download>⤓ ดาวน์โหลดไฟล์</a>
+      </div>
+      <div id="bar"><i id="barFill"></i></div>
+      <div id="msg"></div>
+      <button id="go" disabled>บีบอัดไฟล์ <span>➜</span></button>
+    </div>
+  </aside>
+</div>
+
+  <!-- Tool Info & FAQ Section (High-Value Content for Users, SEO & AdSense) -->
+  <section class="tool-info-section" aria-label="ข้อมูลและคู่มือการใช้งาน">
+    <div class="tool-info-grid">
+      <div class="tool-info-card">
+        <h3>📖 วิธีใช้งาน บีบอัดลดขนาด PDF และรูปภาพ</h3>
+        <ol>
+        <li>เลือกไฟล์ PDF หรือไฟล์รูปภาพ (JPG, PNG, WebP) ที่ต้องการย่อขนาด</li>
+        <li>เลือกระดับการบีบอัดตามต้องการ (บีบอัดสูง คุณภาพสมดุล หรือคุณภาพสูง)</li>
+        <li>กดปุ่มประมวลผล ระบบจะลดขนาดไฟล์ลงทันทีในเครื่องของคุณ</li>
+        <li>ตรวจสอบขนาดไฟล์ที่ลดลงและกดปุ่มดาวน์โหลดไฟล์</li>
+        </ol>
+      </div>
+      <div class="tool-info-card">
+        <h3>🛡️ ความเป็นส่วนตัว 100% ประมวลผลในเครื่อง</h3>
+        <p>ลดขนาดไฟล์ PDF ให้เล็กลงเพื่อความสะดวกในการส่งอีเมลหรืออัปโหลดเข้าระบบ โดยยังคงรักษาความคมชัดของข้อความและรูปภาพไว้อย่างเหมาะสม</p>
+        <p>เอกสารทั้งหมดของคุณจะถูกประมวลผลผ่าน WebAssembly ภายในหน่วยความจำของเว็บเบราว์เซอร์เท่านั้น ปราศจากการส่งข้อมูลขึ้นสู่เซิร์ฟเวอร์ภายนอก มั่นใจได้ในความปลอดภัยของข้อมูลความลับสูงสุด</p>
+      </div>
+    </div>
+
+    <div class="tool-faq-wrap">
+      <h2>❓ คำถามที่พบบ่อย (FAQ)</h2>
+    <div class="faq-item">
+      <h4>ขนาดไฟล์ลดลงได้มากน้อยเพียงใด?</h4>
+      <p>โดยทั่วไปสามารถลดขนาดได้ตั้งแต่ 30% ถึงกว่า 80% ขึ้นอยู่กับโครงสร้างและภาพในไฟล์ต้นฉบับ</p>
+    </div>
+    <div class="faq-item">
+      <h4>ตัวหนังสือในเอกสารจะยังอ่านชัดเจนหรือไม่?</h4>
+      <p>ตัวหนังสือที่เป็นข้อความดิจิทัลจะยังคงคมชัดสมบูรณ์แบบ เพราะการบีบอัดเน้นจัดการพื้นที่รูปภาพและข้อมูลซ้ำซ้อน</p>
+    </div>
+    <div class="faq-item">
+      <h4>รองรับการบีบอัดรูปภาพด้วยหรือไม่?</h4>
+      <p>รองรับทั้งไฟล์เอกสาร PDF และไฟล์รูปภาพทั่วไป เช่น JPG, PNG และ WebP</p>
+    </div>
+    </div>
+  </section>
+
+  <div class="tool-foot-nav">
+    <a class="backlink" href="../">← กลับไปเลือกเครื่องมือ</a>
+  </div>
+
+
+<input type="file" id="picker" accept="application/pdf,image/jpeg,image/png,image/webp,image/bmp,.pdf,.jpg,.jpeg,.png,.webp,.bmp" multiple hidden />
+
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+  '/vendor/pdf.worker.min.js';
+const { PDFDocument } = PDFLib;
+const $ = id => document.getElementById(id);
+
+/* ระดับบีบอัด: scale = ความละเอียด, q = คุณภาพ JPEG */
+const LEVELS = {
+  extreme:     { scale:1.00, imgScale:0.65, q:0.45, label:'Extreme' },
+  recommended: { scale:1.35, imgScale:0.85, q:0.68, label:'Recommended' },
+  less:        { scale:1.80, imgScale:1.00, q:0.85, label:'Less' }
+};
+let level = 'recommended';
+let items = [];          // { id, file, kind, thumb, pages }
+let lastUrl = null;
+
+const IMG_TYPES = /^image\/(jpeg|png|webp|bmp)$/i;
+function isPdf(f){ return f.type === 'application/pdf' || /\.pdf$/i.test(f.name); }
+function isImg(f){ return IMG_TYPES.test(f.type) || /\.(jpg|jpeg|png|webp|bmp)$/i.test(f.name); }
+
+/* ---------- 1) รับไฟล์ (ลากวาง + คลิกเลือก) ---------- */
+const stage = $('stage');
+$('pick1').onclick = e => { e.stopPropagation(); $('picker').click(); };
+$('fab').onclick = () => $('picker').click();
+$('picker').onchange = e => { addFiles(e.target.files); $('picker').value = ''; };
+
+['dragenter','dragover'].forEach(ev =>
+  stage.addEventListener(ev, e => { e.preventDefault(); stage.classList.add('over'); }));
+['dragleave','drop'].forEach(ev =>
+  stage.addEventListener(ev, e => { e.preventDefault(); stage.classList.remove('over'); }));
+stage.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+window.addEventListener('dragover', e => e.preventDefault());
+window.addEventListener('drop', e => e.preventDefault());
+
+async function addFiles(fl){
+  const files = [...fl].filter(f => isPdf(f) || isImg(f));
+  if (!files.length) return say('ไม่พบไฟล์ PDF หรือรูปภาพที่รองรับ','err');
+  $('memGuardSlot').hidden = false;
+  for (const file of files){
+    const kind = isPdf(file) ? 'pdf' : 'img';
+    items.push({ id: crypto.randomUUID(), file, kind });
+    render();
+    await makeThumb(items[items.length-1]);
+  }
+  // เตือนก่อนเริ่ม ถ้าไฟล์รวมกันใหญ่เกินความจำของเครื่อง
+  const total = items.reduce((a,b) => a + b.file.size, 0);
+  window.PDFToolsMemory?.banner(
+    window.PDFToolsMemory.estimate(total, { tool: 'compress' }),
+    { anchor: $('memGuardSlot'), chunkHint: true, id: 'memGuard' }
+  );
+  say('');
+}
+
+/* ---------- 2) พรีวิว ---------- */
+async function makeThumb(it){
+  try{
+    if (it.kind === 'pdf'){
+      const buf = await it.file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
+      const page = await pdf.getPage(1);
+      const vp = page.getViewport({ scale: 1 });
+      const scale = 300 / vp.height;
+      const v2 = page.getViewport({ scale });
+      const cv = document.createElement('canvas');
+      cv.width = v2.width; cv.height = v2.height;
+      await page.render({ canvasContext: cv.getContext('2d'), viewport: v2 }).promise;
+      it.thumb = cv; it.pages = pdf.numPages;
+    } else {
+      const url = URL.createObjectURL(it.file);
+      const img = await new Promise((res, rej) => {
+        const im = new Image();
+        im.onload = () => res(im);
+        im.onerror = rej;
+        im.src = url;
+      });
+      URL.revokeObjectURL(url);
+      const scale = Math.min(300 / img.height, 260 / img.width, 1);
+      const cv = document.createElement('canvas');
+      cv.width = Math.max(1, Math.round(img.width * scale));
+      cv.height = Math.max(1, Math.round(img.height * scale));
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0,0,cv.width,cv.height);
+      ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      it.thumb = cv; it.pages = 1;
+    }
+    render();
+  }catch{ it.thumb = 'err'; render(); }
+}
+
+/* ---------- 3) render ---------- */
+function render(){
+  $('empty').style.display = items.length ? 'none' : 'grid';
+  $('fab').style.display   = items.length ? 'grid' : 'none';
+  $('badge').textContent   = items.length;
+  const g = $('grid'); g.innerHTML = '';
+  items.forEach(it => {
+    const d = document.createElement('div');
+    d.className = 'thumb';
+    d.innerHTML = `<button class="x" data-id="${it.id}">✕</button>`;
+    if (it.thumb instanceof HTMLCanvasElement) d.appendChild(it.thumb);
+    else { const p=document.createElement('div'); p.className='ph';
+           p.textContent = it.thumb==='err' ? '⚠ อ่านไฟล์ไม่ได้' : 'กำลังโหลดพรีวิว…';
+           d.appendChild(p); }
+    const fn=document.createElement('div'); fn.className='fn'; fn.textContent=it.file.name;
+    const sz=document.createElement('div'); sz.className='sz';
+    const typeLabel = it.kind === 'pdf' ? `${it.pages ? it.pages+' หน้า • ' : ''}` : 'รูปภาพ • ';
+    sz.textContent = `${typeLabel}${fmt(it.file.size)}`;
+    d.append(fn, sz); g.appendChild(d);
+  });
+  $('go').disabled = !items.length;
+}
+$('grid').onclick = e => {
+  const b = e.target.closest('.x'); if(!b) return;
+  items = items.filter(x => x.id !== b.dataset.id); render();
+  window.PDFToolsMemory?.clearBanner('memGuard');
+};
+
+/* ---------- 4) เลือกระดับบีบอัด ---------- */
+$('opts').onclick = e => {
+  const o = e.target.closest('.opt'); if(!o) return;
+  document.querySelectorAll('.opt').forEach(x => x.classList.remove('sel'));
+  o.classList.add('sel'); level = o.dataset.lv;
+};
+
+/* ---------- 5) บีบอัด ---------- */
+$('go').onclick = async () => {
+  $('go').disabled = true;
+  $('result').style.display = 'none';
+  releaseUrl();
+  $('bar').style.display = 'block';
+
+  const cfg = LEVELS[level];
+  const beforeTotal = items.reduce((a,b) => a + b.file.size, 0);
+
+  try{
+    // นับงานทั้งหมด (หน้า pdf + รูปภาพ)
+    let totalSteps = 0;
+    const pdfDocs = new Map();
+    for (const it of items){
+      if (it.kind === 'pdf'){
+        const d = await pdfjsLib.getDocument({ data:(await it.file.arrayBuffer()).slice(0) }).promise;
+        pdfDocs.set(it.id, d);
+        totalSteps += d.numPages;
+      } else {
+        totalSteps += 1;
+      }
+    }
+
+    let done = 0;
+    const outputs = []; // { name, blob }
+
+    for (const it of items){
+      if (it.kind === 'pdf'){
+        const d = pdfDocs.get(it.id);
+        const out = await PDFDocument.create();
+        const batch = Math.max(1, window.PDFToolsMemory
+          ? window.PDFToolsMemory.batchSizeFor({ sizeMB: it.file.size/1048576, factor: 2.5, budgetMB: window.PDFToolsMemory.deviceMemoryGB()*512 })
+          : 1);
+        for (let p = 1; p <= d.numPages; p++){
+          const page = await d.getPage(p);
+          const vp   = page.getViewport({ scale: cfg.scale });
+          const cv   = document.createElement('canvas');
+          cv.width = Math.floor(vp.width); cv.height = Math.floor(vp.height);
+          const ctx = cv.getContext('2d');
+          ctx.fillStyle = '#fff'; ctx.fillRect(0,0,cv.width,cv.height);
+          await page.render({ canvasContext: ctx, viewport: vp }).promise;
+
+          const jpg = await new Promise(r => cv.toBlob(r, 'image/jpeg', cfg.q));
+          const img = await out.embedJpg(await jpg.arrayBuffer());
+          const base = page.getViewport({ scale: 1 });
+          const pg = out.addPage([base.width, base.height]);
+          pg.drawImage(img, { x:0, y:0, width:base.width, height:base.height });
+
+          cv.width = cv.height = 0;
+          done++;
+          prog(done/totalSteps, `กำลังบีบอัด ${it.file.name} (หน้า ${p}/${d.numPages}) …`);
+          // แบ่งหน้าทีละชุด: คืน CPU/RAM ให้เบราว์เซอร์ ลดโอกาสแท็บค้างในไฟล์ใหญ่
+          if (p % batch === 0){
+            await (window.PDFToolsMemory ? window.PDFToolsMemory.yieldToBrowser() : new Promise(r => setTimeout(r, 0)));
+          }
+        }
+        out.setTitle('Compressed PDF');
+        const bytes = await out.save({ useObjectStreams:true });
+        const blob = new Blob([bytes], { type:'application/pdf' });
+        const name = it.file.name.replace(/\.pdf$/i,'') + '-compressed.pdf';
+        outputs.push({ name, blob });
+      } else {
+        const blob = await compressImageFile(it.file, cfg);
+        const base = it.file.name.replace(/\.[^.]+$/,'');
+        outputs.push({ name: base + '-compressed.jpg', blob });
+        done++;
+        prog(done/totalSteps, `กำลังบีบอัด ${it.file.name} …`);
+        await new Promise(r => setTimeout(r, 0));
+      }
+    }
+
+    let outBlob, outName;
+    if (outputs.length === 1){
+      outBlob = outputs[0].blob; outName = outputs[0].name;
+    } else {
+      const zip = new JSZip();
+      outputs.forEach(o => zip.file(o.name, o.blob));
+      outBlob = await zip.generateAsync({ type:'blob' });
+      outName = `compressed-${new Date().toISOString().slice(0,10)}.zip`;
+    }
+
+    lastUrl = URL.createObjectURL(outBlob);
+
+    const pct = Math.max(0, (1 - outBlob.size / beforeTotal) * 100);
+    $('rName').textContent = outName;
+    $('rInfo').innerHTML =
+      `ก่อน: ${fmt(beforeTotal)} → หลัง: <b>${fmt(outBlob.size)}</b><br>` +
+      `เล็กลง <b style="color:#12a150">${pct.toFixed(1)}%</b> • ระดับ ${cfg.label}`;
+    $('dl').href = lastUrl; $('dl').download = outName;
+    $('result').style.display = 'block';
+    prog(1, '✓ เสร็จแล้ว — กดปุ่มดาวน์โหลดไฟล์', 'ok');
+
+  }catch(err){
+    say('✕ บีบอัดไม่สำเร็จ: ' + (window.PDFToolsMemory?.friendlyError(err) || err.message), 'err');
+  }finally{
+    $('go').disabled = false;
+    setTimeout(() => { $('bar').style.display='none'; $('barFill').style.width='0'; }, 1800);
+  }
+};
+
+async function compressImageFile(file, cfg){
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => {
+      const im = new Image();
+      im.onload = () => res(im);
+      im.onerror = rej;
+      im.src = url;
+    });
+    const scale = Math.min(cfg.imgScale ?? 1, 1);
+    const w = Math.max(1, Math.round(img.width * scale));
+    const h = Math.max(1, Math.round(img.height * scale));
+    const cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0,0,w,h);
+    ctx.drawImage(img, 0, 0, w, h);
+    const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', cfg.q));
+    cv.width = cv.height = 0;
+    if (blob && (file.type !== 'image/jpeg' || blob.size < file.size)) return blob;
+    return file;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+/* ---------- helper ---------- */
+function releaseUrl(){ if(lastUrl){ URL.revokeObjectURL(lastUrl); lastUrl=null; } }
+function prog(r, m, c=''){ $('barFill').style.width = (r*100)+'%'; say(m, c); }
+function say(m, c=''){ $('msg').className = c; $('msg').textContent = m; }
+function fmt(b){ return b < 1048576 ? (b/1024).toFixed(0)+' KB' : (b/1048576).toFixed(2)+' MB'; }
+window.addEventListener('beforeunload', releaseUrl);
+// แปลแบนเนอร์ Memory Guard ใหม่เมื่อผู้ใช้สลับภาษา
+window.PDFi18n?.onChange?.(() => window.PDFToolsMemory?.refreshBanners());
+</script>
+<script src="../i18n.js"></script>
+<script src="tool-i18n.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

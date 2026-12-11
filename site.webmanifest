@@ -1,0 +1,56 @@
+{
+  "name": "krismekriss PDF Tools",
+  "short_name": "PDF Tools",
+  "description": "รวมเครื่องมือจัดการไฟล์ PDF ออนไลน์ฟรี รวมไฟล์ แยกไฟล์ บีบอัด แก้ไข เซ็นเอกสาร ประมวลผลในเครื่อง ปลอดภัย 100%",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e9e6f2",
+  "theme_color": "#167d78",
+  "lang": "th",
+  "dir": "ltr",
+  "categories": ["utilities", "productivity", "business"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    {
+      "src": "/og-image.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "หน้าแรก krismekriss PDF Tools — เครื่องมือจัดการไฟล์ PDF ครบวงจร"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "รวมไฟล์ PDF",
+      "short_name": "รวม PDF",
+      "description": "รวมไฟล์ PDF หลายไฟล์เป็นไฟล์เดียว",
+      "url": "/choose/merge.html",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "แยกไฟล์ PDF",
+      "short_name": "แยก PDF",
+      "description": "แยกหน้า PDF ออกเป็นไฟล์แยกทีละไฟล์",
+      "url": "/choose/split.html",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "บีบอัด PDF",
+      "short_name": "บีบอัด PDF",
+      "description": "ลดขนาดไฟล์ PDF ให้เล็กลง",
+      "url": "/choose/compress.html",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

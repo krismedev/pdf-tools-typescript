@@ -1,0 +1,78 @@
+/* ==========================================================================
+   compress.css — Memory Guard banner + shared fallbacks for compress.html
+   (หน้านี้ใช้สไตล์ inline เป็นหลัก ไฟล์นี้เพิ่มเฉพาะสิ่งที่ต้องใช้ร่วมกัน)
+   ========================================================================== */
+:root {
+  --primary: #0071E3;
+  --primary-hover: #0076DF;
+  --ink: #1D1D1F;
+  --ink-secondary: #424245;
+  --sub: #6E6E73;
+  --red: #FF3B30;
+  --red-dark: #D70015;
+}
+
+/* ---------- Memory Guard banner (memory-guard.js) ---------- */
+.memguard {
+  display: block;
+  width: min(100%, 720px);
+  margin: 0 auto 16px;
+  padding: 14px 18px;
+  border: 1px solid #f0d49b;
+  border-radius: 14px;
+  background: #fffaf0;
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.55;
+  text-align: left;
+}
+.memguard[data-level="danger"] {
+  border-color: #f3b3ae;
+  background: #fff5f4;
+}
+.memguard-title {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 650;
+  color: #8a5a00;
+}
+.memguard[data-level="danger"] .memguard-title {
+  color: var(--red-dark);
+}
+.memguard-body {
+  margin: 6px 0 0;
+  color: var(--sub);
+}
+.memguard-tips {
+  margin: 8px 0 0;
+  color: var(--ink-secondary);
+  font-size: 13px;
+}
+.memguard-tip {
+  display: block;
+  position: relative;
+  padding-left: 16px;
+}
+.memguard-tip::before {
+  content: "•";
+  position: absolute;
+  left: 4px;
+  color: var(--sub);
+}
+.memguard-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--primary);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.memguard-link:hover {
+  text-decoration: underline;
+}
+
+/* ที่วางแบนเนอร์ใน .stage (เหนือรายการไฟล์) */
+#memGuardSlot .memguard {
+  width: 100%;
+  margin: 0 0 18px;
+}

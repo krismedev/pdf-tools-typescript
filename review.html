@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F5F5F7">
+  <meta name="google-adsense-account" content="ca-pub-6820575619799201">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6820575619799201" crossorigin="anonymous"></script>
+  <title data-title-th="รีวิวและแนะนำ PDF Tools — แบ่งปันความคิดเห็น" data-title-en="Review & Feedback — PDF Tools">รีวิวและแนะนำ PDF Tools — แบ่งปันความคิดเห็น</title>
+  <meta name="description" content="ส่งรีวิว แจ้งปัญหาการใช้งาน และแนะนำฟีเจอร์ใหม่สำหรับเครื่องมือจัดการ PDF บน pdf-tools.kitsana.link">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pdf-tools.kitsana.link/review.html">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F5F5F7;
+      --surface: #FFFFFF;
+      --ink: #1D1D1F;
+      --ink-2: #424245;
+      --sub: #6E6E73;
+      --line: #D2D2D7;
+      --line-subtle: #E5E5EA;
+      --blue: #0071E3;
+      --blue-hover: #0077ED;
+      --radius-card: 20px;
+      --radius-pill: 980px;
+      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Kanit", "Sarabun", "Noto Sans Thai", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    main {
+      width: min(800px, calc(100% - 32px));
+      margin: 36px auto 64px;
+      padding: 32px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      margin-bottom: 20px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      transition: background-color .15s ease;
+    }
+
+    .back:hover {
+      background: #E8E8ED;
+      text-decoration: none;
+    }
+
+    .back:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    .lang-switch {
+      display: flex;
+      justify-content: flex-end;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .lang-switch button {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+      background: var(--surface);
+      color: var(--sub);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .lang-switch button.is-active {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: #fff;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3.5vw, 30px);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 20px;
+      color: var(--sub);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .info-box {
+      padding: 16px 18px;
+      background: var(--bg);
+      border: 1px solid var(--line-subtle);
+      border-radius: 14px;
+    }
+
+    .info-box h2 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .info-box p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    iframe {
+      display: block;
+      width: 100%;
+      min-height: 1560px;
+      border: 1px solid var(--line-subtle);
+      border-radius: 14px;
+    }
+
+    .contact-card {
+      margin-top: 24px;
+      padding: 18px 20px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--sub);
+    }
+
+    .page-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--sub);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-links a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      main {
+        margin: 20px auto 44px;
+        padding: 20px 16px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <div class="lang-switch" role="group" aria-label="เลือกภาษา / Language">
+      <button type="button" data-lang-switch="th" aria-pressed="true" lang="th">ไทย</button>
+      <button type="button" data-lang-switch="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+
+    <div class="th-block">
+      <a class="back" href="./">← กลับหน้าแรก</a>
+      <h1>รีวิวและแนะนำ PDF Tools</h1>
+      <p>ขอบคุณที่ช่วยแบ่งปันความคิดเห็น ข้อเสนอแนะของคุณช่วยให้เราพัฒนาเครื่องมือ PDF ที่ทำงานในเครื่องอย่างปลอดภัยให้ดียิ่งขึ้นสำหรับทุกคน</p>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <h2>🛠️ แจ้งปัญหาการใช้งาน</h2>
+          <p>หากพบเครื่องมือทำงานช้า ไฟล์บางรูปแบบเปิดไม่ได้ หรือแสดงผลผิดเพี้ยนบนมือถือ สามารถแจ้งรายละเอียดเบราว์เซอร์ที่ใช้ได้ทันที</p>
+        </div>
+        <div class="info-box">
+          <h2>💡 เสนอฟีเจอร์ใหม่</h2>
+          <p>ต้องการเครื่องมือจัดการเอกสารเพิ่มเติม เช่น รูปแบบไฟล์ใหม่ หรือการปรับแต่งพิเศษ สามารถเสนอไอเดียเข้ามาได้เลย</p>
+        </div>
+        <div class="info-box">
+          <h2>🔒 ไม่ต้องส่งไฟล์จริง</h2>
+          <p>แบบฟอร์มนี้ใช้รับความคิดเห็นทั่วไปเท่านั้น ไม่ต้องแนบเอกสารส่วนตัวหรือไฟล์ความลับใดๆ</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="en-block" hidden lang="en">
+      <a class="back" href="./">← Back to home</a>
+      <h1>Review &amp; Feedback — PDF Tools</h1>
+      <p>Thank you for sharing your feedback. Your suggestions help us make these privacy-focused PDF tools better for everyone.</p>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <h2>🛠️ Report a problem</h2>
+          <p>If a tool is slow, a file format cannot be opened, or something looks wrong on mobile, please include your browser details.</p>
+        </div>
+        <div class="info-box">
+          <h2>💡 Suggest a feature</h2>
+          <p>Let us know if you would like additional document tools, file formats, or customization options.</p>
+        </div>
+        <div class="info-box">
+          <h2>🔒 No need to share files</h2>
+          <p>This form is for general feedback. Please do not attach personal documents or confidential files.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="th-block">แบบฟอร์มรีวิวด้านล่างเป็นแบบฟอร์มภายนอกของ Google</p>
+    <p class="en-block" lang="en" hidden>The embedded Google feedback form is currently in Thai, but you can submit your feedback in English.</p>
+    <iframe
+      src="https://docs.google.com/forms/d/e/1FAIpQLScc7yuM56LrdbWRsWiscuJVTu2zER2iYfZVpXxRkcbm41kXQA/viewform?embedded=true"
+      title="แบบฟอร์มรีวิว PDF Tools" height="1560" loading="lazy">กำลังโหลดแบบฟอร์มรีวิว PDF Tools…</iframe>
+
+    <div class="contact-card">
+      <strong class="th-block" style="color: var(--ink); display: block; margin-bottom: 6px;">✉️ ช่องทางการติดต่อโดยตรง</strong>
+      <strong class="en-block" lang="en" hidden style="color: var(--ink); display: block; margin-bottom: 6px;">✉️ Direct Contact</strong>
+      <span class="th-block">หากต้องการสอบถาม แจ้งปัญหาการใช้งาน หรือส่งข้อเสนอแนะเพิ่มเติม สามารถติดต่อผู้พัฒนาได้ที่อีเมล:</span>
+      <span class="en-block" lang="en" hidden>For questions, bug reports, or additional suggestions, contact the developer by email:</span>
+      <a href="mailto:kttforwork@gmail.com" style="color: var(--blue); font-weight: 500; text-decoration: none;">kttforwork@gmail.com</a>
+      <span class="th-block">หรือดูข้อมูลเพิ่มเติมได้ที่</span><span class="en-block" lang="en" hidden> or visit </span>
+      <a href="https://site.kitsana.link/" target="_blank" rel="noopener" style="color: var(--blue); font-weight: 500; text-decoration: none;">site.kitsana.link</a>
+    </div>
+
+    <div class="pdf-ad-slot" data-ad-slot="info_bottom"></div>
+
+    <footer class="page-footer">
+      <span>© 2026 pdf-tools.kitsana.link</span>
+      <div class="footer-links">
+        <a href="./"><span class="th-block">หน้าแรก</span><span class="en-block" lang="en" hidden>Home</span></a>
+        <a href="about.html"><span class="th-block">เกี่ยวกับเรา</span><span class="en-block" lang="en" hidden>About</span></a>
+        <a href="privacy.html"><span class="th-block">ความเป็นส่วนตัว</span><span class="en-block" lang="en" hidden>Privacy</span></a>
+        <a href="choose/terms.html"><span class="th-block">ข้อกำหนดการใช้งาน</span><span class="en-block" lang="en" hidden>Terms</span></a>
+        <a href="contact.html"><span class="th-block">ติดต่อเรา</span><span class="en-block" lang="en" hidden>Contact</span></a>
+      </div>
+    </footer>
+  </main>
+<script src="i18n.js"></script>
+<script>
+(() => {
+  const i18n = window.PDFi18n;
+  if (!i18n) return;
+  const sync = lang => {
+    const isEnglish = lang === 'en';
+    document.querySelectorAll('.th-block').forEach(el => { el.hidden = isEnglish; });
+    document.querySelectorAll('.en-block').forEach(el => { el.hidden = !isEnglish; });
+    const form = document.querySelector('iframe');
+    if (form) {
+      form.title = isEnglish ? 'PDF Tools feedback form' : 'แบบฟอร์มรีวิว PDF Tools';
+    }
+  };
+  i18n.onChange(sync);
+})();
+</script>
+<script src="ads-config.js" defer></script>
+<script src="ads.js" defer></script>
+<script src="cookie-consent.js" defer></script>
+</body>
+
+</html>

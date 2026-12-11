@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="google-adsense-account" content="ca-pub-6820575619799201">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6820575619799201" crossorigin="anonymous"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-title-th="รวมไฟล์ PDF ออนไลน์ ฟรี — รวมเอกสาร PDF หลายไฟล์เป็นไฟล์เดียว | krismekriss" data-title-en="Merge PDF Files Online — Free PDF Merger">รวมไฟล์ PDF ออนไลน์ ฟรี — รวมเอกสาร PDF หลายไฟล์เป็นไฟล์เดียว | krismekriss</title>
+<meta name="description" content="รวมไฟล์ PDF หลายไฟล์เข้าด้วยกันเป็นเอกสารเดียวได้ง่ายๆ ลากสลับลำดับหน้าได้ ฟรี ไม่มีลายน้ำ ประมวลผลในเบราว์เซอร์ ปลอดภัย 100%">
+<meta name="keywords" content="รวมไฟล์ pdf, merge pdf ออนไลน์, รวม pdf หลายไฟล์, รวมเอกสาร pdf ฟรี, pdf merger">
+<meta name="robots" content="index, follow">
+<meta name="author" content="krismekriss">
+<meta name="theme-color" content="#167d78">
+<meta property="og:type" content="website">
+<meta property="og:title" content="รวมไฟล์ PDF ออนไลน์ ฟรี — รวมเอกสาร PDF หลายไฟล์เป็นไฟล์เดียว">
+<meta property="og:description" content="รวมไฟล์ PDF หลายไฟล์เข้าด้วยกันเป็นเอกสารเดียวได้ง่ายๆ ลากสลับลำดับหน้าได้ ฟรี ไม่มีลายน้ำ ประมวลผลในเบราว์เซอร์ ปลอดภัย 100%">
+<meta property="og:locale" content="th_TH">
+<meta property="og:site_name" content="krismekriss PDF Tools">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="รวมไฟล์ PDF ออนไลน์ ฟรี — รวมเอกสาร PDF หลายไฟล์เป็นไฟล์เดียว">
+<meta name="twitter:description" content="รวมไฟล์ PDF หลายไฟล์เข้าด้วยกันเป็นเอกสารเดียวได้ง่ายๆ ลากสลับลำดับหน้าได้ ฟรี ไม่มีลายน้ำ ประมวลผลในเบราว์เซอร์ ปลอดภัย 100%">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "รวมไฟล์ PDF ออนไลน์ (PDF Merger)",
+  "description": "รวมไฟล์ PDF หลายไฟล์เข้าด้วยกันเป็นเอกสารเดียว จัดเรียงลำดับไฟล์ได้อิสระ ปลอดภัยในเครื่อง",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "THB"
+  }
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="pdf-render-utils.js"></script>
+<style>
+:root {
+  --primary: #0071E3;
+  --primary-hover: #0076DF;
+  --bg: #F5F5F7;
+  --surface: #FFFFFF;
+  --surface-alt: #F5F5F7;
+  --ink: #1D1D1F;
+  --ink-secondary: #424245;
+  --sub: #6E6E73;
+  --muted: #86868B;
+  --line: #D2D2D7;
+  --line-subtle: #E5E5EA;
+  --line-translucent: rgba(0, 0, 0, 0.16);
+  --red: #FF3B30;
+  --red-dark: #D70015;
+  --green: #34C759;
+  --radius-card: 20px;
+  --radius-pill: 980px;
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.07), 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 8% 12%,rgba(255,255,255,.9),transparent 28%),radial-gradient(circle at 92% 8%,rgba(170,226,220,.78),transparent 30%),radial-gradient(circle at 82% 92%,rgba(192,185,238,.58),transparent 34%),linear-gradient(135deg,#dceceb 0%,#e9e6f2 48%,#d8e9e4 100%);color:var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Noto Sans Thai", system-ui, sans-serif;height:100vh;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.3) 42%,transparent 62%);transform:translateX(-100%);animation:light-sweep 12s ease-in-out infinite;z-index:10}
+@keyframes light-sweep{0%,35%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;}}
+
+/* ---------- topbar ---------- */
+.top {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  background: rgba(250, 250, 252, 0.88);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+.logo {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.logo i { color: var(--primary); font-style: normal; font-weight: 400; }
+.logo i{color:var(--red);font-style:normal}
+.nav{display:flex;gap:34px;font-size:15px;font-weight:600}
+.nav a{text-decoration:none;color:inherit;cursor:pointer}
+.nav a.active,.nav a:hover{color:var(--red)}
+
+/* ---------- layout ---------- */
+.main{display:flex;height:calc(100vh - 72px);gap:14px;padding:14px}
+.stage{flex:1;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.62);border-radius:24px;position:relative;overflow:auto;padding:40px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.side{width:430px;background:rgba(255,255,255,.54);border:1px solid rgba(255,255,255,.76);border-radius:24px;display:flex;flex-direction:column;box-shadow:0 18px 42px rgba(43,87,89,.14),inset 0 1px 0 rgba(255,255,255,.82);backdrop-filter:blur(22px) saturate(130%);-webkit-backdrop-filter:blur(22px) saturate(130%);overflow:hidden}
+
+/* ---------- empty ---------- */
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
+.empty .ic{font-size:64px;margin-bottom:18px}
+.empty h2{margin:0 0 10px;font-size:24px}
+.empty p{margin:0 0 24px;color:var(--sub);font-size:15px}
+.pickbtn{background:linear-gradient(135deg,var(--red),#ed6b5a);color:#fff;border:0;border-radius:13px;padding:16px 40px;
+  font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.pickbtn:hover{background:var(--red-dark)}
+.stage.over{outline:3px dashed var(--red);outline-offset:-16px;background:#fff5f5}
+
+/* ---------- thumbs ---------- */
+.grid{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start}
+.thumb{width:252px;background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.78);border-radius:18px;padding:16px;cursor:grab;
+  box-shadow:0 10px 24px rgba(43,87,89,.1),inset 0 1px 0 rgba(255,255,255,.82);text-align:center;position:relative;transition:.2s;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.thumb:hover{box-shadow:0 16px 30px rgba(43,87,89,.16),inset 0 1px 0 rgba(255,255,255,.9);transform:translateY(-3px)}
+.thumb.dragging{opacity:.35}
+.thumb.ins-l{box-shadow:-4px 0 0 var(--red),0 2px 10px rgba(0,0,0,.09)}
+.thumb.ins-r{box-shadow:4px 0 0 var(--red),0 2px 10px rgba(0,0,0,.09)}
+.thumb canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}
+.thumb .ph{height:290px;display:grid;place-items:center;color:var(--sub);
+  border:1px solid var(--line);border-radius:8px;font-size:14px;background:rgba(255,255,255,.45)}
+.thumb .fn{margin-top:12px;font-size:13.5px;color:var(--sub);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thumb .sz{font-size:12.5px;color:#98a2b3;margin-top:4px}
+.thumb .ord{position:absolute;top:-10px;left:-10px;width:30px;height:30px;border-radius:50%;
+  background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700;
+  box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.thumb .x{position:absolute;top:-10px;right:-10px;width:30px;height:30px;border-radius:50%;
+  background:#fff;border:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.15);
+  cursor:pointer;font-size:14px;color:var(--sub)}
+.thumb .x:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.thumb .mv{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.thumb .mv button{width:34px;height:30px;border:1px solid var(--line);background:rgba(255,255,255,.64);
+  border-radius:8px;cursor:pointer;font-size:13px;color:var(--sub)}
+.thumb .mv button:hover:not(:disabled){border-color:var(--red);color:var(--red)}
+.thumb .mv button:disabled{opacity:.3;cursor:not-allowed}
+
+/* ---------- floating tools ---------- */
+.tools{position:fixed;top:118px;right:462px;display:none;flex-direction:column;gap:14px;
+  align-items:center;z-index:5}
+.fab{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--red),#ed6b5a);color:#fff;border:0;
+  font-size:30px;cursor:pointer;box-shadow:0 4px 14px rgba(229,50,45,.45);
+  display:grid;place-items:center;position:relative}
+.fab:hover{background:var(--red-dark)}
+.fab .badge{position:absolute;top:-8px;left:-8px;background:#111;color:#fff;font-size:12px;
+  width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.fab.sm{width:46px;height:46px;background:rgba(255,255,255,.68);color:var(--ink);border:1px solid var(--line);
+  box-shadow:0 8px 18px rgba(43,87,89,.12);font-size:16px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.fab.sm:hover{border-color:var(--red);color:var(--red);background:#fff}
+
+/* ---------- side ---------- */
+.side h1{margin:0;padding:30px 28px;font-size:29px;font-weight:700;text-align:center;
+  border-bottom:1px solid var(--line);color:#12363d}
+.side .body{flex:1;overflow:auto;padding:24px 28px}
+.tip{background:var(--blue-soft);border:1px solid rgba(255,255,255,.68);border-radius:14px;padding:16px 18px;color:#176260;
+  font-size:14.5px;line-height:1.65;display:flex;gap:10px}
+.stat{margin-top:20px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.3);box-shadow:0 8px 18px rgba(43,87,89,.06)}
+.stat div{display:flex;justify-content:space-between;padding:13px 16px;font-size:14.5px}
+.stat div+div{border-top:1px solid var(--line)}
+.stat b{font-weight:700}
+
+.foot{padding:22px 28px 30px;border-top:1px solid var(--line);background:rgba(255,255,255,.22)}
+#bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;display:none;margin-bottom:12px}
+#bar i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
+#msg{font-size:14px;color:var(--sub);min-height:20px;margin-bottom:12px}
+#msg.ok{color:var(--green)} #msg.err{color:var(--red)}
+#go{width:100%;background:linear-gradient(135deg,var(--red),#ed6b5a);color:#fff;border:0;border-radius:14px;padding:20px;
+  font:inherit;font-size:20px;font-weight:700;cursor:pointer;display:flex;
+  align-items:center;justify-content:center;gap:14px}
+#go:hover:not(:disabled){background:var(--red-dark)}
+#go:disabled{background:#d5d8dd;cursor:not-allowed}
+.result{background:#e9f9f0;border:1px solid #bfe8d3;border-radius:12px;padding:16px;
+  margin-bottom:14px;display:none}
+.result b{display:block;font-size:15px;margin-bottom:6px;word-break:break-all}
+.result .st{font-size:13.5px;color:var(--sub);line-height:1.7}
+.result a{display:block;margin-top:12px;background:var(--green);color:#fff;text-align:center;
+  border-radius:10px;padding:12px;text-decoration:none;font-weight:700;font-size:15px}
+
+@media(max-width:1000px){
+  body{overflow:auto;height:auto}.main{flex-direction:column;height:auto}
+  .side{width:100%;border-left:0;border-top:1px solid var(--line)}
+  .stage{min-height:55vh}.tools{display:none!important}.nav{display:none}
+  .thumb{width:100%}
+}
+
+/* ── Apple UX Override (unified across all tools) ──────────────── */
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Noto Sans Thai","Sarabun",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:4px}
+.top{
+  height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:0 20px;
+  background:rgba(250,250,252,0.88);
+  backdrop-filter:saturate(180%) blur(24px);
+  -webkit-backdrop-filter:saturate(180%) blur(24px);
+  border-bottom:1px solid rgba(0,0,0,0.08);
+  position:sticky;top:0;z-index:60;
+}
+.logo,.brand{
+  color:var(--ink);font-size:17px;font-weight:600;
+  letter-spacing:-0.025em;text-decoration:none;white-space:nowrap;
+}
+.logo i,.brand i{color:var(--primary);font-style:normal;font-weight:400}
+.backhome{
+  display:grid;place-items:center;width:34px;height:34px;
+  border:1px solid var(--line);border-radius:10px;background:var(--surface);
+  color:var(--ink);text-decoration:none;flex:none;
+  transition:background .15s ease,border-color .15s ease;
+}
+.backhome:hover{background:var(--surface-alt);border-color:var(--muted)}
+.backhome svg{width:18px;height:18px}
+.menubtn{
+  width:36px;height:36px;display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:10px;background:var(--surface);
+  color:var(--ink);cursor:pointer;font-size:17px;flex:none;
+  transition:background .15s ease,border-color .15s ease;
+}
+.menubtn:hover{background:var(--surface-alt);border-color:var(--muted)}
+.menubtn svg{width:18px;height:18px}
+/* progress bar */
+#bar{height:4px;background:var(--surface-alt);border-radius:var(--radius-pill);overflow:hidden;display:none;margin-bottom:12px}
+#bar i{display:block;height:100%;width:0;background:var(--primary);border-radius:var(--radius-pill);transition:width .2s ease}
+#go,button[id="go"],.pickbtn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:0 28px;border:0;
+  border-radius:var(--radius-pill);background:var(--primary);
+  color:#fff;font-size:16px;font-weight:500;
+  letter-spacing:-0.01em;cursor:pointer;width:100%;
+  transition:background .18s ease,box-shadow .18s ease,transform .14s ease;
+}
+#go:hover:not(:disabled),.pickbtn:hover{
+  background:var(--primary-hover);
+  box-shadow:0 4px 16px rgba(0,113,227,0.3);
+}
+#go:disabled{background:var(--line-strong);cursor:not-allowed;opacity:.6}
+.opt{
+  padding:16px 18px;border:1.5px solid var(--line-subtle);
+  border-radius:14px;cursor:pointer;position:relative;
+  transition:border-color .15s ease,background .15s ease;
+  background:var(--surface);margin-bottom:10px;
+}
+.opt:hover{border-color:var(--line);background:var(--surface-alt)}
+.opt.sel{background:var(--primary-pale);border-color:var(--primary)}
+.opt b{display:block;color:var(--ink);font-size:14.5px;font-weight:600;letter-spacing:-0.015em}
+.opt.sel b{color:var(--primary)}
+.opt span{display:block;color:var(--sub);font-size:13px;margin-top:3px;line-height:1.4}
+.opt .tick{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--primary);color:#fff;display:none;place-items:center;font-size:12px}
+.opt.sel .tick{display:grid}
+.result{
+  background:rgba(52,199,89,0.07);border:1px solid rgba(52,199,89,0.3);
+  border-radius:14px;padding:16px;margin-bottom:14px;display:none;
+}
+.result b{display:block;font-size:15px;margin-bottom:6px;word-break:break-all;color:var(--ink)}
+.result .st{font-size:13px;color:var(--sub);line-height:1.6}
+.result a{
+  display:block;margin-top:12px;background:var(--green);color:#fff;
+  text-align:center;border-radius:var(--radius-pill);padding:12px;
+  text-decoration:none;font-weight:500;font-size:15px;
+  transition:opacity .15s ease,transform .14s ease;
+}
+.result a:hover{opacity:.9;transform:translateY(-1px)}
+#msg{font-size:13.5px;color:var(--sub);min-height:20px;margin-bottom:12px;line-height:1.4}
+#msg.ok{color:var(--green);font-weight:500}
+#msg.err{color:var(--red);font-weight:500}
+.thumb{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.04);transition:all .18s ease;
+}
+.thumb:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,0.08);border-color:rgba(0,113,227,0.4)}
+/* ---------- Google Material Symbols Icons ---------- */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: 400;
+  font-style: normal;
+  font-size: 24px;
+  display: inline-block;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  vertical-align: middle;
+}
+.material-icon { font-size: 20px; vertical-align: middle; }
+.material-icon.md  { font-size: 24px; }
+.material-icon.lg  { font-size: 32px; }
+.material-icon.xl  { font-size: 48px; }
+.material-icon.bold { font-weight: 700; }
+.material-icon.filled { font-variation-settings: 'FILL' 1; }
+</style>
+  <link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+
+<div class="top">
+  <a class="backhome" href="../index.html" aria-label="กลับไปหน้าเลือกเครื่องมือ"><svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7M8 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="logo">PDF<i>♥</i>Kitstop</div><button class="menubtn" type="button" aria-label="เมนู"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/></svg></button>
+  <nav class="nav">
+    <a href="#" class="active">MERGE PDF</a>
+    <a href="#">SPLIT PDF</a>
+    <a href="#">COMPRESS PDF</a>
+    <a href="#">UNLOCK PDF</a>
+  </nav>
+</div>
+
+<div class="main">
+  <div class="stage" id="stage">
+    <div class="empty" id="empty">
+      <div>
+        <div class="ic">📑</div>
+        <h2>ลากไฟล์ PDF มาวางที่นี่</h2>
+        <p>รวมหลายไฟล์เป็นเล่มเดียว • ประมวลผลในเครื่องคุณ 100%</p>
+        <button class="pickbtn" id="pick1">เลือกไฟล์ PDF</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="tools" id="tools">
+    <button class="fab" id="fab" title="เพิ่มไฟล์"><span class="badge" id="badge">0</span>+</button>
+    <button class="fab sm" id="sortAZ" title="เรียงตามชื่อ A-Z">A↓Z</button>
+    <button class="fab sm" id="reverse" title="กลับลำดับ">⇅</button>
+    <button class="fab sm" id="clear" title="ล้างทั้งหมด">🗑</button>
+  </div>
+
+  <aside class="side">
+    <h1>Merge PDF</h1>
+    <div class="body">
+      <div class="tip">ℹ️ ต้องการเปลี่ยนลำดับไฟล์ ให้ลากการ์ดสลับตำแหน่งได้เลย หรือกดปุ่ม ‹ › ใต้การ์ด</div>
+      <div class="stat">
+        <div><span>จำนวนไฟล์</span><b id="sFiles">0</b></div>
+        <div><span>จำนวนหน้ารวม</span><b id="sPages">0</b></div>
+        <div><span>ขนาดรวม</span><b id="sSize">0 KB</b></div>
+      </div>
+    </div>
+    <div class="foot">
+      <div class="result" id="result">
+        <b id="rName">merged.pdf</b>
+        <div class="st" id="rInfo"></div>
+        <a id="dl" download>⤓ ดาวน์โหลดไฟล์</a>
+      </div>
+      <div id="bar"><i id="barFill"></i></div>
+      <div id="msg"></div>
+      <button id="go" disabled>Merge PDF <span>➜</span></button>
+    </div>
+  </aside>
+</div>
+
+  <!-- Tool Info & FAQ Section (High-Value Content for Users, SEO & AdSense) -->
+  <section class="tool-info-section" aria-label="ข้อมูลและคู่มือการใช้งาน">
+    <div class="tool-info-grid">
+      <div class="tool-info-card">
+        <h3>📖 วิธีใช้งาน รวมไฟล์ PDF ออนไลน์</h3>
+        <ol>
+        <li>คลิก "เลือกไฟล์ PDF" หรือลากไฟล์เอกสาร PDF หลายไฟล์มาวางในพื้นที่ทำงาน</li>
+        <li>จัดเรียงลำดับไฟล์ตามที่ต้องการโดยการลากการ์ดหรือกดปุ่มเรียงลำดับ</li>
+        <li>กดปุ่ม "รวมไฟล์ PDF" เพื่อประมวลผลทันทีในหน่วยความจำของเบราว์เซอร์</li>
+        <li>กดปุ่มดาวน์โหลดเพื่อรับไฟล์ PDF รวมเล่มเดียวสมบูรณ์แบบ</li>
+        </ol>
+      </div>
+      <div class="tool-info-card">
+        <h3>🛡️ ความเป็นส่วนตัว 100% ประมวลผลในเครื่อง</h3>
+        <p>การรวมไฟล์ PDF ทำงานผ่านเทคโนโลยี WebAssembly บนเบราว์เซอร์ของคุณโดยตรง ไม่มีการส่งไฟล์ขึ้นสู่เซิร์ฟเวอร์ภายนอก ช่วยรักษาความลับของเอกสารและรวดเร็วทันใจ</p>
+        <p>เอกสารทั้งหมดของคุณจะถูกประมวลผลผ่าน WebAssembly ภายในหน่วยความจำของเว็บเบราว์เซอร์เท่านั้น ปราศจากการส่งข้อมูลขึ้นสู่เซิร์ฟเวอร์ภายนอก มั่นใจได้ในความปลอดภัยของข้อมูลความลับสูงสุด</p>
+      </div>
+    </div>
+
+    <div class="tool-faq-wrap">
+      <h2>❓ คำถามที่พบบ่อย (FAQ)</h2>
+    <div class="faq-item">
+      <h4>รวมไฟล์ PDF จำกัดจำนวนไฟล์หรือไม่?</h4>
+      <p>ไม่มีการจำกัดจำนวนไฟล์ คุณสามารถรวมเอกสารกี่ไฟล์ก็ได้ขึ้นอยู่กับหน่วยความจำของอุปกรณ์</p>
+    </div>
+    <div class="faq-item">
+      <h4>คุณภาพของเอกสารที่รวมแล้วจะลดลงหรือไม่?</h4>
+      <p>คุณภาพตัวอักษร เวกเตอร์ และรูปภาพจะคงเดิมเหมือนต้นฉบับ 100% ไม่มีการลดทอนความละเอียด</p>
+    </div>
+    <div class="faq-item">
+      <h4>รองรับบนสมาร์ตโฟนและแท็บเล็ตหรือไม่?</h4>
+      <p>ใช้งานได้ทันทีบนทุกเบราว์เซอร์ทั้ง iPhone, iPad, Android, Mac และ Windows โดยไม่ต้องลงโปรแกรม</p>
+    </div>
+    </div>
+  </section>
+
+  <div class="tool-foot-nav">
+    <a class="backlink" href="../">← กลับไปเลือกเครื่องมือ</a>
+  </div>
+
+
+<input type="file" id="picker" accept="application/pdf" multiple hidden />
+
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+  '/vendor/pdf.worker.min.js';
+const { PDFDocument } = PDFLib;
+const $ = id => document.getElementById(id);
+
+let items = [];      // { id, file, thumb, pages }
+let dragId = null, lastUrl = null;
+
+/* ---------- 1) รับไฟล์: ลากวาง + คลิกเลือก ---------- */
+const stage = $('stage');
+$('pick1').onclick = e => { e.stopPropagation(); $('picker').click(); };
+$('fab').onclick    = () => $('picker').click();
+$('picker').onchange = e => { addFiles(e.target.files); $('picker').value = ''; };
+
+['dragenter','dragover'].forEach(ev => stage.addEventListener(ev, e => {
+  if (dragId) return;                       // ลากสลับการ์ดภายใน ไม่ต้องไฮไลต์
+  e.preventDefault(); stage.classList.add('over');
+}));
+['dragleave','drop'].forEach(ev => stage.addEventListener(ev, e => {
+  e.preventDefault(); stage.classList.remove('over');
+}));
+stage.addEventListener('drop', e => { if (!dragId) addFiles(e.dataTransfer.files); });
+window.addEventListener('dragover', e => e.preventDefault());
+window.addEventListener('drop',     e => e.preventDefault());
+
+async function addFiles(fl){
+  const pdfs = [...fl].filter(f =>
+    f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'));
+  if (!pdfs.length) return say('ไม่พบไฟล์ PDF ที่รองรับ','err');
+  for (const file of pdfs){
+    const it = { id: crypto.randomUUID(), file, thumb:null, pages:null };
+    items.push(it); render();
+    await makeThumb(it);
+  }
+  say('');
+}
+
+/* ---------- 2) thumbnail หน้าปกด้วย pdf.js ---------- */
+async function makeThumb(it){
+  try{
+    const buf = await it.file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
+    const page = await pdf.getPage(1);
+    const v1 = page.getViewport({ scale:1 });
+    const vp = page.getViewport({ scale: 290 / v1.height });
+    const cv = document.createElement('canvas');
+    cv.width = vp.width; cv.height = vp.height;
+    await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+    it.thumb = cv; it.pages = pdf.numPages;
+  }catch{ it.thumb = 'err'; it.pages = 'err'; }
+  render();
+}
+
+/* ---------- 3) render ---------- */
+function render(){
+  $('empty').style.display = items.length ? 'none' : 'grid';
+  $('tools').style.display = items.length ? 'flex' : 'none';
+  $('badge').textContent = items.length;
+
+  const g = $('grid'); g.innerHTML = '';
+  items.forEach((it,i) => {
+    const d = document.createElement('div');
+    d.className = 'thumb'; d.draggable = true; d.dataset.id = it.id;
+    d.innerHTML = `<div class="ord">${i+1}</div><button class="x" data-id="${it.id}">✕</button>`;
+
+    if (it.thumb instanceof HTMLCanvasElement) d.appendChild(it.thumb);
+    else {
+      const p = document.createElement('div'); p.className = 'ph';
+      p.textContent = it.thumb === 'err' ? '⚠ อ่านไฟล์ไม่ได้ / ถูกล็อก' : 'กำลังโหลดพรีวิว…';
+      d.appendChild(p);
+    }
+    const fn = document.createElement('div'); fn.className='fn';
+    fn.textContent = it.file.name; fn.title = it.file.name;
+    const sz = document.createElement('div'); sz.className='sz';
+    sz.textContent = `${typeof it.pages==='number' ? it.pages+' หน้า • ' : ''}${fmt(it.file.size)}`;
+    const mv = document.createElement('div'); mv.className='mv';
+    mv.innerHTML = `<button data-act="l" ${i===0?'disabled':''}>‹</button>
+                    <button data-act="r" ${i===items.length-1?'disabled':''}>›</button>`;
+    d.append(fn, sz, mv); g.appendChild(d);
+  });
+
+  const pg = items.filter(x=>typeof x.pages==='number').reduce((a,b)=>a+b.pages,0);
+  const sz = items.reduce((a,b)=>a+b.file.size,0);
+  $('sFiles').textContent = items.length;
+  $('sPages').textContent = pg;
+  $('sSize').textContent  = fmt(sz);
+  $('go').disabled = items.length < 1;
+  $('go').innerHTML = `Merge PDF${items.length?` (${items.length})`:''} <span>➜</span>`;
+}
+
+/* ---------- 4) ปุ่มบนการ์ด ---------- */
+$('grid').onclick = e => {
+  const x = e.target.closest('.x');
+  if (x){ items = items.filter(v => v.id !== x.dataset.id); return render(); }
+  const b = e.target.closest('.mv button'); if (!b) return;
+  const i = items.findIndex(v => v.id === e.target.closest('.thumb').dataset.id);
+  if (b.dataset.act === 'l' && i > 0)               [items[i-1],items[i]] = [items[i],items[i-1]];
+  if (b.dataset.act === 'r' && i < items.length-1)  [items[i+1],items[i]] = [items[i],items[i+1]];
+  render();
+};
+
+/* ---------- 5) ลากสลับลำดับการ์ด ---------- */
+const grid = $('grid');
+grid.addEventListener('dragstart', e => {
+  const t = e.target.closest('.thumb'); if(!t) return;
+  dragId = t.dataset.id; t.classList.add('dragging'); e.dataTransfer.effectAllowed='move';
+});
+grid.addEventListener('dragend', () => {
+  dragId = null;
+  grid.querySelectorAll('.thumb').forEach(t => t.classList.remove('dragging','ins-l','ins-r'));
+});
+grid.addEventListener('dragover', e => {
+  if (!dragId) return;
+  e.preventDefault();
+  const t = e.target.closest('.thumb');
+  grid.querySelectorAll('.thumb').forEach(x => x.classList.remove('ins-l','ins-r'));
+  if (!t || t.dataset.id === dragId) return;
+  const r = t.getBoundingClientRect();
+  t.classList.add(e.clientX > r.left + r.width/2 ? 'ins-r' : 'ins-l');
+});
+grid.addEventListener('drop', e => {
+  if (!dragId) return;
+  e.preventDefault(); e.stopPropagation();
+  const t = e.target.closest('.thumb');
+  if (!t || t.dataset.id === dragId) return;
+  const r = t.getBoundingClientRect();
+  const after = e.clientX > r.left + r.width/2;
+  const moved = items.splice(items.findIndex(v => v.id === dragId), 1)[0];
+  const to = items.findIndex(v => v.id === t.dataset.id);
+  items.splice(after ? to+1 : to, 0, moved);
+  dragId = null; render();
+});
+
+/* ---------- 6) เครื่องมือเสริม ---------- */
+$('sortAZ').onclick  = () => { items.sort((a,b)=>a.file.name.localeCompare(b.file.name,'th',{numeric:true})); render(); };
+$('reverse').onclick = () => { items.reverse(); render(); };
+$('clear').onclick   = () => { releaseUrl(); items=[]; $('result').style.display='none'; render(); say(''); };
+
+/* ---------- 7) รวมไฟล์ ---------- */
+$('go').onclick = async () => {
+  $('go').disabled = true;
+  $('result').style.display = 'none';
+  releaseUrl();
+  $('bar').style.display = 'block';
+
+  const before = items.reduce((a,b)=>a+b.file.size,0);
+  try{
+    const out = await PDFDocument.create();
+    let rasterizedFiles = 0;
+    for (let i = 0; i < items.length; i++){
+      prog(i/items.length, `กำลังรวม ${i+1}/${items.length} : ${items[i].file.name}`);
+      const loaded = await PDFToolsPdf.loadEditablePdf(await items[i].file.arrayBuffer());
+      const src = loaded.document;
+      if (loaded.rasterized) rasterizedFiles++;
+      (await out.copyPages(src, src.getPageIndices())).forEach(p => out.addPage(p));
+      await new Promise(r => setTimeout(r, 0));
+    }
+    out.setTitle('Merged PDF');
+    out.setProducer('Client-side PDF Tools');
+
+    const bytes = await out.save({ useObjectStreams:true });
+    const blob  = new Blob([bytes], { type:'application/pdf' });
+    const name  = `merged-${new Date().toISOString().slice(0,10)}.pdf`;
+
+    lastUrl = URL.createObjectURL(blob);
+    $('rName').textContent = name;
+    $('rInfo').innerHTML =
+      `รวม <b>${items.length}</b> ไฟล์ • <b>${out.getPageCount()}</b> หน้า<br>` +
+      `ขนาดไฟล์ผลลัพธ์: <b>${fmt(blob.size)}</b> (ต้นฉบับรวม ${fmt(before)})` +
+      (rasterizedFiles ? `<br>เรนเดอร์ไฟล์เข้ารหัสเป็นภาพ ${rasterizedFiles} ไฟล์` : '');
+    $('dl').href = lastUrl; $('dl').download = name;
+    $('result').style.display = 'block';
+    prog(1, '✓ เสร็จแล้ว — กดปุ่มดาวน์โหลดไฟล์', 'ok');
+
+  }catch(err){
+    say('✕ รวมไฟล์ไม่สำเร็จ: ' + err.message + ' (ไฟล์อาจถูกล็อกด้วยรหัสผ่าน)','err');
+  }finally{
+    $('go').disabled = false;
+    setTimeout(() => { $('bar').style.display='none'; $('barFill').style.width='0'; }, 1800);
+  }
+};
+
+/* ---------- helper ---------- */
+function releaseUrl(){ if(lastUrl){ URL.revokeObjectURL(lastUrl); lastUrl=null; } }
+function prog(r, m, c=''){ $('barFill').style.width = (r*100)+'%'; say(m, c); }
+function say(m, c=''){ $('msg').className = c; $('msg').textContent = m; }
+function fmt(b){ return b < 1048576 ? (b/1024).toFixed(0)+' KB' : (b/1048576).toFixed(2)+' MB'; }
+window.addEventListener('beforeunload', releaseUrl);
+render();
+</script>
+<script src="../i18n.js"></script>
+<script src="tool-i18n.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

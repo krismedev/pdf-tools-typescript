@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="google-adsense-account" content="ca-pub-6820575619799201">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6820575619799201" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5F5F7">
+<title data-title-th="ครอบตัด PDF ออนไลน์ ฟรี — Crop PDF" data-title-en="Crop PDF Online — Free PDF Cropper">ครอบตัด PDF ออนไลน์ ฟรี — Crop PDF</title>
+<meta name="description" content="ครอบตัดขอบหน้ากระดาษ PDF แบบลากกรอบพร้อมพรีวิวทันที หรือกำหนดระยะมิลลิเมตร ประมวลผลในเบราว์เซอร์">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link rel="stylesheet" href="tool.css">
+<script src="/vendor/pdf-lib.min.js" defer onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'"></script>
+<script src="/vendor/pdf.min.js" defer onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'"></script>
+<script src="pdf-render-utils.js"></script>
+<script src="../i18n.js"></script>
+<script src="tool-i18n.js"></script>
+<script src="memory-guard.js"></script>
+<script src="tool-page.js?v=crop-bilingual-guide-fix-20261201" defer></script>
+  <link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body data-tool="crop">
+<header class="top"><a class="brand" href="../">PDF <i>Tools</i></a><nav class="nav" aria-label="เมนูหลัก"><a href="../">หน้าแรก</a><button class="menubtn" type="button" aria-label="เปิดเมนูเครื่องมือ">☰</button></nav></header>
+<main class="workspace">
+  <section class="intro"><span class="eyebrow">เครื่องมือ PDF</span><h1><span id="toolIcon"></span> <span id="pageTitle"></span></h1><p id="pageDescription"></p></section>
+  <section class="panel" aria-label="ครอบตัด PDF">
+    <div class="dropzone" id="dropZone"><input id="fileInput" type="file" accept="application/pdf,.pdf" hidden><div><div class="dropicon" aria-hidden="true">📄</div><h2>วางไฟล์ PDF ที่นี่</h2><p>รองรับไฟล์ PDF ประมวลผลในเครื่องของคุณ</p><button class="btn" id="pickFile" type="button">เลือกไฟล์ PDF</button></div></div>
+    <div class="fileinfo" id="fileInfo" hidden><div><strong id="fileName"></strong><span id="fileSize"></span></div><button class="text-btn" id="removeFile" type="button">เอาไฟล์ออก</button></div>
+
+    <!-- Interactive crop preview (lazy-loaded by tool-page.js) -->
+    <section class="crop-tool" id="cropTool" aria-label="พรีวิวการครอบตัด" hidden>
+      <div class="crop-head">
+        <div>
+          <h2>ลากกรอบบนตัวอย่างเพื่อกำหนดพื้นที่ครอบตัด</h2>
+          <p id="cropHint">ลากบนหน้าเอกสารเพื่อสร้างกรอบใหม่ หรือลากมุม/ขอบของกรอบเพื่อปรับขนาด</p>
+        </div>
+        <div class="crop-nav">
+          <button class="crop-nav-btn" id="cropPrev" type="button" aria-label="หน้าก่อนหน้า" disabled>‹</button>
+          <span id="cropPageLabel" aria-live="polite">หน้า – / –</span>
+          <button class="crop-nav-btn" id="cropNext" type="button" aria-label="หน้าถัดไป" disabled>›</button>
+        </div>
+      </div>
+
+      <div class="crop-stage" id="cropStage">
+        <div class="crop-page" id="cropPage">
+          <canvas id="cropCanvas" aria-label="ภาพตัวอย่างหน้าเอกสารสำหรับครอบตัด"></canvas>
+          <div class="crop-overlay" id="cropOverlay">
+            <div class="crop-box" id="cropBox" tabindex="0" role="application" aria-label="กรอบครอบตัด ใช้ลูกศรเลื่อน และใช้ Shift กับลูกศรเพื่อปรับขนาด">
+              <span class="crop-handle" data-handle="n"></span>
+              <span class="crop-handle" data-handle="s"></span>
+              <span class="crop-handle" data-handle="w"></span>
+              <span class="crop-handle" data-handle="e"></span>
+              <span class="crop-handle" data-handle="nw"></span>
+              <span class="crop-handle" data-handle="ne"></span>
+              <span class="crop-handle" data-handle="sw"></span>
+              <span class="crop-handle" data-handle="se"></span>
+              <span class="crop-size" id="cropSize"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="crop-footer">
+        <p class="crop-summary" id="cropSummary" aria-live="polite">ยังไม่ได้ครอบตัด — ครอบคลุมทั้งหน้า</p>
+        <div class="crop-footer-actions">
+          <label class="crop-flag"><input type="checkbox" id="cropAllPages" checked> ใช้กรอบนี้กับทุกหน้า</label>
+          <button class="text-btn" id="cropReset" type="button">รีเซ็ตกรอบ</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="options" id="options"></div>
+    <div class="actions"><button class="btn run" id="runButton" type="button" disabled>ครอบตัดทุกหน้า</button><a class="download" id="downloadLink" hidden>ดาวน์โหลดผลลัพธ์</a></div>
+    <p class="status" id="status" role="status" aria-live="polite">เลือกไฟล์ PDF เพื่อเริ่มต้น</p>
+    <div class="privacy"><strong>เป็นส่วนตัว:</strong> ไฟล์ประมวลผลในเบราว์เซอร์ ไม่มีการอัปโหลด</div>
+  </section>
+
+  <!-- Tool Info & FAQ Section (High-Value Content for Users, SEO & AdSense) -->
+  <section class="tool-info-section" aria-label="ข้อมูลและคู่มือการใช้งาน">
+    <div class="tool-info-grid">
+      <div class="tool-info-card">
+        <h3>📖 วิธีใช้งาน ครอบตัด (Crop) หน้า PDF</h3>
+        <ol>
+        <li>เลือกไฟล์ PDF ที่ต้องการตัดขอบกระดาษ</li>
+        <li>กำหนดกรอบพื้นที่ครอบตัดที่ต้องการเก็บไว้ผ่านหน้าจอพรีวิว</li>
+        <li>เลือกนำไปใช้กับหน้าปัจจุบันหรือทุกหน้าในเอกสาร</li>
+        <li>กดปุ่มครอบตัดและดาวน์โหลดไฟล์ PDF ที่ตัดขอบเรียบร้อย</li>
+        </ol>
+      </div>
+      <div class="tool-info-card">
+        <h3>🛡️ ความเป็นส่วนตัว 100% ประมวลผลในเครื่อง</h3>
+        <p>ตัดขอบขาวส่วนเกิน ขอบเอกสารสแกน หรือปรับขนาดขอบกระดาษของ PDF ให้พอดีกับการอ่านบนแท็บเล็ตและอุปกรณ์พกพา</p>
+        <p>เอกสารทั้งหมดของคุณจะถูกประมวลผลผ่าน WebAssembly ภายในหน่วยความจำของเว็บเบราว์เซอร์เท่านั้น ปราศจากการส่งข้อมูลขึ้นสู่เซิร์ฟเวอร์ภายนอก มั่นใจได้ในความปลอดภัยของข้อมูลความลับสูงสุด</p>
+      </div>
+    </div>
+
+    <div class="tool-faq-wrap">
+      <h2>❓ คำถามที่พบบ่อย (FAQ)</h2>
+    <div class="faq-item">
+      <h4>สามารถเลือกตัดเฉพาะขอบขาวส่วนเกินได้หรือไม่?</h4>
+      <p>สามารถลากปรับขอบได้อย่างอิสระเพื่อตัดเฉพาะพื้นที่ว่างที่ไม่จำเป็นออก</p>
+    </div>
+    <div class="faq-item">
+      <h4>เนื้อหาภายในเอกสารจะสูญหายหรือไม่?</h4>
+      <p>เนื้อหาที่อยู่ในกรอบการตัดจะยังคงอยู่ครบถ้วนและคมชัดเหมือนเดิมทุกประการ</p>
+    </div>
+    <div class="faq-item">
+      <h4>นำการครอบตัดไปใช้กับทุกหน้าพร้อมกันได้หรือไม่?</h4>
+      <p>สามารถเลือกครอบตัดหน้าเดียวหรือใช้การตั้งค่าเดียวกันกับทุกหน้าในเอกสารได้</p>
+    </div>
+    </div>
+  </section>
+
+  <div class="tool-foot-nav">
+    <a class="backlink" href="../">← กลับไปเลือกเครื่องมือ</a>
+  </div>
+</main>
+<script src="menu.js"></script>
+</body>
+</html>
