@@ -461,6 +461,100 @@ h1, h2, h3, h4 {
   transform: scale(1.15);
 }
 
+.new-site-banner {
+  width: min(1145px, calc(100% - 48px));
+  margin: 28px auto 0;
+  padding: 16px 20px 16px 28px;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto 32px;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid var(--c-blue-border);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #F0F6FF 0%, #EAF2FF 100%);
+  color: #1E3A8A;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.08);
+}
+.new-site-banner-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--c-blue-solid);
+  color: #FFFFFF;
+}
+.new-site-banner-icon .ms-icon { font-size: 23px; }
+.new-site-banner-copy { min-width: 0; }
+.new-site-banner-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.new-site-banner-badge {
+  flex: none;
+  padding: 3px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--c-blue-solid);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.new-site-banner-title {
+  color: #1E40AF;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.new-site-banner-link {
+  margin: 3px 0 0;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.new-site-banner-link a {
+  color: #1D4ED8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+.new-site-banner-cta {
+  min-height: 42px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--c-blue-solid);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.18);
+  transition: filter 0.18s ease, transform 0.18s ease;
+}
+.new-site-banner-cta:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+.new-site-banner-cta .ms-icon { font-size: 17px; }
+.new-site-banner-close {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: #1E40AF;
+  cursor: pointer;
+}
+.new-site-banner-close:hover { background: rgba(37, 99, 235, 0.1); }
+.new-site-banner-close .ms-icon { font-size: 20px; }
+
 /* ==========================================================================
    Warm Sunlit Hero & Floating Search Bar
    ========================================================================== */
@@ -1590,6 +1684,7 @@ html:not([lang="en"]) .guide-en { display: none; }
   .result-status { display: none; }
   .home-guide-section { padding: 24px 18px; }
   .home-faq-list { grid-template-columns: 1fr; }
+  .new-site-banner { display: none; }
 }
 
 @media (max-width: 640px) {
@@ -1683,6 +1778,29 @@ html:not([lang="en"]) .guide-en { display: none; }
     </div>
   </div>
 </header>
+
+<aside class="new-site-banner" id="newSiteBanner" role="region" aria-labelledby="newSiteBannerTitle" data-i18n-attr-aria-label="newsite.region">
+  <span class="new-site-banner-icon" aria-hidden="true">
+    <span class="ms-icon filled">apps</span>
+  </span>
+  <div class="new-site-banner-copy">
+    <div class="new-site-banner-main">
+      <span class="new-site-banner-badge" data-i18n="newsite.badge">เว็บใหม่มาแล้ว</span>
+      <strong class="new-site-banner-title" id="newSiteBannerTitle" data-i18n="newsite.title">มีเว็บไซต์ใหม่แล้วนะ! LocalKit — รวม 571+ เครื่องมือในเบราว์เซอร์ ประมวลผลในเครื่อง 100%</strong>
+    </div>
+    <p class="new-site-banner-link">
+      <span data-i18n="newsite.visit">เข้าใช้งานได้ที่:</span>
+      <a href="https://localkit.kitsana.link/" target="_blank" rel="noopener noreferrer">https://localkit.kitsana.link/</a>
+    </p>
+  </div>
+  <a class="new-site-banner-cta" href="https://localkit.kitsana.link/" target="_blank" rel="noopener noreferrer">
+    <span data-i18n="newsite.cta">เข้าใช้งานเว็บใหม่</span>
+    <span class="ms-icon" aria-hidden="true">open_in_new</span>
+  </a>
+  <button class="new-site-banner-close" id="newSiteBannerClose" type="button" aria-label="ปิดประกาศเว็บไซต์ใหม่" data-i18n-attr-aria-label="newsite.close">
+    <span class="ms-icon" aria-hidden="true">close</span>
+  </button>
+</aside>
 
 <!-- Hero Section -->
 <section class="hero">
@@ -2553,6 +2671,12 @@ html:not([lang="en"]) .guide-en { display: none; }
       "header.review": "รีวิว / แนะนำ",
       "nav.review": "ส่งข้อเสนอแนะ",
       "support.btn": "สนับสนุน",
+      "newsite.region": "ประกาศเว็บไซต์ใหม่",
+      "newsite.badge": "เว็บใหม่มาแล้ว",
+      "newsite.title": "มีเว็บไซต์ใหม่แล้วนะ! LocalKit — รวม 571+ เครื่องมือในเบราว์เซอร์ ประมวลผลในเครื่อง 100%",
+      "newsite.visit": "เข้าใช้งานได้ที่:",
+      "newsite.cta": "เข้าใช้งานเว็บใหม่",
+      "newsite.close": "ปิดประกาศเว็บไซต์ใหม่",
       "hero.badge": "ประมวลผลในเครื่อง 100% · ปลอดภัย ไม่ส่งไฟล์ขึ้นเซิร์ฟเวอร์",
       "hero.title.a": "เครื่องมือ PDF ฟรี",
       "hero.title.b": "ใช้ง่าย รวดเร็ว ปลอดภัย",
@@ -2678,6 +2802,12 @@ html:not([lang="en"]) .guide-en { display: none; }
       "header.review": "Feedback",
       "nav.review": "Send feedback",
       "support.btn": "Support",
+      "newsite.region": "New website announcement",
+      "newsite.badge": "Now live",
+      "newsite.title": "Meet LocalKit — 571+ browser tools, processed 100% on your device.",
+      "newsite.visit": "Visit:",
+      "newsite.cta": "Explore the new site",
+      "newsite.close": "Dismiss new website announcement",
       "hero.badge": "100% Client-Side Processing · Zero Server Uploads",
       "hero.title.a": "Free PDF Tools —",
       "hero.title.b": "Simple, Fast & Private",
@@ -3056,6 +3186,21 @@ html:not([lang="en"]) .guide-en { display: none; }
       }
     }
   }
+
+  const newSiteBanner = $('newSiteBanner');
+  const newSiteBannerClose = $('newSiteBannerClose');
+  const NEW_SITE_BANNER_DISMISSED_KEY = 'pdf-tools-new-site-banner-dismissed-v1';
+
+  try {
+    newSiteBanner.hidden = localStorage.getItem(NEW_SITE_BANNER_DISMISSED_KEY) === '1';
+  } catch {}
+
+  newSiteBannerClose.addEventListener('click', () => {
+    newSiteBanner.hidden = true;
+    try {
+      localStorage.setItem(NEW_SITE_BANNER_DISMISSED_KEY, '1');
+    } catch {}
+  });
 
   // Language switch listeners
   document.querySelectorAll('[data-lang-switch]').forEach(btn => {
